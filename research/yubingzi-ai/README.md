@@ -2,14 +2,37 @@
 
 配合 DeepSeek 官方 API 与本地 Ollama 使用的 AI 对话助手（研究栏目的可交互实验成果）。
 
-- **纯静态浏览**：`index.html` + `static/` 即完整前端界面（本目录内相对路径引用，无需构建）。
-- **完整功能**：本目录同时附带 `server/`（FastAPI + SQLite、SSE 流式、深度思考折叠、多会话、Markdown、插件、统计、编辑重发、导出等）与 `app.py` / `start.sh` 入口，在本地安装依赖后：
+## 在 GitHub Pages 上直接体验（浏览器直连版）
+
+GitHub Pages 只托管静态文件、没有后端，因此本目录附带 `static/js/static-adapter.js`：
+它在浏览器内实现与原后端一致的 `/api/*` 约定，让这页不用服务器也能真正用起来。
+
+- 打开 `index.html` → 「设置」里填 **DeepSeek API Key**（可选修改 Base URL / 模型）→ 保存即可对话；
+- API Key 与历史对话**只保存在当前浏览器的 localStorage**，由浏览器直接请求
+  `https://api.deepseek.com`（该接口已开启 CORS），不经过任何第三方服务器；
+- 也支持填本地 Ollama 地址（如 `http://localhost:11434`），但需要让 Ollama 允许跨域：
+  启动前设置环境变量 `OLLAMA_ORIGINS=*`，再 `ollama serve`；
+- 内置 5 个插件、自定义插件、编辑重发、停止生成、重新生成、对话搜索/重命名/删除、
+  Markdown 导出、用量统计、深色/浅色/跟随系统均可使用；
+- 没有访问令牌 / 多设备同步（那是带后端完整版的能力）。
+
+> 静态版没有服务器，请勿在公共电脑上保存 API Key；清除浏览器站点数据会清空本地设置与对话。
+
+## 本地运行完整版（带服务器）
+
+本目录同时附带 `server/`（FastAPI + SQLite、SSE 流式、深度思考折叠、多会话、Markdown、插件、统计、编辑重发、导出等）与 `app.py` / `start.sh` 入口：
 
 ```bash
 pip install -r requirements.txt
 PORT=8000 python app.py      # 或 bash start.sh
 ```
 
-然后打开 http://localhost:8000 即可使用对话与设置（GitHub Pages 仅托管静态文件，不运行后端）。
+打开 http://localhost:8000 即可使用完整功能（API Key 保存在服务端数据库，支持访问令牌保护与多设备同步）。
 
-> 说明：`static/js/app.js` 中 API 基址已改为相对路径 `./api`，静态托管时页面可正常渲染，服务能力需自备后端。
+## 结构说明
+
+- `index.html`、`static/`：前端（相对路径引用，无需构建）；
+- `static/js/app.js`：由 `build.mjs` 构建；本目录副本只把 API 基址改为 `./api`；
+- `static/js/static-adapter.js`：静态直连适配器（仅本目录使用）；
+- `static/js/static-builtins.js`：内置插件数据（由 `server/plugins/*.py` 生成）；
+- `server/`、`app.py`、`start.sh`、`requirements.txt`：带后端的完整版源码。

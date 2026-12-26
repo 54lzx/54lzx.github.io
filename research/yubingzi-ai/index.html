@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-accent="__THEME__">
+<html lang="zh-CN" data-theme="dark" data-accent="indigo">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="static/vendor/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/themes.css?v=1.3">
-  <link rel="stylesheet" href="static/css/style.css?v=1.3">
+  <link rel="stylesheet" href="static/css/themes.css?v=1.4">
+  <link rel="stylesheet" href="static/css/style.css?v=1.4">
   <link id="hljs-light" rel="stylesheet" href="static/vendor/github.min.css" disabled>
   <link id="hljs-dark" rel="stylesheet" href="static/vendor/github-dark.min.css">
 </head>
@@ -188,8 +188,8 @@
               <!-- 启动失败时给用户可操作的错误卡片，而不是一句"初始化失败" -->
               <!-- 静态托管提示（GitHub Pages 无后端）：脚本未注入 backend 时展示 -->
               <div class="static-note" id="static-note">
-                <div class="static-note-title">此页为 GitHub Pages 静态展示</div>
-                <p>语冰子的前端界面与交互可在此浏览；对话、设置等服务端能力需在本地运行 <code>python app.py</code>（或 <code>bash start.sh</code>）后使用。源码与本页同目录，见 <code>server/</code> 与 <code>README.md</code>。</p>
+                <div class="static-note-title">GitHub Pages 静态直连版 · 填 API Key 即可对话</div>
+                <p>本页没有服务器：API Key 只保存在当前浏览器（localStorage），对话由浏览器直接请求 DeepSeek 官方 API，刷新后历史仍在。本地 Ollama 需允许跨域：<code>OLLAMA_ORIGINS=*</code>。需要多设备同步 / 访问令牌，请用 <code>python app.py</code> 运行 <code>server/</code> 完整版。</p>
               </div>
               <div class="boot-error hidden" id="boot-error">
                 <div class="boot-error-head">
@@ -327,7 +327,7 @@
       <div class="settings-section">
         <div class="section-label"><svg class="i i-sm"><use href="#i-palette"/></svg>主题色</div>
         <div class="accent-grid" id="accent-grid"></div>
-        <div class="desc">选择后立即生效并自动保存，云端分享链接对所有访客统一生效。</div>
+        <div class="desc">选择后立即生效并保存在本机浏览器。</div>
       </div>
 
       <div class="settings-section">
@@ -350,7 +350,7 @@
                 <svg class="i i-sm"><use id="eye-use" href="#i-eye"/></svg>
               </button>
             </div>
-            <div class="desc">在 platform.deepseek.com 创建 API Key。密钥只保存在本机数据库，不会上传到任何第三方。</div>
+            <div class="desc">在 platform.deepseek.com 创建 API Key。静态直连版只保存在你本机浏览器（localStorage），由浏览器直接发往 DeepSeek 官方 API。</div>
           </div>
           <div class="field">
             <label for="set-deepseek-url">接口地址（Base URL）</label>
@@ -515,11 +515,13 @@
 
 <div class="toast-root" id="toast-root"></div>
 
-<script src="static/js/polyfills.js?v=1.3"></script>
+<script src="static/js/polyfills.js?v=1.4"></script>
 <script src="static/vendor/marked.min.js"></script>
 <script src="static/vendor/highlight.min.js"></script>
 <script src="static/vendor/dompurify.min.js"></script>
-<script src="static/js/markdown.js?v=1.3"></script>
-<script src="static/js/app.js?v=1.3"></script>
+<script src="static/js/markdown.js?v=1.4"></script>
+<script src="static/js/static-builtins.js?v=1.4"></script>
+<script src="static/js/static-adapter.js?v=1.4"></script>
+<script src="static/js/app.js?v=1.4"></script>
 </body>
 </html>
