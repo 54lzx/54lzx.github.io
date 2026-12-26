@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA 资料站 · 阿里乌斯篇专题站</title>
+<style>
+:root{--bg:#0d0f15;--bg2:#111420;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--ice:#8fbfe0;--text:#e8e6e1;--muted:#a8a9b3;--blue:#5b8dd6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(13,15,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px;color:inherit;text-decoration:none}
+.brand .m{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--rose));display:grid;place-items:center;color:#14121c;font-size:15px;font-weight:900}
+.brand span{color:var(--gold)}
+.back-home{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:16px;text-decoration:none;transition:.18s}
+.back-home:hover{border-color:var(--gold);color:var(--gold)}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--gold)}
+.crumb b{color:var(--gold);font-weight:600}
+.topbar .meta{font-size:12px;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#241a2c 0%,#141521 55%,#0d0f15 100%);border-bottom:2px solid var(--gold)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(217,178,107,.13),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(180,67,94,.12),transparent 55%)}
+.hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:56px 24px 46px}
+.hero .eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700}
+.hero h1{font-size:44px;letter-spacing:2px;margin:8px 0 6px}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),#f0d9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{color:#c9cad2;font-size:15px;max-width:660px;line-height:1.9}
+.hero .stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.hero .stat b{font-size:26px;color:#fff;display:block;line-height:1.2}
+.hero .stat span{font-size:12px;color:var(--muted)}
+
+/* 控制区 */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 15px;border-radius:20px;font-size:13px;cursor:pointer;transition:.18s}
+.tab:hover{border-color:var(--gold);color:#fff}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#16131c;font-weight:700}
+.search{position:relative}
+.search input{background:var(--panel);border:1px solid var(--line);border-radius:20px;color:var(--text);padding:8px 16px 8px 36px;font-size:13px;width:230px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+
+/* 分区 */
+.sec-title{font-size:18px;color:var(--gold);margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.22s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.card .cover{position:relative;height:168px;overflow:hidden;background:#000}
+.card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.card:hover .cover img{transform:scale(1.06)}
+.card .cover .badge{position:absolute;top:12px;left:12px;background:rgba(13,15,21,.82);border:1px solid var(--gold);color:var(--gold);font-size:11px;padding:3px 10px;border-radius:12px}
+.card .cover .date{position:absolute;bottom:10px;right:12px;color:#d8d8de;font-size:11px;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px}
+.card .body{padding:17px 18px 14px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:17px;color:#fff;line-height:1.4;margin-bottom:8px}
+.card .desc{font-size:13px;color:var(--muted);line-height:1.75;flex:1}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.card .tags i{font-style:normal;font-size:11px;color:#c3aef0;background:rgba(155,127,212,.12);border:1px solid rgba(155,127,212,.3);padding:2px 8px;border-radius:4px}
+.card .foot{display:flex;gap:8px;padding:0 18px 16px}
+.btn{flex:1;text-align:center;font-size:12.5px;padding:8px;border-radius:8px;transition:.18s;font-weight:600}
+.btn.primary{background:var(--gold);color:#16131c}
+.btn.primary:hover{background:#f0d9a8}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.btn.ghost:hover{border-color:var(--muted);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
+
+/* 站点说明 */
+.site-note{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--iris);border-radius:10px;padding:18px 22px}
+.site-note h3{color:var(--iris);font-size:15px;margin-bottom:8px}
+.site-note p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.site-note code{background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:#e6d9c2;font-size:12px}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:36px}
+
+/* 灯箱查看器 */
+#viewer{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);flex-direction:column}
+#viewer.on{display:flex}
+.vbar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0}
+.vbar .vt{font-size:14px;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .va{display:flex;gap:10px}
+.vbar a,.vbar button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:6px 13px;border-radius:7px;cursor:pointer}
+.vbar a:hover,.vbar button:hover{color:#fff;border-color:var(--gold)}
+.vbar .close{background:var(--rose);border-color:var(--rose);color:#fff;font-size:18px;line-height:1;padding:5px 12px}
+#viewer iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}.hero .eyebrow{font-size:11px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero-in{padding:40px 20px 34px}.search input{width:170px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><div class="m">BA</div>资料站 <span>ARCHIVE</span></a>
+    <div class="meta"><a class="back-home" href="index.html">← 返回总主页</a></div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="crumb"><a href="index.html">BA 资料站</a> / <b>阿里乌斯篇</b></div>
+    <div class="eyebrow">BLUE ARCHIVE · ARIUS BRANCH SCHOOL</div>
+    <h1>阿里乌斯篇 <span>专题站</span></h1>
+    <div class="desc">这是【阿里乌斯篇】专题的档案集，围绕主线第一部 Vol.6「逝水年华的清唱剧篇」整理：三章 33 话剧情脉络、全员角色图鉴、各服上线时间与译名对照——点击任意卡片即可在线查看，支持下载 PDF 保存。</div>
+    <div class="stats">
+      <div class="stat"><b id="s1">3</b><span>篇图文档案</span></div>
+      <div class="stat"><b id="s2">3</b><span>份 PDF 存档</span></div>
+      <div class="stat"><b>12</b><span>位角色收录</span></div>
+      <div class="stat"><b>12</b><span>张立绘素材</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="tabs" id="tabs"></div>
+    <div class="search"><input id="q" placeholder="搜索标题 / 标签…"></div>
+  </div>
+  <div id="content"></div>
+
+  <div class="site-note">
+    <h3>关于本专题 · 后续拓展说明</h3>
+    <p>本专题为静态页面，档案以数据形式写在本文件 <code>arius.html</code> 的 <code>ARTICLES</code> 数组中。新增档案只需在数组里追加一条对象（标题、简介、分类、封面、html/pdf 路径、标签），卡片与筛选会自动生成，无需改动页面结构。</p>
+    <p>新增分类在 <code>CATS</code> 中加一项即可；封面图放 <code>covers/</code> 目录，建议尺寸 1200×560。要新建其它剧情专题，可复制本页另存并替换数据与文案，再到总主页 <code>index.html</code> 的 <code>SERIES</code> 数组登记入口。</p>
+  </div>
+  <div class="footer">Generated 2026-12-26 · BA 资料站 · 阿里乌斯篇专题 · 整理自公开资料，仅作介绍用途</div>
+</div>
+
+<div id="viewer">
+  <div class="vbar">
+    <div class="vt" id="vt">档案</div>
+    <div class="va">
+      <a id="vnew" href="#" target="_blank">新窗口打开 ↗</a>
+      <a id="vpdf" href="#" download>下载 PDF ↓</a>
+      <button class="close" onclick="closeV()">×</button>
+    </div>
+  </div>
+  <iframe id="vframe" src=""></iframe>
+</div>
+
+<script>
+/* ============ 数据区：新增档案只需在这里追加对象 ============ */
+const CATS=[
+  {key:'all', label:'全部'},
+  {key:'overview', label:'主线剧情'},
+  {key:'character', label:'角色图鉴'},
+  {key:'timeline', label:'时间与译名'}
+];
+
+const ARTICLES=[
+  {
+    id:'arius-story', cat:'overview', date:'2026-12-26',
+    title:'阿里乌斯主线 · 剧情整理',
+    desc:'第一部 Vol.6「逝水年华的清唱剧篇」全 3 章 33 话整理：留守者与返校者的冲突、号角与默示录天使、迈亚与昴的口琴、三条暗线与宗教语汇考据。',
+    cover:'covers/arius.jpg', html:'阿里乌斯_主线剧情整理.html',
+    pdf:'阿里乌斯_主线剧情整理.pdf', tags:['Vol.6','三章剧情','暗线考据']
+  },
+  {
+    id:'arius-chars', cat:'character', date:'2026-12-26',
+    title:'阿里乌斯篇 · 角色图鉴',
+    desc:'12 位核心角色与立绘：阿里乌斯特殊小队（纱织、日和、美咲、亚津子）、尼科米底亚部队（昴、迈亚）与主线关联人物，支持分组筛选、搜索与大图查看。',
+    cover:'covers/arius_gallery.jpg', html:'阿里乌斯_角色图鉴.html',
+    pdf:'阿里乌斯_角色图鉴.pdf', tags:['角色图鉴','12 位立绘','阵营分组']
+  },
+  {
+    id:'arius-time', cat:'timeline', date:'2026-12-26',
+    title:'阿里乌斯篇 · 上线时间与译名对照',
+    desc:'日服／国际服／简中服三章上线时间对照、配套活动与角色实装记录、篇名与章节标题多语对照、核心角色译名表，附资料来源。',
+    cover:'covers/arius_timeline.jpg', html:'阿里乌斯_上线时间与译名对照.html',
+    pdf:'阿里乌斯_上线时间与译名对照.pdf', tags:['上线时间','多服对照','译名表']
+  }
+];
+/* ============ 数据区结束 ============ */
+
+let cur='all', kw='';
+const tabs=document.getElementById('tabs'), content=document.getElementById('content');
+
+function renderTabs(){
+  tabs.innerHTML=CATS.map(c=>`<div class="tab ${c.key===cur?'on':''}" data-k="${c.key}">${c.label}</div>`).join('');
+  tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{cur=t.dataset.k;renderTabs();render();});
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function card(a){
+  return `<article class="card" onclick="openV('${esc(a.id)}')">
+    <div class="cover"><img src="${a.cover}" alt="${esc(a.title)}"><span class="badge">${CATS.find(c=>c.key===a.cat).label}</span><span class="date">${a.date}</span></div>
+    <div class="body"><h3>${esc(a.title)}</h3><div class="desc">${esc(a.desc)}</div><div class="tags">${a.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div></div>
+    <div class="foot"><span class="btn primary">在线查看</span><a class="btn ghost" href="${a.pdf}" download onclick="event.stopPropagation()">PDF ↓</a></div>
+  </article>`;
+}
+function render(){
+  const list=ARTICLES.filter(a=>(cur==='all'||a.cat===cur)&&(!kw||(a.title+a.desc+a.tags.join('')).toLowerCase().includes(kw.toLowerCase())));
+  if(!list.length){content.innerHTML='<div class="empty">没有匹配的档案，换个关键词试试。</div>';return;}
+  let html='';
+  if(cur==='all'&&!kw){
+    const groups=[['overview','主线剧情'],['character','角色图鉴'],['timeline','时间与译名']];
+    groups.forEach(([k,label])=>{
+      const g=list.filter(a=>a.cat===k);
+      if(g.length) html+=`<div class="sec-title">${label}</div><div class="grid">${g.map(card).join('')}</div>`;
+    });
+  }else{
+    html=`<div class="grid">${list.map(card).join('')}</div>`;
+  }
+  content.innerHTML=html;
+}
+function openV(id){
+  const a=ARTICLES.find(x=>x.id===id);
+  document.getElementById('vt').textContent=a.title;
+  document.getElementById('vframe').src=a.html;
+  document.getElementById('vnew').href=a.html;
+  document.getElementById('vpdf').href=a.pdf;
+  document.getElementById('viewer').classList.add('on');
+}
+function closeV(){
+  document.getElementById('viewer').classList.remove('on');
+  document.getElementById('vframe').src='';
+}
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim();render();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV();});
+renderTabs();render();
+document.getElementById('s1').textContent=ARTICLES.length;
+document.getElementById('s2').textContent=ARTICLES.filter(a=>a.pdf).length;
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 阿里乌斯主线剧情整理（Vol.6 逝水年华的清唱剧篇）</title>
+<style>
+  :root{--bg:#0d0f15;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--ice:#8fbfe0;--text:#e8e6e1;--muted:#a8a9b3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;padding-bottom:60px}
+  a{color:inherit;text-decoration:none}
+  .hero{position:relative;height:320px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1d1426,#0d0f15)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,21,.25),rgba(13,15,21,.96))}
+  .hero .inner{position:relative;z-index:2;padding:0 20px}
+  .hero .eyebrow{font-size:12px;letter-spacing:4px;color:var(--ice);font-weight:700}
+  .hero h1{font-size:36px;letter-spacing:2px;margin:8px 0;text-shadow:0 3px 20px #000}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:#d7d3ca;font-size:14px;letter-spacing:.5px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 4px}
+  .nav a{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 15px;border-radius:20px;text-decoration:none;font-size:13px;transition:.2s}
+  .nav a:hover{border-color:var(--gold);color:var(--gold)}
+  h2{font-size:23px;border-left:4px solid var(--rose);padding-left:14px;margin:44px 0 14px}
+  h3{font-size:17px;color:var(--gold);margin:22px 0 8px}
+  p{font-size:14px;color:#c9cad2;margin:8px 0}
+  .lead{color:#dcd9d2;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .box b{color:var(--gold);display:block;font-size:14px;margin-bottom:6px}
+  .box p{font-size:13px;color:var(--muted);margin:4px 0}
+  .chap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+  .chap .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+  .chap .no{background:var(--rose);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px}
+  .chap .head h3{margin:0;color:var(--gold);font-size:19px}
+  .chap .head .en{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;background:var(--panel);border-radius:10px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--gold);font-weight:600;white-space:nowrap}
+  td{color:#c9cad2}
+  tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+  .ep{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:10px}
+  .ep div{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12.5px;color:#c9cad2}
+  .ep div i{color:var(--gold);font-style:normal;font-weight:700;margin-right:6px;font-size:11px}
+  .thread{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--iris);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .thread b{color:var(--ice)}
+  .thread p{font-size:13.5px;margin:6px 0}
+  .note{background:#1b2029;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:13px;margin-top:24px}
+  .note b{color:#dcd3c4}
+  .quote{border-left:3px solid var(--gold);padding:6px 16px;color:#e3d5b8;font-size:14px;margin:14px 0;background:rgba(217,178,107,.06)}
+  .footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:50px}
+  @media(max-width:600px){.hero h1{font-size:26px}.ep{grid-template-columns:1fr}table{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="covers/arius.jpg" alt="阿里乌斯 · 口琴">
+  <div class="inner">
+    <div class="eyebrow">BLUE ARCHIVE · MAIN STORY VOL.6</div>
+    <h1>阿里乌斯主线 · <span>逝水年华的清唱剧篇</span></h1>
+    <p>過ぎ去りし刻のオラトリオ / Oratorio of the Bygone Time · 第一部 Vol.6 · 全 3 章 33 话</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="nav">
+    <a href="#overview">篇目总览</a>
+    <a href="#c1">第 1 章</a>
+    <a href="#c2">第 2 章</a>
+    <a href="#c3">第 3 章</a>
+    <a href="#threads">暗线与主题</a>
+    <a href="#terms">设定与考据</a>
+    <a href="#timeline">上线时间</a>
+  </div>
+
+  <h2 id="overview">一、篇目总览</h2>
+  <p class="lead">贝阿朵莉切倒台、伊甸园条约事件落幕之后，阿里乌斯分校并未迎来简单的"解放"。大多数不适应外界的学生仍留在自治区废墟中，在梯昴的庇护下维持着封闭而孤寂的生活。改过自新的阿里乌斯小队受三一桐藤渚委托，与老师一同重返旧校，试图把正常的课堂、考试与日常生活带回这里——而旧日的仇恨、被禁的乐器与"默示录"的号角，也在此时一同苏醒。</p>
+  <div class="grid">
+    <div class="box"><b>所属与定位</b><p>主线第一部（Act 1）Vol.6，接在最终篇与 Vol.5 之后，2026 年归入「第一部」。以阿里乌斯分校与阿里乌斯小队为中心，是伊甸园条约篇（Vol.3）的后日谈与收束。</p></div>
+    <div class="box"><b>篇幅结构</b><p>共 3 章、33 话：第 1 章 12 话、第 2 章 11 话、第 3 章 10 话。是最终篇之后首篇不强制要求读过 Vol.F 即可阅读的主线（仍附剧透提示）。</p></div>
+    <div class="box"><b>叙事关键词</b><p>留守者与返乡者、教育与规训、口琴与号角、伪经与禁地波塔帕西斯、"阿里乌斯式"说服、自首与假释、复兴。</p></div>
+    <div class="box"><b>译名对照</b><p>简中服官方「逝水年华的清唱剧篇」；繁中常见「流逝时光的圣剧篇」「回响于过去的清唱剧篇」；英文 <i>Oratorio of the Bygone Time</i>；日文「過ぎ去りし刻のオラトリオ」。</p></div>
+  </div>
+  <div class="quote">「虚空的虚空，凡事都是虚空。」（Vanitas vanitatum, et omnia vanitas.）——阿里乌斯分校校训，出自《传道书》12:8</div>
+
+  <h2 id="c1">二、第 1 章 · 境界那头的风景</h2>
+  <div class="chap">
+    <div class="head"><span class="no">CHAPTER 1</span><h3>境界那头的风景 / 見えない私たちの境界線</h3><span class="en">The Invisible Boundary Between Us · Sights Beyond the Boundary · 12 话</span></div>
+    <p>立木迈亚在外界生活后因无处归属而回到阿里乌斯，梯昴亲自迎接，并为她吹起久违的口琴。与此同时，纱织、日和、美咲、亚津子与老师受渚委托返校，打算给留守的学生上课、让她们重新体验学园生活。双方因立场与表达方式产生摩擦，最终以一场「阿里乌斯式」说服（互殴）打开局面：教室布置起来，纱织讲了一堂合同契约课，老师与学生外出现场学习。可当夜号角声第一次响起，默示录天使现身，平静被彻底打破。</p>
+    <h3>话目一览（简中服官方译名）</h3>
+    <div class="ep">
+      <div><i>01</i>枷锁</div><div><i>02</i>学员的本分！</div><div><i>03</i>新的开始</div>
+      <div><i>04</i>江河汇聚之处</div><div><i>05</i>最后的晚餐(?)</div><div><i>06</i>对面的椅子</div>
+      <div><i>07</i>口琴</div><div><i>08</i>阿里乌斯式</div><div><i>09</i>上课时间</div>
+      <div><i>10</i>伤痕与印记</div><div><i>11</i>现场学习 1</div><div><i>12</i>现场学习 2</div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:var(--muted)"><b style="color:var(--gold)">本章要点：</b>迈亚与昴的口琴之约；纱织对老师旧事的自责；三一自卫队与救护骑士团的现地接触；第 1 章第 4 话起纱织、日和、美咲、亚津子与渚正式登场。</p>
+  </div>
+
+  <h2 id="c2">三、第 2 章 · 与往日诀别</h2>
+  <div class="chap">
+    <div class="head"><span class="no">CHAPTER 2</span><h3>与往日诀别 / あの刻に告げし決別</h3><span class="en">The Farewell Declared at That Moment · Saying Goodbye to Yesterday · 11 话</span></div>
+    <p>阿里乌斯分校接连发生异状，不祥的号角声再度回荡。救护骑士团（隐藏身份的美弥等人）前来现地援助时，默示录天使突然袭击学生，美弥为保护众人身受重伤、陷入昏迷，三一身份随之暴露。昴把所有人召集到巴西利卡，按预言决定前往贝阿朵莉切口中的禁地「波塔帕西斯」。学生就此分裂：没听到号角、不信任老师与外界的多数派，和听到号角、愿意相信老师与课程的少数派。迈亚主动站到多数派的对立面，被昴毫不留情地逐出团体；雨夜中，她收到了老师的消息。</p>
+    <h3>话目一览（简中服官方译名）</h3>
+    <div class="ep">
+      <div><i>01</i>无名的志愿服务</div><div><i>02</i>号角声</div><div><i>03</i>需要救护的地方</div>
+      <div><i>04</i>灾祸将临</div><div><i>05</i>阿里乌斯巴西利卡</div><div><i>06</i>迷途的孩子</div>
+      <div><i>07</i>波塔帕西斯 1</div><div><i>08</i>波塔帕西斯 2</div><div><i>09</i>Apocrypha（伪经）</div>
+      <div><i>10</i>巢</div><div><i>11</i>门徒们</div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:var(--muted)"><b style="color:var(--gold)">本章要点：</b>第 2 话起格黑娜急救医学部濑奈登场； prophecy/预言的分歧把「听见同一段号角」变成信任的试金石；昴从伪经中取用了「尼科米底亚部队」之名。</p>
+  </div>
+
+  <h2 id="c3">四、第 3 章 · 献给被留下的未来的召会</h2>
+  <div class="chap">
+    <div class="head"><span class="no">CHAPTER 3</span><h3>献给被留下的未来的召会 / 遺された未来のためのエクレシア</h3><span class="en">Ecclesia for the Future Left Behind · Ecclesia for Those That Don't Disappear · 10 话</span></div>
+    <p>除迈亚外学生集体缺席，小队与老师循线索进入被昴改作据点的波塔帕西斯。推进途中默示录天使再度现身，众人一度撤退，随后在两名信任老师的学生指引下走密道见到昴。面对一意孤行的昴，纱织以自己的经历与「自首」的决心相劝，却反而令其情绪过激，昴化作四翼天使吹响号角、大肆破坏。关键时刻，被逐出的迈亚出声呼唤，捡起昴遗落的口琴艰难吹出那首曲子，唤回了昴被压制的意识。小队与学生们合力击败天使，救出昴，所有天使随后消失。</p>
+    <p>事件结束后，阿里乌斯小队向女武神警察学园自首；经老师向各方求情、日奈等多方请愿，小队获得假释。亚津子出任阿里乌斯临时学生会长，小队成为临时学生会，昴与迈亚的尼科米底亚部队则转为风纪委员会，阿里乌斯进入复兴阶段。本章第 8 话起圣园未花、百合园圣亚登场，第 7 话有日奈、琴音、响、诗音、澄香等跨校援军。</p>
+    <h3>话目一览（英文版标题 + 中文参考译名，简中服尚未公布正式译名）</h3>
+    <div class="ep">
+      <div><i>01</i>Our Hatred · 我们的憎恨</div><div><i>02</i>Even so · 即便如此</div><div><i>03</i>The Angel Who Blows the Trumpet · 吹响号角的天使</div>
+      <div><i>04</i>Royal Blood · 王室之血</div><div><i>05</i>Harmonica on That Day · 那天的口琴</div><div><i>06</i>Down to the Lower · 向下</div>
+      <div><i>07</i>Effort · 努力</div><div><i>08</i>Tea Time · 茶会</div><div><i>09</i>Studying For Exams · 备考</div>
+      <div><i>10</i>Ecclesia for the Future of the Left Behind · 献给被留下之未来的召会</div>
+    </div>
+  </div>
+
+  <h2 id="threads">五、三条核心暗线与主题</h2>
+  <div class="thread"><b>① 口琴：被夺走的「正常」与回归的契机</b><p>贝阿朵莉切曾摧毁阿里乌斯校内一切乐器与唱片，口琴因此不只是乐器，而是「本该拥有的学园生活」的物证。第 1 章昴为迈亚吹奏口琴，第 3 章迈亚用昴遗落的口琴把昴从天使形态唤回——两度吹奏构成首尾呼应，也把「被留下的人」与「回来的人」缝在一起。</p></div>
+  <div class="thread"><b>② 号角与预言：谁有资格定义「真相」</b><p>默示录天使的号角只有部分学生听见，同一段声音却被解读成截然不同的结论：多数派视其为驱逐外人的神谕，少数派视其为信任老师的契机。所谓「预言」因此成为立场与创伤的放大器，而非客观事实；当昴自己吹响号角时，信仰彻底滑向了个人的绝望。</p></div>
+  <div class="thread"><b>③ 从「被抛弃者」到「自我抉择者」</b><p>Vol.3 中阿里乌斯小队是被贝阿朵莉切抛弃的死士；Vol.6 把问题交还给每一个留守学生：是继续把仇恨当作庇护所，还是接受不一定温柔的课堂与考试？纱织选择自首、亚津子接过临时学生会长、昴与迈亚转为风纪委员会，都是「由自己决定未来」的具体落点。</p></div>
+
+  <h2 id="terms">六、设定与考据</h2>
+  <table>
+    <tr><th>用语</th><th>说明</th></tr>
+    <tr><td>Oratorio（清唱剧）</td><td>无舞台布景与戏剧表演、以合唱与独唱叙述宗教题材的声乐作品，与本篇群像式、宗教语汇密集的叙事相呼应。</td></tr>
+    <tr><td>Vanitas / 校徽</td><td>校训出自《传道书》「虚空的虚空」；校徽为戴王冠与玫瑰的骷髅，属 Vanitas（虚空派）艺术母题，呼应「一切皆为徒劳」。</td></tr>
+    <tr><td>阿里乌斯式说服</td><td>纱织与小队返校时以「互殴」让留守学生服众的戏谑说法，既是阿里乌斯武力逻辑的残留，也是本篇少见的喜剧桥段。</td></tr>
+    <tr><td>波塔帕西斯 / 巴西利卡</td><td>Porta Pacis 意为「和平之门」，被贝阿朵莉切列为禁地；巴西利卡是阿里乌斯学生集会与决议的场所。伪经就藏于波塔帕西斯。</td></tr>
+    <tr><td>尼科米底亚部队</td><td>昴从伪经中取名的学生团体，成员为伊甸园事件后不愿离开阿里乌斯的学生（昴、迈亚）；本篇后转为风纪委员会。</td></tr>
+    <tr><td>Water Time</td><td>阿里乌斯对应于三一「Tea Time」的奖励，训练成绩优异者可得一杯温水，昴会在其中偷偷加入自制咖啡代用品粉末。</td></tr>
+    <tr><td>默示录天使</td><td>伴随号角出现的袭击者，源自阿里乌斯典籍中的末世意象；昴在情绪崩溃时化作四翼天使形态。</td></tr>
+    <tr><td>原型与背景</td><td>校名取自否定三位一体的阿里乌斯派（Arianism），场景原型为德国亚琛（Aachen）；与外界仅靠会周期性变化的地下墓穴相连。</td></tr>
+    <tr><td>制作补注</td><td>据 2026 年 5 月开发者评论，本卷是在取消原定的赤冬相关 Ex.篇后为填补空档而赶制，因此篇幅较其他主线短。另，第 3 章老师向渚道歉的台词在日服与国际服译本间存在差异，曾引发本地化讨论。</td></tr>
+  </table>
+
+  <h2 id="timeline">七、各服上线时间速览</h2>
+  <table>
+    <tr><th>章节</th><th>话数</th><th>日服</th><th>国际服</th><th>简中服</th></tr>
+    <tr><td>第 1 章</td><td>12</td><td>2025-09-17</td><td>2026-02-03</td><td>2026-11-12</td></tr>
+    <tr><td>第 2 章</td><td>11</td><td>2025-10-08</td><td>2026-02-24</td><td>2026-12-10</td></tr>
+    <tr><td>第 3 章</td><td>10</td><td>2025-11-12</td><td>2026-03-31</td><td>待公布（截至 2026-12-26）</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">国际服同步开放「阿里乌斯自治区紧急授课任务」（2026-02-03～03-10）与塔防小游戏「Hi-Lo Ha-Lo」，并实装阿里乌斯小队成员戒野美咲（泳装）。</p>
+
+  <div class="note"><b>资料说明：</b>本页依据简中服官网主线更新公告、Blue Archive Wiki（Fandom / bluearchive.wiki）、萌娘百科及公开剧情资料整理。简中服仅公布第 1、2 章官方话目，第 3 章话目暂以英文版标题配中文参考译名，后续以官方公告为准。涉及剧透，建议按章节顺序阅读。</div>
+  <div class="footer">BA 资料站 · 阿里乌斯篇 · 整理自公开资料，仅作介绍用途</div>
+</div>
+
+</body>
+</html>

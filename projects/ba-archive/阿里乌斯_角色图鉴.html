@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 阿里乌斯篇 角色图鉴</title>
+<style>
+  :root{--bg:#0d0f15;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--ice:#8fbfe0;--text:#e8e6e1;--muted:#a8a9b3;--green:#2f5d4a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding-bottom:60px}
+  a{color:inherit;text-decoration:none}
+  .hero{position:relative;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1a1220,#0d0f15)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,21,.3),rgba(13,15,21,.96))}
+  .hero .inner{position:relative;z-index:2;padding:0 20px}
+  .hero .eyebrow{font-size:12px;letter-spacing:4px;color:var(--ice);font-weight:700}
+  .hero h1{font-size:36px;letter-spacing:2px;margin:8px 0;text-shadow:0 3px 20px #000}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:#d7d3ca;margin-top:8px;font-size:14px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 6px}
+  .nav a,.nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 16px;border-radius:20px;font-size:13px;text-decoration:none;cursor:pointer;transition:.2s;font-family:inherit}
+  .nav a:hover,.nav button:hover{border-color:var(--gold);color:var(--gold)}
+  .nav button.on{background:var(--gold);border-color:var(--gold);color:#16131c;font-weight:700}
+  .search{position:relative;max-width:260px;margin:16px auto 0}
+  .search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;color:var(--text);padding:8px 16px 8px 36px;font-size:13px;outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .search::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+  h2{font-size:21px;border-left:4px solid var(--rose);padding-left:14px;margin:40px 0 6px}
+  .orgdesc{color:var(--muted);font-size:13.5px;margin:6px 0 16px;padding-left:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .card .top{display:flex;gap:12px;padding:16px;align-items:flex-start;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+  .card .portrait{width:92px;min-width:92px;border-radius:8px;border:2px solid var(--gold);cursor:zoom-in;background:#0a0a0e}
+  .card h3{font-size:17px;color:var(--gold);margin-bottom:2px}
+  .card .jp{font-size:11px;color:var(--muted);display:block;margin-bottom:8px}
+  .card .badge{display:inline-block;background:var(--rose);color:#fff;font-size:11px;padding:2px 8px;border-radius:5px;margin:2px 4px 2px 0}
+  .card .badge.g{background:var(--gold);color:#20170a}
+  .card .badge.gr{background:var(--green);color:#eaf5ef}
+  .card .badge.ice{background:var(--ice);color:#101a24}
+  .card .body{padding:0 16px 16px;flex:1}
+  .card .body p{font-size:13px;color:var(--muted);margin:8px 0}
+  .card .body b{color:#dcd3c4}
+  .card .note{font-size:12px;color:#c9b98f;background:var(--panel2);border-radius:6px;padding:7px 10px;margin-top:8px}
+  .empty{text-align:center;color:var(--muted);padding:50px 0}
+  .note{background:#1b2029;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:13px;margin-top:24px}
+  .footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:50px}
+  #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+  #lb.show{display:flex}
+  #lb img{max-width:90vw;max-height:82vh;object-fit:contain;border-radius:6px}
+  #lb .cap{color:#ccc;font-size:13px;margin-top:12px;text-align:center}
+  #lb .close{position:absolute;top:20px;right:28px;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+  @media(max-width:600px){.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="covers/arius.jpg" alt="阿里乌斯">
+  <div class="inner">
+    <div class="eyebrow">BLUE ARCHIVE · ARIUS BRANCH SCHOOL</div>
+    <h1>阿里乌斯篇 · <span>角色图鉴</span></h1>
+    <p>阿里乌斯特殊小队 · 尼科米底亚部队 · 主线 Vol.6 关联人物（点击立绘可查看大图）</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="nav" id="tabs"></div>
+  <div class="search"><input id="q" placeholder="搜索姓名 / 阵营 / 关键词…"></div>
+  <div id="content"></div>
+
+  <div class="note"><b>说明：</b>立绘素材来自 SchaleDB 公开图库与萌娘百科（立木迈亚），全部以相对路径本地存放，仅作资料介绍用途。角色「梯昴」于 Vol.6 第 3 章上线时实装为可招募 ★3 角色；「立木迈亚」在本篇中仍以剧情人物身份登场。</div>
+  <div class="footer">BA 资料站 · 阿里乌斯篇 · 整理自公开资料，仅作介绍用途</div>
+</div>
+
+<div id="lb"><span class="close" onclick="closeLb()">×</span><img id="lbimg" src="" alt=""><div class="cap" id="lbcap"></div></div>
+
+<script>
+const GROUPS=[
+  {k:'squad',label:'阿里乌斯特殊小队',desc:'曾隶属阿里乌斯分校的精英特殊部队，伊甸园条约事件后流亡；Vol.6 末尾自首并获假释，出任阿里乌斯临时学生会。'},
+  {k:'nico',label:'尼科米底亚部队',desc:'由梯昴命名、取自阿里乌斯收藏的伪经，成员为伊甸园事件后不愿离开阿里乌斯的学生；本篇后转为风纪委员会。'},
+  {k:'related',label:'主线关联人物',desc:'在 Vol.6 中推动返校委托、现地援助、跨校驰援与和解进程的相关角色。'}
+];
+
+const STUDENTS=[
+  {k:'saori',g:'squad',n:'锭前纱织',en:'Jōmae Saori / 錠前サオリ',badge:['★3','队长','突击步枪'],
+   d:'阿里乌斯特殊小队队长，前阿里乌斯教官。为达目的不择手段的冷静与罕见的天真并存，游击战专家，日常生活却相当不谙世事；是队中唯一靠打工维持生计的人，被戏称「打工战士」。',
+   note:'Vol.6 中接受渚委托带队返校，以「阿里乌斯式」说服打开局面；因对伊甸园条约事件射伤老师一事长期自责，最终决定带队自首并投身复兴。光环形似旋转 45° 的北约旗四角星。'},
+  {k:'hiyori',g:'squad',n:'槌永日和',en:'Tsuchinaga Hiyori / 槌永ヒヨリ',badge:['★3','狙击手','支援'],
+   d:'阿里乌斯小队的狙击手，出身自治区贫民窟，与纱织、美咲一同被编入小队。沉默寡言、行事可靠，是队伍中稳定的火力与理性支点。',
+   note:'Vol.6 中随队返校、参与课堂与现场学习，也见证了默示录天使袭击与波塔帕西斯决战。'},
+  {k:'misaki',g:'squad',n:'戒野美咲',en:'Imashino Misaki / 戒野ミサキ',badge:['★3','爆发输出','导弹'],
+   d:'阿里乌斯小队成员，贫民窟出身，以便携式导弹「圣徒掠夺者」为专属武器，负责攻坚与爆发输出。言谈直率，对小队同伴极为在意。',
+   note:'国际服 Vol.6 更新期间同步实装「美咲（泳装）」，EX 技能可依目标负面效果数量对圆形范围追加伤害。'},
+  {k:'atsuko',g:'squad',n:'秤亚津子',en:'Hakari Atsuko / 秤アツコ',badge:['★3','「公主」','临时学生会长'],
+   d:'拥有「皇室血脉」、本应继任阿里乌斯学生会长的少女，曾遭贝阿朵莉切囚禁并欲作为祭品，因纱织的约定而佩戴可抵挡伤害的面具保命，后成为小队第四人。',
+   note:'Vol.6 结束后出任阿里乌斯临时学生会长，是「被留下的人」走向自我治理的象征。'},
+
+  {k:'subaru',g:'nico',n:'梯昴',en:'Kakehashi Subaru / 梯スバル',badge:['★3','队长','口琴','Vol.6 实装'],
+   d:'阿里乌斯分校三年级生，引导着留在自治区的学生们。待人温和、深受后辈信赖，但若为保护后辈，随时做好毫不留情扣下扳机的觉悟。兴趣是演奏口琴，武器为 Anomoios。',
+   note:'本篇核心人物。伊甸园事件后以庇护者身份维持留守学生的秩序；号角声中从伪经取出「尼科米底亚部队」之名，然而过激的仇恨与自责使其化作四翼天使，最终被迈亚的口琴唤回。Chapter 3 上线时实装为可招募 ★3 角色。'},
+  {k:'maia',g:'nico',n:'立木迈亚',en:'Tachigi Maia / 立木マイア',badge:['剧情人物','口琴','冲锋枪'],
+   d:'阿里乌斯分校一年级生，银发蓝瞳、双麻花辫，十分顺从昴。曾在外界生活过一段时间，因无处归属而回到阿里乌斯，由昴亲自迎接。武器为加装消音器的「蝎式」Vz.61。',
+   note:'Vol.6 的情感枢纽：她主动站到多数派的对立面而被昴逐出团体，雨夜得到老师收留；终章捡起昴遗落的口琴吹出旧曲，把昴从天使形态唤回。名字取自希腊神话的迈亚（昴宿四），暗合其与昴的依附关系。'},
+
+  {k:'azusa',g:'related',n:'白洲梓',en:'Shirasu Azusa / 白洲アズサ',badge:['★3','前小队成员','三一转学生'],
+   d:'原阿里乌斯小队成员，曾作为交换生／卧底被送入三一并刺杀圣亚，后在伊甸园条约事件临阵倒戈、保护老师，正式转入三一补习授业部。',
+   note:'Vol.3 的关键转折人物；Vol.6 中作为阿里乌斯与三一之间既有的羁绊被提及，其经历也是纱织理解「选择」的重要参照。'},
+  {k:'mika',g:'related',n:'圣园未花',en:'Misono Mika / 聖園ミカ',badge:['★3','三一茶会','和解推手'],
+   d:'三一综合学园茶会成员，曾主动接触纱织，提出让阿里乌斯派交换生进入三一以推动两校和解；伊甸园条约篇中立场复杂，是贯穿三一与阿里乌斯关系的关键人物。',
+   note:'Vol.6 第 3 章第 8 话登场。'},
+  {k:'nagisa',g:'related',n:'桐藤渚',en:'Kirifuji Nagisa / 桐藤ナギサ',badge:['★3','三一茶会','委托者'],
+   d:'三一综合学园茶会领袖，在阿里乌斯被三一接管后，与老师、阿里乌斯小队及隐藏身份的救护骑士团合作，将正常的课程与生活带回阿里乌斯。',
+   note:'Vol.6 的返校委托即出自渚；第 3 章中她与老师之间的对话及道歉台词，是日服／国际服本地化讨论的焦点之一。'},
+  {k:'mine',g:'related',n:'青森美弥',en:'Aomori Mine / 青森ミネ',badge:['★3','救护骑士团','现地援助'],
+   d:'三一综合学园救护骑士团成员，随团前往阿里乌斯进行现地援助。在默示录天使袭击时为保护学生身受重伤、陷入昏迷，也令救护骑士团的三一身份暴露。',
+   note:'Vol.6 第 2 章「需要救护的地方」前后成为矛盾升级的导火索。'},
+  {k:'hina',g:'related',n:'空崎日奈',en:'Sorasaki Hina / 空崎ヒナ',badge:['★3','格黑娜风纪委员长','请愿者'],
+   d:'格黑娜学园风纪委员会委员长，在 Vol.6 第 3 章跨校驰援中登场，也是事件后为阿里乌斯小队假释向各方请愿的重要力量之一。',
+   note:'与三一、夏莱等势力共同推动阿里乌斯走向复兴。'},
+  {k:'seia',g:'related',n:'百合园圣亚',en:'Yurizono Seia / 百合園セイア',badge:['★3','三一茶会','预言者'],
+   d:'三一综合学园茶会的预言者，伊甸园条约事件中曾是被阿里乌斯小队刺杀的目标。Vol.6 第 3 章第 8 话登场。',
+   note:'「预言」与「神谕」正是本篇号角分歧的叙事背景。'}
+];
+
+let cur='all', kw='';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderTabs(){
+  const items=[{k:'all',label:'全部 '+STUDENTS.length}].concat(GROUPS.map(g=>({k:g.k,label:g.label+' '+STUDENTS.filter(s=>s.g===g.k).length})));
+  $('tabs').innerHTML=items.map(t=>`<button class="${t.k===cur?'on':''}" data-k="${t.k}">${esc(t.label)}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;renderTabs();render();});
+}
+function card(s){
+  return `<article class="card">
+    <div class="top"><img class="portrait" src="arius/thumbs/${s.k}.png" data-full="arius/imgs/${s.k}.png" data-name="${esc(s.n)}" alt="${esc(s.n)}">
+      <div><h3>${esc(s.n)}</h3><span class="jp">${esc(s.en)}</span>
+      ${s.badge.map((b,i)=>`<span class="badge ${i===0?'g':''}">${esc(b)}</span>`).join('')}</div></div>
+    <div class="body"><p>${esc(s.d)}</p><div class="note">${esc(s.note)}</div></div>
+  </article>`;
+}
+function render(){
+  const list=STUDENTS.filter(s=>(cur==='all'||s.g===cur)&&(!kw||(s.n+s.en+s.d+s.note+s.badge.join('')).toLowerCase().includes(kw.toLowerCase())));
+  if(!list.length){$('content').innerHTML='<div class="empty">没有匹配的角色，换个关键词试试。</div>';return;}
+  let html='';
+  if(cur==='all'&&!kw){
+    GROUPS.forEach(g=>{
+      const sub=list.filter(s=>s.g===g.k);
+      if(sub.length) html+=`<h2>${esc(g.label)}</h2><p class="orgdesc">${esc(g.desc)}</p><div class="grid">${sub.map(card).join('')}</div>`;
+    });
+  }else{
+    html=`<div class="grid">${list.map(card).join('')}</div>`;
+  }
+  $('content').innerHTML=html;
+  $('content').querySelectorAll('.portrait').forEach(img=>img.onclick=()=>{
+    $('lbimg').src=img.dataset.full; $('lbcap').textContent=img.dataset.name; $('lb').classList.add('show');
+  });
+}
+function closeLb(){$('lb').classList.remove('show');}
+$('lb').onclick=e=>{if(e.target===$('lb'))closeLb();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+$('q').addEventListener('input',e=>{kw=e.target.value.trim();render();});
+renderTabs();render();
+</script>
+</body>
+</html>
