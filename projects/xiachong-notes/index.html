@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速记 · 夏虫语冰</title>
+<style>
+:root{
+  --bg:#faf6f0; --panel:#fffdf9; --panel-2:#f6efe6; --text:#3b2f2a; --muted:#8a786c;
+  --border:#e8dccf; --accent:#9a5b3b; --accent-2:#c98a5b; --accent-soft:#f7ebe0;
+  --ok:#3f7d58; --warn:#a8642a; --danger:#b4443c; --shadow:0 10px 28px rgba(90,60,40,.07);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1512; --panel:#241d19; --panel-2:#2c231e; --text:#efe4da; --muted:#b19c8d;
+    --border:#3d3028; --accent:#d69a72; --accent-2:#e5b48b; --accent-soft:#332720;
+    --ok:#7cc49a; --warn:#e6a867; --danger:#ef857c; --shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:30px 18px 70px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;color:#fff;box-shadow:0 8px 20px rgba(154,91,59,.25)}
+h1{margin:0;font-size:23px;letter-spacing:.02em}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:18px}
+.card .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.18s;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--danger);border-color:var(--border)}
+.btn.danger:hover{border-color:var(--danger)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{padding:5px 11px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],textarea,select{font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;outline:none}
+input[type=text]:focus,input[type=password]:focus,textarea:focus,select:focus{border-color:var(--accent)}
+input[type=text],input[type=password]{flex:1;min-width:170px}
+textarea{width:100%;resize:vertical;min-height:130px;line-height:1.8}
+.msg{margin-top:10px;font-size:13px;color:var(--muted)}
+.msg.error{color:var(--danger)}
+.msg.ok{color:var(--ok)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gate-box{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--panel-2)}
+.gate-box h3{margin:0 0 6px;font-size:15px}
+.gate-box p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field .hint{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--border);background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:5px 13px;border-radius:99px;cursor:pointer}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{width:100%;margin-bottom:14px}
+.note{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:14px}
+.note .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.note .cat{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:99px}
+.note .when{font-size:12px;color:var(--muted)}
+.note h3{margin:0 0 8px;font-size:17px;line-height:1.5;word-break:break-word}
+.note .body{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.9;color:var(--text)}
+.note .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted)}
+.note .acts{display:flex;gap:6px}
+.empty{color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
+.notice{font-size:12px;color:var(--warn);margin-top:12px}
+.hidden{display:none!important}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-hidden="true">📓</div>
+  <div>
+    <h1>速记</h1>
+    <p class="sub">小说更新日记 · 网站维护日常 · 随手记</p>
+  </div>
+</header>
+
+<div class="card" id="gate">
+  <h2>选择身份</h2>
+  <p class="hint">访客可只读浏览速记；作者输入密码后可新增、编辑、删除和导出备份。</p>
+  <div class="gate">
+    <div class="gate-box">
+      <h3>👀 访客</h3>
+      <p>只读查看全部速记，不能修改任何内容。</p>
+      <button class="btn primary" id="enterGuest" type="button">以访客身份进入</button>
+    </div>
+    <div class="gate-box">
+      <h3>✍️ 作者</h3>
+      <p>输入作者密码后，可随时记下新一条、修改或删除。</p>
+      <div class="inline">
+        <input type="password" id="authInput" placeholder="输入作者密码" autocomplete="off">
+        <button class="btn" id="enterAuthor" type="button">验证进入</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="bar">
+    <div class="row">
+      <span class="badge" id="roleBadge">访客</span>
+      <span style="font-size:13px;color:var(--muted)" id="statusText">正在加载速记…</span>
+    </div>
+    <div class="row">
+      <button class="btn sm primary" id="newBtn" type="button">＋ 记一条</button>
+      <button class="btn sm" id="exportBtn" type="button">导出备份</button>
+      <button class="btn sm" id="refreshBtn" type="button">↻ 刷新</button>
+      <button class="btn sm" id="exitAuthor" type="button">退出作者模式</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="editor">
+    <h2 id="editorTitle">记一条</h2>
+    <p class="hint">写点什么，保存后会自动同步到所有设备。</p>
+    <div class="field"><label for="edTitle">标题（可选，留空则用日期）</label>
+      <input type="text" id="edTitle" placeholder="如：小说第三章修订 / 站点维护记录"></div>
+    <div class="field"><label for="edCat">分类</label>
+      <select id="edCat">
+        <option value="小说日记">小说日记</option>
+        <option value="网站维护">网站维护</option>
+        <option value="随手记">随手记</option>
+      </select></div>
+    <div class="field"><label for="edBody">内容</label>
+      <textarea id="edBody" placeholder="今天记下什么…（单条不超过 2000 字）"></textarea></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="saveBtn" type="button">保存速记</button>
+      <button class="btn" id="cancelBtn" type="button">取消</button>
+    </div>
+    <div class="msg" id="editorMsg"></div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="chip active" data-cat="全部" type="button">全部</button>
+    <button class="chip" data-cat="小说日记" type="button">小说日记</button>
+    <button class="chip" data-cat="网站维护" type="button">网站维护</button>
+    <button class="chip" data-cat="随手记" type="button">随手记</button>
+  </div>
+  <input type="text" class="search" id="searchInput" placeholder="搜索标题或内容…">
+
+  <div id="listHost"></div>
+  <div class="msg" id="listMsg"></div>
+  <div class="notice">速记内容保存在第三方公开存储以便跨设备同步，访客可只读查看；请勿记录涉密或敏感信息，重要内容建议导出备份或让我同步进仓库永久保存。</div>
+</div>
+
+<footer>速记 · 夏虫语冰 · 纯静态页面</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var INDEX_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
+var INDEX_APP = 'mt4cd719';
+var AUTHOR_HASH = 'da7f03447b074be0bc226babb7ba52f557e9866e54d32c09f0926e8eccff5e53';
+var CHUNK = 126;
+var MAX_NOTES = 80;
+var utf8 = new TextEncoder();
+var decoder = new TextDecoder();
+var $ = function(id){ return document.getElementById(id); };
+var role = 'guest';
+var notes = [];
+var filterCat = '全部';
+var keyword = '';
+var editingId = null;
+var oldChunks = 0;
+var loading = false;
+var loadSeq = 0;
+
+function hex(buf){
+  return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+function sha256(str){ return crypto.subtle.digest('SHA-256', utf8.encode(str)).then(hex); }
+function b64uEncode(bytes){
+  var bin = '';
+  for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64uDecode(s){
+  var bin = atob(String(s || '').replace(/-/g, '+').replace(/_/g, '/'));
+  var out = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function fetchRetry(url, opts, tries){
+  tries = tries || 5;
+  return fetch(url, opts).then(function(r){
+    if(r.status >= 500 && tries > 1) throw new Error('__retry__');
+    return r;
+  }).catch(function(e){
+    if(tries > 1 && (e.message === '__retry__' || e instanceof TypeError)){
+      return new Promise(function(res){ setTimeout(res, (6 - tries) * 260); })
+        .then(function(){ return fetchRetry(url, opts, tries - 1); });
+    }
+    throw e;
+  });
+}
+function kvPut(key, val){
+  return fetchRetry(INDEX_BASE + '/UpdateValue/' + INDEX_APP + '/' + key + '/' + val, { method:'POST', body:'' })
+    .then(function(r){ if(!r.ok) throw new Error('存储写入失败（HTTP ' + r.status + '）'); });
+}
+function kvGet(key){
+  return fetchRetry(INDEX_BASE + '/GetValue/' + INDEX_APP + '/' + key)
+    .then(function(r){ if(!r.ok) throw new Error('存储读取失败（HTTP ' + r.status + '）'); return r.json(); })
+    .then(function(s){ return String(s == null ? '' : s); });
+}
+function batches(items, size, worker){
+  var i = 0, out = [];
+  function next(){
+    if(i >= items.length) return Promise.resolve(out);
+    var slice = items.slice(i, i + size);
+    i += size;
+    return Promise.all(slice.map(worker)).then(function(res){ out = out.concat(res); return next(); });
+  }
+  return next();
+}
+function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+function fmtTime(ts){ var d = new Date(ts); return isNaN(d.getTime()) ? '' : d.toLocaleString('zh-CN', { hour12:false }); }
+function dateToday(){ return new Date().toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' }); }
+function uid(){ return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* ---------- 数据存取：整体 JSON 分片，小并发批次 ---------- */
+function loadNotes(){
+  return kvGet('q_count').then(function(raw){
+    var count = Number(raw) || 0;
+    if(count <= 0) return [];
+    var idx = [];
+    for(var i = 0; i < count; i++) idx.push(i);
+    return batches(idx, 6, function(i){ return kvGet('q_c_' + i); }).then(function(vals){
+      var total = 0, parts = vals.map(function(v){ var b = b64uDecode(v); total += b.length; return b; });
+      var all = new Uint8Array(total), pos = 0;
+      parts.forEach(function(b){ all.set(b, pos); pos += b.length; });
+      var data;
+      try{ data = JSON.parse(decoder.decode(all)); }catch(e){ return []; }
+      return Array.isArray(data) ? data : [];
+    });
+  }).then(function(list){
+    notes = list.filter(function(x){ return x && typeof x.body === 'string'; });
+    oldChunks = 0;
+    return notes;
+  });
+}
+function saveNotes(){
+  var payload = utf8.encode(JSON.stringify(notes));
+  var count = Math.max(1, Math.ceil(payload.length / CHUNK));
+  var tasks = [];
+  for(var i = 0; i < count; i++){
+    tasks.push({ i:i, val:b64uEncode(payload.slice(i * CHUNK, (i + 1) * CHUNK)) });
+  }
+  for(var j = count; j < oldChunks; j++) tasks.push({ i:j, val:'' });
+  return batches(tasks, 6, function(t){ return kvPut('q_c_' + t.i, t.val); })
+    .then(function(){ return kvPut('q_count', String(count)); })
+    .then(function(){ oldChunks = count; });
+}
+
+/* ---------- 渲染 ---------- */
+function refreshStatus(){
+  $('statusText').textContent = loading ? '正在同步速记…' : ('共 ' + notes.length + ' 条速记 · ' +
+    (role === 'author' ? '作者模式：可新增 / 编辑 / 删除' : '访客模式：只读'));
+  $('newBtn').classList.toggle('hidden', role !== 'author');
+  $('exportBtn').classList.toggle('hidden', role !== 'author');
+  $('exitAuthor').classList.toggle('hidden', role !== 'author');
+  $('newBtn').disabled = loading;
+  $('refreshBtn').disabled = loading;
+  $('saveBtn').disabled = loading;
+  if(role !== 'author' || loading) $('editor').classList.add('hidden');
+}
+function renderList(){
+  var host = $('listHost'); host.textContent = '';
+  var q = keyword.trim().toLowerCase();
+  var list = notes.filter(function(n){
+    if(filterCat !== '全部' && n.cat !== filterCat) return false;
+    if(q && ((n.title || '') + ' ' + n.body).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  }).sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+  if(!list.length){
+    var em = document.createElement('div'); em.className = 'empty';
+    em.textContent = notes.length ? '没有匹配的速记。' : '还没有速记，解锁作者模式后记下第一条吧。';
+    host.appendChild(em); refreshStatus(); return;
+  }
+  list.forEach(function(n){
+    var box = document.createElement('div'); box.className = 'note';
+    var top = document.createElement('div'); top.className = 'top';
+    var cat = document.createElement('span'); cat.className = 'cat'; cat.textContent = n.cat || '随手记';
+    var when = document.createElement('span'); when.className = 'when'; when.textContent = fmtTime(n.at);
+    top.appendChild(cat); top.appendChild(when); box.appendChild(top);
+    var h = document.createElement('h3'); h.textContent = n.title || dateToday(); box.appendChild(h);
+    var body = document.createElement('div'); body.className = 'body'; body.textContent = n.body; box.appendChild(body);
+    var foot = document.createElement('div'); foot.className = 'foot';
+    var cnt = document.createElement('span'); cnt.textContent = n.body.replace(/\s/g, '').length + ' 字';
+    foot.appendChild(cnt);
+    if(role === 'author'){
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn sm'; edit.textContent = '编辑';
+      edit.addEventListener('click', function(){ openEditor(n.id); });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn sm danger'; del.textContent = '删除';
+      del.addEventListener('click', function(){
+        if(!confirm('确定删除「' + (n.title || '无标题') + '」？')) return;
+        notes = notes.filter(function(x){ return x.id !== n.id; });
+        saveNotes().then(function(){ renderList(); setMsg($('listMsg'), '已删除。', 'ok'); })
+          .catch(function(e){ setMsg($('listMsg'), '删除失败：' + e.message, 'error'); });
+      });
+      acts.appendChild(edit); acts.appendChild(del); foot.appendChild(acts);
+    }
+    box.appendChild(foot); host.appendChild(box);
+  });
+  refreshStatus();
+}
+function openEditor(id){
+  if(role !== 'author') return;
+  var n = id ? notes.filter(function(x){ return x.id === id; })[0] : null;
+  editingId = n ? n.id : null;
+  $('editorTitle').textContent = n ? '编辑速记' : '记一条';
+  $('edTitle').value = n ? (n.title || '') : '';
+  $('edCat').value = n ? (n.cat || '随手记') : '小说日记';
+  $('edBody').value = n ? n.body : '';
+  setMsg($('editorMsg'), '');
+  $('editor').classList.remove('hidden');
+  $('editor').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function enter(who){
+  role = who;
+  editingId = null;
+  try{ sessionStorage.setItem('notes_role', who); }catch(e){}
+  $('gate').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('roleBadge').textContent = who === 'author' ? '✍️ 作者模式' : '👀 访客';
+  loading = true;
+  setMsg($('listMsg'), '');
+  refreshStatus();
+  var mySeq = ++loadSeq;
+  loadNotes().then(function(){
+    if(mySeq !== loadSeq) return;
+    loading = false;
+    renderList();
+  }).catch(function(e){
+    if(mySeq !== loadSeq) return;
+    loading = false;
+    setMsg($('listMsg'), '在线速记加载失败：' + e.message, 'error');
+    renderList();
+  });
+}
+
+/* ---------- 事件 ---------- */
+$('enterGuest').addEventListener('click', function(){ enter('guest'); });
+$('enterAuthor').addEventListener('click', function(){
+  var pw = $('authInput').value;
+  if(!pw){ setMsg($('authMsg'), '请输入作者密码。', 'error'); return; }
+  if(!window.crypto || !crypto.subtle){ setMsg($('authMsg'), '当前环境不支持密码校验，请在 HTTPS 页面使用。', 'error'); return; }
+  setMsg($('authMsg'), '正在验证…');
+  sha256(pw).then(function(h){
+    if(h !== AUTHOR_HASH){ setMsg($('authMsg'), '密码不正确。', 'error'); return; }
+    $('authInput').value = '';
+    enter('author');
+  }).catch(function(){ setMsg($('authMsg'), '密码校验失败，请刷新重试。', 'error'); });
+});
+$('authInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('enterAuthor').click(); });
+$('exitAuthor').addEventListener('click', function(){
+  editingId = null;
+  $('editor').classList.add('hidden');
+  enter('guest');
+});
+$('newBtn').addEventListener('click', function(){ openEditor(null); });
+$('cancelBtn').addEventListener('click', function(){ editingId = null; $('editor').classList.add('hidden'); });
+$('saveBtn').addEventListener('click', function(){
+  var body = $('edBody').value.trim();
+  if(!body){ setMsg($('editorMsg'), '内容不能为空。', 'error'); return; }
+  if(body.length > 2000){ setMsg($('editorMsg'), '单条速记不能超过 2000 字。', 'error'); return; }
+  var title = $('edTitle').value.trim() || dateToday();
+  var cat = $('edCat').value || '随手记';
+  var next = notes.slice();
+  if(editingId){
+    next = next.map(function(x){
+      return x.id === editingId ? { id:x.id, title:title, cat:cat, body:body, at:x.at, editedAt:Date.now() } : x;
+    });
+  } else {
+    if(next.length >= MAX_NOTES){ setMsg($('editorMsg'), '速记已达 ' + MAX_NOTES + ' 条上限，请先导出备份并清理旧记录。', 'error'); return; }
+    next.push({ id:uid(), title:title, cat:cat, body:body, at:Date.now() });
+  }
+  $('saveBtn').disabled = true;
+  var backup = notes;
+  notes = next;
+  saveNotes().then(function(){
+    $('saveBtn').disabled = false;
+    editingId = null;
+    $('editor').classList.add('hidden');
+    $('edTitle').value = ''; $('edBody').value = '';
+    renderList();
+    setMsg($('listMsg'), '已保存。', 'ok');
+  }).catch(function(e){
+    notes = backup;
+    $('saveBtn').disabled = false;
+    setMsg($('editorMsg'), '保存失败：' + e.message, 'error');
+  });
+});
+$('refreshBtn').addEventListener('click', function(){
+  setMsg($('listMsg'), '正在刷新…');
+  loadNotes().then(function(){
+    renderList();
+    setMsg($('listMsg'), '已是最新。', 'ok');
+  }).catch(function(e){ setMsg($('listMsg'), '刷新失败：' + e.message, 'error'); });
+});
+$('exportBtn').addEventListener('click', function(){
+  var blob = new Blob([JSON.stringify(notes, null, 2)], { type:'application/json;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = '速记备份-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  setMsg($('listMsg'), '已导出备份文件。', 'ok');
+});
+$('filters').addEventListener('click', function(e){
+  var btn = e.target.closest('.chip'); if(!btn) return;
+  filterCat = btn.getAttribute('data-cat');
+  Array.prototype.forEach.call($('filters').children, function(c){ c.classList.toggle('active', c === btn); });
+  renderList();
+});
+$('searchInput').addEventListener('input', function(){ keyword = this.value; renderList(); });
+})();
+</script>
+</body>
+</html>
