@@ -57,6 +57,12 @@ input[type=file]{display:none}
 .msg{margin-top:12px;font-size:13px;color:var(--muted);word-break:break-word}
 .msg.error{color:var(--danger)}
 .msg.ok{color:var(--ok)}
+.secret-box{margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2)}
+.secret-box label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.secret-box .hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.unlock-box{margin-top:16px;padding:16px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
+.unlock-box h3{margin:0 0 6px;font-size:15px}
+.unlock-box p{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .result{margin-top:18px;padding:16px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
 .result h3{margin:0 0 10px;font-size:15px}
 .field{margin-top:10px}
@@ -125,6 +131,14 @@ footer{margin-top:26px;color:var(--muted);font-size:12px;text-align:center}
       <div class="info"><div class="fn" id="chosenName"></div><div class="fm" id="chosenMeta"></div></div>
       <button class="btn sm" id="removeBtn" type="button">移除</button>
     </div>
+    <div class="secret-box">
+      <label for="secretInput">文件密钥（可选 · 设置后必须输入同一密钥才能解锁）</label>
+      <div class="inline">
+        <input type="password" id="secretInput" placeholder="输入自定义密钥（至少 4 位，留空则不加密）" autocomplete="new-password">
+        <button class="btn sm" id="toggleSecret" type="button">显示</button>
+      </div>
+      <p class="hint">密钥只在你的浏览器内用于 AES-GCM 加密，不会上传到服务器，也不会写进取件链接；请把密钥通过另一条渠道告诉对方。加密模式支持不超过 4 MB 的文件。</p>
+    </div>
     <div class="row">
       <button class="btn primary" id="uploadBtn" type="button" disabled>上传并生成取件链接</button>
     </div>
@@ -148,7 +162,8 @@ footer{margin-top:26px;color:var(--muted);font-size:12px;text-align:center}
         </div>
       </div>
       <div class="msg" id="expiry"></div>
-      <div class="notice">提示：链接即凭证，拿到链接的人都能读取该文件，请勿上传涉密或敏感内容；文件会在有效期后自动清除。</div>
+      <div class="notice hidden" id="secretNotice">已用你设置的密钥加密：取件链接不含密钥，请把密钥通过另一条渠道单独发给对方；加密模式支持不超过 4 MB 的文件。</div>
+      <div class="notice" id="plainNotice">提示：链接即凭证，拿到链接的人都能读取该文件，请勿上传涉密或敏感内容；文件会在有效期后自动清除。</div>
     </div>
     <div class="recent hidden" id="recentBox">
       <h3>本机最近生成的取件链接</h3>
@@ -177,6 +192,7 @@ footer{margin-top:26px;color:var(--muted);font-size:12px;text-align:center}
     <div class="fact"><b>在线预览</b><span>图片、PDF、音频、视频，以及小文件的文本 / Markdown / CSV / JSON / 代码等</span></div>
     <div class="fact"><b>任意格式下载</b><span>Word / Excel / PPT / ZIP 等格式均可原样下载，保留原始文件名</span></div>
     <div class="fact"><b>通道与有效期</b><span>≤ 4 MB 走 Beacon（约 24 小时）；较大文件走 EasySend（约 3 天）</span></div>
+    <div class="fact"><b>密钥保护</b><span>自定义密钥在本地 AES-GCM 加密，密钥不进链接、不上传服务器，另一设备输入后解密</span></div>
     <div class="fact"><b>无需账号</b><span>纯静态页面，浏览器直接上传与取件；不收集账号信息，不使用仓库凭证</span></div>
   </div>
 </div>
@@ -191,7 +207,9 @@ var BEACON_UPLOAD = 'https://beacon.host/v1/upload';
 var EASYSEND_UPLOAD = 'https://easysend.co/api/v1/upload';
 var EASYSEND_ORIGIN = 'https://easysend.co';
 var SMALL_LIMIT = 4 * 1024 * 1024;
-var RECENT_KEY = 'filebridge_recent_v2';
+var MAGIC = 'FBENC1';
+var PBKDF2_ITER = 200000;
+var RECENT_KEY = 'filebridge_recent_v3';
 var PAGE_URL = location.href.split('#')[0].split('?')[0];
 var MIME_MAP = {
   pdf:'application/pdf', png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', gif:'image/gif',
@@ -253,7 +271,8 @@ function copyText(text, btn){
 }
 function makePickup(item){
   return PAGE_URL + '#v=1&c=' + escapeParam(item.channel) + '&u=' + escapeParam(item.url) +
-         '&n=' + escapeParam(item.name) + '&s=' + escapeParam(item.size) + '&e=' + escapeParam(item.expires || '');
+         '&n=' + escapeParam(item.name) + '&s=' + escapeParam(item.size) + '&e=' + escapeParam(item.expires || '') +
+         (item.encrypted ? '&k=1' : '');
 }
 function parsePickup(text){
   var s = String(text || '').trim();
@@ -273,7 +292,8 @@ function parsePickup(text){
         url: obj.u,
         name: obj.n || decodeURIComponent(obj.u.split('/').pop().split('?')[0]) || '文件',
         size: Number(obj.s) || 0,
-        expires: obj.e || ''
+        expires: obj.e || '',
+        encrypted: obj.k === '1'
       };
     }
   }
@@ -323,7 +343,42 @@ function setFile(f){
   if(currentFile) setMsg($('sendMsg'), '文件已选择，点击「上传并生成取件链接」。');
   else setMsg($('sendMsg'), '准备就绪。');
 }
-function uploadBeacon(file, onProgress){
+function deriveKey(password, salt){
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+    .then(function(base){
+      return crypto.subtle.deriveKey(
+        { name:'PBKDF2', salt:salt, iterations:PBKDF2_ITER, hash:'SHA-256' },
+        base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']
+      );
+    });
+}
+function encryptBlob(file, password){
+  var salt = crypto.getRandomValues(new Uint8Array(16));
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  return file.arrayBuffer()
+    .then(function(buf){ return deriveKey(password, salt).then(function(key){ return { key:key, buf:buf }; }); })
+    .then(function(x){ return crypto.subtle.encrypt({ name:'AES-GCM', iv:iv }, x.key, x.buf); })
+    .then(function(ct){
+      var head = new Uint8Array(6 + 16 + 12);
+      head.set(new TextEncoder().encode(MAGIC), 0);
+      head.set(salt, 6);
+      head.set(iv, 22);
+      return new Blob([head, new Uint8Array(ct)], { type:'application/octet-stream' });
+    });
+}
+function decryptBlob(blob, password){
+  return blob.arrayBuffer().then(function(buf){
+    var u8 = new Uint8Array(buf);
+    if(u8.length < 34 || new TextDecoder().decode(u8.slice(0,6)) !== MAGIC){
+      throw new Error('文件格式不正确，不是本页面的加密文件');
+    }
+    var salt = u8.slice(6, 22), iv = u8.slice(22, 34), ct = u8.slice(34);
+    return deriveKey(password, salt).then(function(key){
+      return crypto.subtle.decrypt({ name:'AES-GCM', iv:iv }, key, ct);
+    });
+  }).then(function(plain){ return new Blob([plain]); });
+}
+function uploadBeacon(file, onProgress, uploadName){
   return new Promise(function(resolve, reject){
     var xhr = new XMLHttpRequest();
     xhr.open('POST', BEACON_UPLOAD, true);
@@ -342,11 +397,11 @@ function uploadBeacon(file, onProgress){
     xhr.onerror = function(){ reject(new Error('网络错误：无法连接 Beacon 存储服务，请稍后重试')); };
     xhr.ontimeout = function(){ reject(new Error('上传超时，请检查网络')); };
     xhr.timeout = 300000;
-    var fd = new FormData(); fd.append('file', file, file.name);
+    var fd = new FormData(); fd.append('file', file, uploadName || file.name);
     xhr.send(fd);
   });
 }
-function uploadEasySend(file, onProgress){
+function uploadEasySend(file, onProgress, uploadName){
   return new Promise(function(resolve, reject){
     var xhr = new XMLHttpRequest();
     xhr.open('POST', EASYSEND_UPLOAD, true);
@@ -368,21 +423,28 @@ function uploadEasySend(file, onProgress){
     xhr.onerror = function(){ reject(new Error('网络错误：无法连接 EasySend 存储服务，请稍后重试')); };
     xhr.ontimeout = function(){ reject(new Error('上传超时，请检查网络')); };
     xhr.timeout = 600000;
-    var fd = new FormData(); fd.append('files[]', file, file.name);
+    var fd = new FormData(); fd.append('files[]', file, uploadName || file.name);
     xhr.send(fd);
   });
 }
-function downloadItem(item, btn){
+function downloadItem(item, url, decrypted, btn){
   var old = btn.textContent;
+  if(decrypted){
+    var a0 = document.createElement('a'); a0.href = url; a0.download = item.name;
+    document.body.appendChild(a0); a0.click(); document.body.removeChild(a0);
+    btn.textContent = '已开始下载';
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+    return;
+  }
   if(item.channel === 'easysend'){
-    var a = document.createElement('a'); a.href = item.url;
+    var a = document.createElement('a'); a.href = url;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     btn.textContent = '已开始下载';
     setTimeout(function(){ btn.textContent = old; }, 1800);
     return;
   }
   btn.disabled = true; btn.textContent = '准备中…';
-  fetch(item.url).then(function(r){
+  fetch(url).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
     return r.blob();
   }).then(function(blob){
@@ -392,14 +454,14 @@ function downloadItem(item, btn){
     setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
     btn.textContent = '已开始下载';
   }).catch(function(){
-    var a = document.createElement('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     btn.textContent = '已打开原链';
   }).then(function(){
     setTimeout(function(){ btn.disabled = false; btn.textContent = old; }, 1800);
   });
 }
-function renderViewer(item){
+function renderViewer(item, url, decrypted){
   var host = $('viewerHost'); host.textContent = '';
   var ext = extOf(item.name);
   var box = document.createElement('div'); box.className = 'viewer';
@@ -407,7 +469,7 @@ function renderViewer(item){
   var title = document.createElement('span'); title.textContent = '预览 · ' + item.name;
   var acts = document.createElement('div'); acts.className = 'acts';
   var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'btn sm primary'; dl.textContent = '下载原文件';
-  dl.addEventListener('click', function(){ downloadItem(item, dl); });
+  dl.addEventListener('click', function(){ downloadItem(item, url, decrypted, dl); });
   var close = document.createElement('button'); close.type = 'button'; close.className = 'btn sm'; close.textContent = '关闭';
   close.addEventListener('click', function(){ host.textContent = ''; });
   acts.appendChild(dl); acts.appendChild(close); bar.appendChild(title); bar.appendChild(acts);
@@ -415,21 +477,21 @@ function renderViewer(item){
   box.appendChild(bar); box.appendChild(body); host.appendChild(box);
 
   if(IMG_EXT.test(ext)){
-    var img = document.createElement('img'); img.alt = item.name; img.src = item.url; body.appendChild(img); return;
+    var img = document.createElement('img'); img.alt = item.name; img.src = url; body.appendChild(img); return;
   }
   if(ext === 'pdf'){
-    var frame = document.createElement('iframe'); frame.src = item.url; frame.title = item.name; body.appendChild(frame); return;
+    var frame = document.createElement('iframe'); frame.src = url; frame.title = item.name; body.appendChild(frame); return;
   }
   if(AUDIO_EXT.test(ext)){
-    var au = document.createElement('audio'); au.controls = true; au.src = item.url; body.appendChild(au); return;
+    var au = document.createElement('audio'); au.controls = true; au.src = url; body.appendChild(au); return;
   }
   if(VIDEO_EXT.test(ext)){
-    var vd = document.createElement('video'); vd.controls = true; vd.src = item.url; body.appendChild(vd); return;
+    var vd = document.createElement('video'); vd.controls = true; vd.src = url; body.appendChild(vd); return;
   }
   var tip = document.createElement('div'); tip.className = 'msg';
-  if(TEXT_EXT.test(ext) && item.channel === 'beacon'){
+  if(TEXT_EXT.test(ext) && (decrypted || item.channel === 'beacon')){
     var pre = document.createElement('pre'); pre.textContent = '正在读取内容…'; body.appendChild(pre);
-    fetch(item.url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function(t){ pre.textContent = t; })
       .catch(function(){ pre.textContent = '无法在线读取内容，请点击「下载原文件」。'; });
     return;
@@ -441,30 +503,74 @@ function renderViewer(item){
   }
   body.appendChild(tip);
 }
-function showPickup(item, updateHash){
-  if(!item){ setMsg($('getMsg'), '链接无法识别，请粘贴完整取件链接或文件直链。', 'error'); return; }
-  currentItem = item;
-  switchTab('get');
-  $('linkInput').value = makePickup(item);
-  if(updateHash){ history.replaceState(null, '', makePickup(item)); }
+function showFileCard(item, url, decrypted){
   var host = $('fileHost'); host.textContent = ''; $('viewerHost').textContent = '';
   var row = document.createElement('div'); row.className = 'item';
   var ic = document.createElement('div'); ic.className = 'icon'; ic.textContent = iconFor(item.name);
   var info = document.createElement('div'); info.className = 'info';
   var fn = document.createElement('div'); fn.className = 'fn'; fn.textContent = item.name;
   var fm = document.createElement('div'); fm.className = 'fm';
-  fm.textContent = (item.size ? sizeText(item.size) + ' · ' : '') + (item.channel === 'beacon' ? 'Beacon 通道' : 'EasySend 通道') + (item.expires ? ' · 有效期至 ' + item.expires : '');
+  fm.textContent = (item.size ? sizeText(item.size) + ' · ' : '') +
+    (decrypted ? '已用密钥解密' : (item.channel === 'beacon' ? 'Beacon 通道' : 'EasySend 通道')) +
+    (item.expires ? ' · 有效期至 ' + item.expires : '');
   info.appendChild(fn); info.appendChild(fm);
   var acts = document.createElement('div'); acts.className = 'acts';
   var view = document.createElement('button'); view.type = 'button'; view.className = 'btn sm primary'; view.textContent = '查看';
-  view.addEventListener('click', function(){ renderViewer(item); });
+  view.addEventListener('click', function(){ renderViewer(item, url, decrypted); });
   var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'btn sm'; dl.textContent = '下载';
-  dl.addEventListener('click', function(){ downloadItem(item, dl); });
-  var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn sm'; cp.textContent = '复制直链';
-  cp.addEventListener('click', function(){ copyText(item.url, cp); });
-  acts.appendChild(view); acts.appendChild(dl); acts.appendChild(cp);
+  dl.addEventListener('click', function(){ downloadItem(item, url, decrypted, dl); });
+  acts.appendChild(view); acts.appendChild(dl);
+  if(!decrypted){
+    var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn sm'; cp.textContent = '复制直链';
+    cp.addEventListener('click', function(){ copyText(item.url, cp); });
+    acts.appendChild(cp);
+  }
   row.appendChild(ic); row.appendChild(info); row.appendChild(acts); host.appendChild(row);
   setMsg($('getMsg'), '已读取取件信息，可点击「查看」在线预览或「下载」保存文件。', 'ok');
+}
+function showUnlock(item){
+  var host = $('fileHost'); host.textContent = ''; $('viewerHost').textContent = '';
+  var box = document.createElement('div'); box.className = 'unlock-box';
+  var h = document.createElement('h3'); h.textContent = '此文件受密钥保护';
+  var p = document.createElement('p');
+  p.textContent = '请输入上传者设置的密钥，验证通过后即可在线查看或下载。密钥不会离开本机。';
+  var line = document.createElement('div'); line.className = 'inline';
+  var inp = document.createElement('input'); inp.type = 'password'; inp.placeholder = '输入文件密钥'; inp.autocomplete = 'off';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn primary'; btn.textContent = '解锁';
+  var msg = document.createElement('div'); msg.className = 'msg';
+  var doUnlock = function(){
+    var pw = inp.value;
+    if(!pw){ setMsg(msg, '请输入密钥。', 'error'); return; }
+    btn.disabled = true; setMsg(msg, '正在解密…');
+    fetch(item.url).then(function(r){
+      if(!r.ok) throw new Error('读取加密文件失败（HTTP ' + r.status + '）');
+      return r.blob();
+    }).then(function(blob){ return decryptBlob(blob, pw); })
+      .then(function(plain){
+        var obj = URL.createObjectURL(plain);
+        inp.value = '';
+        showFileCard(item, obj, true);
+      }).catch(function(err){
+        btn.disabled = false;
+        setMsg(msg, '解锁失败：密钥错误或文件已损坏，请重新输入。', 'error');
+      });
+  };
+  btn.addEventListener('click', doUnlock);
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') doUnlock(); });
+  line.appendChild(inp); line.appendChild(btn);
+  box.appendChild(h); box.appendChild(p); box.appendChild(line); box.appendChild(msg);
+  host.appendChild(box);
+  setMsg($('getMsg'), '已找到加密文件，请输入密钥解锁。');
+  inp.focus();
+}
+function showPickup(item, updateHash){
+  if(!item){ setMsg($('getMsg'), '链接无法识别，请粘贴完整取件链接或文件直链。', 'error'); return; }
+  currentItem = item;
+  switchTab('get');
+  $('linkInput').value = makePickup(item);
+  if(updateHash){ history.replaceState(null, '', makePickup(item)); }
+  if(item.encrypted) showUnlock(item);
+  else showFileCard(item, item.url, false);
 }
 
 /* events */
@@ -477,25 +583,53 @@ $('picker').addEventListener('change', function(e){ if(e.target.files && e.targe
 ['dragleave','drop'].forEach(function(t){ $('drop').addEventListener(t, function(e){ e.preventDefault(); $('drop').classList.remove('over'); }); });
 $('drop').addEventListener('drop', function(e){ if(e.dataTransfer && e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]); });
 $('removeBtn').addEventListener('click', function(){ setFile(null); });
+$('toggleSecret').addEventListener('click', function(){
+  var inp = $('secretInput');
+  var show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  this.textContent = show ? '隐藏' : '显示';
+});
 $('uploadBtn').addEventListener('click', function(){
   var f = currentFile;
   if(!f) return;
+  var secret = $('secretInput').value;
+  var encrypted = secret.length > 0;
+  if(encrypted){
+    if(secret.length < 4){ setMsg($('sendMsg'), '密钥至少需要 4 位。', 'error'); return; }
+    if(!window.crypto || !crypto.subtle){ setMsg($('sendMsg'), '当前环境不支持加密，请在 HTTPS 页面或 localhost 下使用。', 'error'); return; }
+  }
   $('uploadBtn').disabled = true;
   $('result').classList.add('hidden');
   $('progress').classList.add('show'); $('progressBar').style.width = '0%';
-  var small = f.size <= SMALL_LIMIT;
-  setMsg($('sendMsg'), '正在上传「' + f.name + '」' + (small ? '（Beacon 通道）…' : '（EasySend 大文件通道）…'));
   var pct = function(r){ $('progressBar').style.width = Math.min(99, Math.round(r * 100)) + '%'; };
-  var task = small ? uploadBeacon(f, pct) : uploadEasySend(f, pct);
-  task.then(function(item){
+  var prepare = encrypted
+    ? (function(){ setMsg($('sendMsg'), '正在用密钥加密「' + f.name + '」…'); return encryptBlob(f, secret); })()
+    : Promise.resolve(f);
+  prepare.then(function(payload){
+    var uploadName = encrypted ? f.name + '.fbenc' : f.name;
+    var small = payload.size <= SMALL_LIMIT;
+    if(encrypted && !small){
+      throw new Error('加密模式支持不超过 4 MB 的文件（当前加密后 ' + sizeText(payload.size) + '）；请压缩文件，或清空密钥后使用无密钥上传。');
+    }
+    setMsg($('sendMsg'), '正在上传「' + f.name + '」' + (encrypted ? '（已加密 · Beacon 通道）…' : (small ? '（Beacon 通道）…' : '（EasySend 大文件通道）…')));
+    var task = small ? uploadBeacon(payload, pct, uploadName) : uploadEasySend(payload, pct, uploadName);
+    return task.then(function(item){
+      item.name = f.name;
+      item.size = f.size;
+      item.encrypted = encrypted;
+      return item;
+    });
+  }).then(function(item){
     $('progressBar').style.width = '100%';
     $('progress').classList.remove('show');
     $('uploadBtn').disabled = false;
     setMsg($('sendMsg'), '上传成功！把取件链接发给另一台设备即可。', 'ok');
     $('pickupLink').value = makePickup(item);
     $('directLink').value = item.url;
-    $('expiry').textContent = '有效期：' + (item.expires || (small ? '约 24 小时（Beacon 匿名文件默认时效）' : '约 3 天（EasySend 默认时效）')) + '。';
+    $('expiry').textContent = '有效期：' + (item.expires || (item.channel === 'beacon' ? '约 24 小时（Beacon 匿名文件默认时效）' : '约 3 天（EasySend 默认时效）')) + '。';
     $('openDirect').onclick = function(){ window.open(item.url, '_blank', 'noopener'); };
+    $('secretNotice').classList.toggle('hidden', !encrypted);
+    $('plainNotice').classList.toggle('hidden', encrypted);
     $('result').classList.remove('hidden');
     saveRecent(item);
   }).catch(function(err){
