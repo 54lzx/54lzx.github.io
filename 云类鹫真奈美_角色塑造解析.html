@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 云类鹫真奈美 角色塑造解析</title>
+<style>
+:root{--bg:#0e1016;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--text:#e8e6e1;--muted:#a8a9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;padding-bottom:60px}
+.hero{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(155deg,#241a2c 0%,#141521 55%,#0e1016 100%);border-bottom:2px solid var(--rose)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,rgba(217,178,107,.14),transparent 62%)}
+.hero-in{position:relative;z-index:2;padding:34px 20px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.hero .kicker{color:var(--muted);font-size:13px;letter-spacing:5px}
+.hero h1{font-size:38px;letter-spacing:2px}.hero h1 span{color:var(--gold)}
+.hero .sub{color:#d7cbb3;font-size:15px;margin-top:2px}
+.hero .thesis{max-width:660px;margin-top:16px;font-size:15px;color:#e6dfd0;line-height:2;border-top:1px solid rgba(217,178,107,.35);border-bottom:1px solid rgba(217,178,107,.35);padding:14px 8px}
+.hero .thesis b{color:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.sec{margin-top:40px}
+.sec h2{font-size:21px;color:var(--gold);border-left:4px solid var(--rose);padding-left:12px;margin-bottom:6px}
+.sec .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:14px}
+.card p{font-size:14px;color:#cfd0d6;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.quote{border-left:3px solid var(--gold);background:var(--panel2);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14.5px;color:#efe4ce;font-style:italic}
+.quote small{display:block;color:var(--muted);font-style:normal;font-size:12px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.point{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.point h3{font-size:15px;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.point h3 .n{color:var(--rose);font-size:13px;font-weight:800}
+.point p{font-size:13.5px;color:#c7c8d0}
+.sign{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sign:last-child{border-bottom:none}
+.sign .ic{flex:0 0 84px;color:var(--gold);font-size:12px;font-weight:700;text-align:center;padding-top:2px}
+.sign .tx{font-size:13.5px;color:#c9cad2}
+.sign .tx b{color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--gold);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td b{color:#fff}
+.vs{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch;margin-top:8px}
+.vs .side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.vs .side.a{border-top:3px solid var(--iris)}
+.vs .side.b{border-top:3px solid var(--gold)}
+.vs .mid{display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:22px;font-weight:800}
+.vs h3{font-size:15px;color:#fff;margin-bottom:8px}
+.vs p{font-size:13px;color:#c7c8d0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.chain span{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font-size:12.5px;color:#d8d8de}
+.chain i{color:var(--gold);font-style:normal}
+.analysis{background:linear-gradient(135deg,#1c202e,#171a24);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:14px}
+.analysis h3{color:var(--gold);font-size:16px;margin-bottom:10px}
+.analysis p{font-size:14px;color:#d0d1d8}
+.analysis .mark{color:var(--rose);font-weight:700}
+.figure{float:right;width:230px;margin:0 0 16px 22px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
+.figure img{width:100%;display:block}
+.figure figcaption{font-size:11.5px;color:var(--muted);padding:7px 10px;text-align:center;background:var(--panel)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin:2px 4px 2px 0;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:30px;color:var(--muted);font-size:12.5px}
+.note b{color:var(--gold)}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:36px}
+@media(max-width:760px){.hero h1{font-size:29px}.grid2,.vs{grid-template-columns:1fr}.vs .mid{padding:6px 0}.figure{float:none;width:100%;margin:0 0 16px 0}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="kicker">CHARACTER STUDY · 角色塑造解析</div>
+    <h1>云类鹫 <span>真奈美</span></h1>
+    <div class="sub">把世界当作美术馆来经营的"独眼神"</div>
+    <div class="thesis">她的塑造核心不是"收藏"这一行为本身，而是<b>用美学语言重构一切的凝视</b>——把规则、学生、甚至危险的欲望，都翻译成"艺术"与"纪念品"。官方那句"据本人说并无恶意，但性格难以捉摸"，正是这份魅力与危险感的来源。</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1 视觉符号 -->
+  <div class="sec">
+    <h2>一、视觉符号：一整套"奥丁"的身份声明</h2>
+    <p class="lead">角色塑造的第一步是让人"一眼读懂"。真奈美的外观几乎每个元素都在指向同一个原型。</p>
+    <div class="card">
+      <figure class="figure"><img src="manami_portrait.png" alt="真奈美头像"><figcaption>金发 · 异色瞳（左金右红）</figcaption></figure>
+      <div class="sign"><div class="ic">异色瞳</div><div class="tx"><b>奥丁的独眼</b>——奥丁常以独眼、目光深邃锐利的形象出现；真奈美"左金右红"的异色瞳，其中金色眼为圈圈眼，被视为对独眼神性的视觉化改写。一双眼里装着两种不同的目光，也暗示她"评判者"与"收藏者"的双重身份。</div></div>
+      <div class="sign"><div class="ic">黑色羽翼</div><div class="tx"><b>奥丁的双鸦</b>——奥丁肩头常伴两只黑鸦（思想与记忆的象征）。真奈美腰间垂下的黑色羽翼，正是这一意象的化用，让"神性"以哥特的方式落地。</div></div>
+      <div class="sign"><div class="ic">折扇 · 手套</div><div class="tx"><b>馆主般的古典气质</b>——她坐在评议会长专用椅上翻动折扇的姿态，配合长直金发、黑色吊带袜、过膝靴与高跟鞋，塑造出"美术馆主人"式的贵族距离感。</div></div>
+      <div class="sign"><div class="ic">冲锋枪</div><div class="tx"><b>战争之神的武装</b>——武器原型为伯莱塔 M1938A 冲锋枪；奥丁同为战争之神，卡池标题"勇猛猎人的引导者"恰好呼应。优雅与暴力的并置，构成角色的张力。</div></div>
+      <div class="sign"><div class="ic">光环</div><div class="tx"><b>意外的话题点</b>——由于光环形状特殊，形象发布后社区涌现大量玩梗。一个严肃的"神性"设计，反而衍生出最接地气的二次创作。</div></div>
+    </div>
+  </div>
+
+  <!-- 2 语言 -->
+  <div class="sec">
+    <h2>二、语言塑造：把一切都称为"艺术"</h2>
+    <p class="lead">台词是角色灵魂的显影液。她那句标志性发言，几乎浓缩了整套人设。</p>
+    <div class="quote">"这一瞬间，或许可以称之为感官的艺术吧。我来为您准备纪念品。"<small>——云类鹫真奈美（官方简介台词）</small></div>
+    <div class="grid2">
+      <div class="point"><h3><span class="n">01</span> "这一瞬间"——即时审美化</h3><p>她随时随地把眼前发生的事框定为"艺术"。无论是学生的魔法阵、老师的一句话，还是一场冲突，先被她的目光转换成"作品"来欣赏。</p></div>
+      <div class="point"><h3><span class="n">02</span> "准备纪念品"——把人变成物件</h3><p>"纪念品"意味着收集与占有。她以赠送者的温柔口吻宣告：你（或你做的事）已经被我收进美术馆。语言即权力。</p></div>
+      <div class="point"><h3><span class="n">03</span> 官方叙述的留白</h3><p>简介特意用"据本人说并无恶意，但……"的转述口吻，把判断交给读者。这种"她说无害"与"我们难测"的落差，正是悬念感的来源。</p></div>
+      <div class="point"><h3><span class="n">04</span> 声优的演绎</h3><p>内田真礼的声线在优雅御姐与捉摸不透之间游走，配合慢条斯理的措辞，强化了"优雅却危险"的听觉印象。</p></div>
+    </div>
+  </div>
+
+  <!-- 3 行为 -->
+  <div class="sec">
+    <h2>三、行为塑造：一次"广播登场"立住人设</h2>
+    <p class="lead">在首次登场的活动里，编剧用极精简的一场戏，交代了她的权力位置与价值标准。</p>
+    <div class="card">
+      <p>在「我们的神秘学研究会！～学园的不可思议与古老的咒语～」中，神秘学研究会用 LED 灯带、依照学校刚建成时的布局在校内画出巨大魔法阵，即将被舍监队抓捕。就在此时，真奈美<b>以公开广播的方式出场</b>，肯定了她们的艺术创作，称赞那是"美丽的艺术品"。</p>
+      <div class="analysis">
+        <h3>这场戏的三层设计</h3>
+        <p><span class="mark">距离感</span>：她不亲自下场，而是隔着广播"从天而降"——一位不介入现场、只负责裁决的评判者。<br>
+        <span class="mark">价值凌驾规则</span>：舍监队代表校规，她却以"艺术"为由赦免了违规者。这正兑现了设定里"只要能拿出成果，对艺术活动宽容"——宽容是有条件的，而条件由她定义。<br>
+        <span class="mark">身份亮相</span>：第一次发声就确立了"艺术评议会会长"的权威：她看的不是学生违没违规，而是作品美不美。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 内在张力 -->
+  <div class="sec">
+    <h2>四、内在张力：三组未解的 contradiction</h2>
+    <p class="lead">优秀的角色从不扁平。真奈美的魅力，恰恰藏在互相拉扯的矛盾里。</p>
+    <div class="grid2">
+      <div class="point"><h3><span class="n">A</span> 贪欲收藏家 ↔ "并无恶意"</h3><p>她有"贪欲收藏家"的一面，据本人说并无恶意。收藏欲与被宣称的无害并存——读者永远在猜测：她眼中的"纪念品"，究竟是赞美还是猎获？</p></div>
+      <div class="point"><h3><span class="n">B</span> 舞者 ↔ 受伤的脚踝</h3><p>原本主修舞蹈，却因脚踝受伤被迫终止。优雅举止之下藏着一段被迫放弃的身体史——从"用身体创造艺术"到"用眼睛收藏艺术"的转变。</p></div>
+      <div class="point"><h3><span class="n">C</span> 宽容 ↔ 难以捉摸</h3><p>她对艺术活动宽容，但前提是"能拿出成果"。这份宽容带着审判者的居高临下：评判标准握在她手里，而你永远不知道自己是否达标。</p></div>
+      <div class="point"><h3><span class="n">D</span> 私密 ↔ 公开展示</h3><p>她拥有一座"除自己外从未让任何人进入"的私人美术馆，却又是 Momo Friends 粉丝、在馆内展示收藏。封闭的圣殿里摆着最日常的爱好，神圣与可爱奇妙共存。</p></div>
+    </div>
+  </div>
+
+  <!-- 5 关系对照 -->
+  <div class="sec">
+    <h2>五、关系塑造：用他人当镜子</h2>
+    <p class="lead">角色的轮廓，往往在与他人的对照中浮现得更清晰。</p>
+    <div class="vs">
+      <div class="side a"><h3>云林院丽良（乌拉拉）· 副会长</h3><p>性格温和、深受学生爱戴，在舞台上表演的"荆棘公主"。她的<b>亲和与透明</b>，恰好衬托真奈美的<b>距离与神秘</b>；一个在台前发光，一个在幕后收藏。评议会的"一张一弛"由此成立。</p></div>
+      <div class="mid">VS</div>
+      <div class="side b"><h3>清澄晶 · 慈爱的怪盗</h3><p>玩家曾据 7th PV 推测"笑面教授即真奈美"，并以此解释晶的双重身份；该猜测随形象公开被推翻。但这段公案说明：真奈美的"隐秘"气质足以让人把她与狂猎篇最深的暗线联系起来。</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p>此外，她对<b>神秘学研究会</b>以"作品"相称，对<b>老师</b>则始终维持"准备纪念品"的暧昧礼貌——她对不同对象切换的称呼与姿态，本身就在不断重申那套"以艺术衡量世界"的法则。</p>
+    </div>
+  </div>
+
+  <!-- 6 主题 -->
+  <div class="sec">
+    <h2>六、主题塑造："价值由谁定义"的化身</h2>
+    <p class="lead">把她放回狂猎篇的母题里，会发现她是整个故事核心命题的人格化。</p>
+    <div class="card">
+      <p>狂猎篇从"伪画赌局"到"破烂买家"，反复追问同一个问题：<b>艺术的价值，究竟由谁定义？</b>而真奈美——拥有收藏传说级艺术品的私人美术馆、被称作"贪欲收藏家"的会长——正是这个命题最直接的化身。</p>
+      <div class="chain">
+        <span>舞者受伤 · 失去创造的身体</span><i>→</i><span>转向收藏 · 用目光占有艺术</span><i>→</i><span>定义价值 · "这是艺术"</span><i>→</i><span>最新活动 · "高价收破烂的买家"</span>
+      </div>
+      <p style="margin-top:14px">最新活动「被操纵的艺术～象牙塔与不速之客～」中出现的"不管什么破烂都肯出高价的买家"，与她的收藏逻辑构成一组<b>镜像</b>：如果收藏家有权定义价值，那么"杰作"与"破烂"的界限在哪里？这一追问，让真奈美不只是一个"可爱的怪人会长"，而是故事主题的关键棋子。</p>
+    </div>
+  </div>
+
+  <!-- 7 总结 -->
+  <div class="sec">
+    <h2>七、一句话总结</h2>
+    <div class="analysis">
+      <h3>塑造公式</h3>
+      <p><span class="mark">神性符号</span>（奥丁的独眼与渡鸦）＋ <span class="mark">贵族气质</span>（折扇、美术馆、哥特）＋ <span class="mark">危险的无害感</span>（贪欲却"并无恶意"）＋ <span class="mark">审美化语言</span>（一切都叫"艺术"与"纪念品"）＝ 云类鹫真奈美。</p>
+      <p style="margin-top:10px">她不是"收集艺术品的人"，而是<b>一个把整个世界改造成美术馆的人</b>——包括你，包括规则，包括她自己。这，就是她难以捉摸的真正原因。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>说明：</b>本文为基于公开资料的角色塑造分析，"解读"部分属于读者视角的阐释，并非官方定论。素材来自萌娘百科、百度百科、官方活动公告与角色简介；MomoTalk 专页与个人剧情目前尚待补充，官方公开信息有限。技能与实装时间以游戏内公告为准。译名采用简中 Wiki 通行译法（真奈美＝玛娜美＝学美）。
+  </div>
+  <div class="footer">生成于 2026-11-29 · 蔚蓝档案 云类鹫真奈美 角色塑造解析</div>
+</div>
+
+</body>
+</html>

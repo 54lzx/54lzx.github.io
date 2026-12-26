@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 狂猎艺术学园 角色图鉴</title>
+<style>
+  :root{--bg:#0e1016;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--text:#e8e6e1;--muted:#a8a9b3;--green:#2f5d4a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding-bottom:60px}
+  .hero{position:relative;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1a1220,#0e1016)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,22,.3),rgba(14,16,22,.95))}
+  .hero .inner{position:relative;z-index:2;padding:0 20px}
+  .hero h1{font-size:36px;letter-spacing:2px;text-shadow:0 3px 20px #000}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:#d7d3ca;margin-top:10px;font-size:14px;letter-spacing:1px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 6px}
+  .nav a{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 16px;border-radius:20px;text-decoration:none;font-size:13px;transition:.2s}
+  .nav a:hover{border-color:var(--gold);color:var(--gold)}
+  h2{font-size:23px;border-left:4px solid var(--rose);padding-left:14px;margin:44px 0 6px}
+  .orgdesc{color:var(--muted);font-size:14px;margin:8px 0 18px;padding-left:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card .top{display:flex;gap:12px;padding:16px;align-items:flex-start;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+  .card .portrait{width:92px;min-width:92px;border-radius:8px;border:2px solid var(--gold);cursor:zoom-in}
+  .card h3{font-size:17px;color:var(--gold);margin-bottom:2px}
+  .card .jp{font-size:11px;color:var(--muted);display:block;margin-bottom:8px}
+  .card .badge{display:inline-block;background:var(--rose);color:#fff;font-size:11px;padding:2px 8px;border-radius:5px;margin:2px 4px 2px 0}
+  .card .badge.g{background:var(--gold);color:#20170a}
+  .card .badge.gr{background:var(--green);color:#eaf5ef}
+  .card .body{padding:0 16px 16px;flex:1}
+  .card .body p{font-size:13px;color:var(--muted);margin:8px 0}
+  .card .body b{color:#dcd3c4}
+  .gallery{display:flex;gap:6px;padding:0 16px 16px;flex-wrap:wrap}
+  .gallery img{width:calc(50% - 3px);border-radius:6px;border:1px solid var(--line);cursor:zoom-in;transition:.2s;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+  .gallery img.wide{width:100%;aspect-ratio:auto;object-fit:contain;background:#0a0a0e}
+  .gallery img:hover{border-color:var(--gold)}
+  .meta{font-size:12px;color:#c9b98f;background:var(--panel2);border-radius:6px;padding:8px 10px;margin-top:8px}
+  .note{background:#1b2029;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:13px;margin-top:24px}
+  .footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:50px}
+  /* lightbox */
+  #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+  #lb.show{display:flex}
+  #lb img{max-width:94vw;max-height:82vh;object-fit:contain;border-radius:6px}
+  #lb .cap{color:#ccc;font-size:13px;margin-top:14px;text-align:center}
+  #lb .close{position:absolute;top:20px;right:28px;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+  @media(max-width:600px){.hero h1{font-size:26px}.gallery img{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="wildhunt_campus.jpg" alt="校园">
+  <div class="inner">
+    <h1>蔚蓝档案 · <span>狂猎艺术学园</span> 角色图鉴</h1>
+    <p>ワイルドハント芸術学院 · 登场角色 · 立绘 / 记忆大厅 / 头像 全收录（截至 2026.11.28）</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="nav">
+    <a href="#council">艺术评议会</a>
+    <a href="#occult">神秘学研究会</a>
+    <a href="#trade">特殊交易部</a>
+    <a href="#dorm">舍监队</a>
+  </div>
+
+  <!-- 艺术评议会 -->
+  <h2 id="council">一、艺术评议会 <span style="font-size:13px;color:var(--muted)">（学生自治最高机构）</span></h2>
+  <p class="orgdesc">统筹学园运营、把控艺术标准、制定校规与安保政策。会长与副会长即本次最新活动的两位新角色。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/manami_1.png" data-full="gallery/thumbs/manami_1.png" alt="真奈美头像">
+        <div><h3>云类鹫真奈美</h3><span class="jp">Uruwashi Manami / 雲類鷲マナミ</span>
+          <span class="badge g">★3</span><span class="badge">会长</span><span class="badge gr">坦克/前线</span></div>
+      </div>
+      <div class="body">
+        <p>有着「贪欲收藏家」一面的学生会长，拥有一座除自己外无人进入的私人美术馆，藏有传说级艺术品。性格难以捉摸，真实意图极难揣测。原本主修舞蹈，因脚踝受伤终止。CV：内田真礼。</p>
+        <div class="meta">异色瞳（左金右红）· 黑色羽翼 · 折扇 · 武器原型伯莱塔M1938A · 原型或为北欧神话奥丁 · 卡池「勇猛猎人的引导者」</div>
+      </div>
+      <div class="gallery">
+        <img class="wide" src="gallery/thumbs/manami_0.png" data-full="gallery/thumbs/manami_0.png" alt="真奈美记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/urara_1.png" data-full="gallery/thumbs/urara_1.png" alt="乌拉拉头像">
+        <div><h3>云林院丽良（乌拉拉）</h3><span class="jp">Unrin'in Urara / 雲林院ウララ</span>
+          <span class="badge g">★3</span><span class="badge">副会长</span><span class="badge gr">支援/背部</span></div>
+      </div>
+      <div class="body">
+        <p>主修戏剧，常饰演「怯懦的千金小姐」。表面温柔端庄、善良细心，实则能力卓越，承担评议会大部分工作，深谋远虑。传闻麾下有名为「玫瑰园」的私人武装。CV：大葵梨央。</p>
+        <div class="meta">玫瑰造型光环（荆棘凸起）· 剧本收集 · 私人玫瑰园 · 武器原型伯莱塔M93R · 卡池「梦幻之园的荆棘公主」</div>
+      </div>
+      <div class="gallery">
+        <img class="wide" src="gallery/thumbs/urara_0.png" data-full="gallery/thumbs/urara_0.png" alt="乌拉拉记忆大厅">
+      </div>
+    </div>
+  </div>
+
+  <!-- 神秘学研究会 -->
+  <h2 id="occult">二、神秘学研究会 <span style="font-size:13px;color:var(--muted)">（第4宿舍 404室）</span></h2>
+  <p class="orgdesc">研究古咒文、神秘学与超自然并融入艺术创作，常因实验引发骚乱而被舍监队重点监控。四位成员均在「我们的神秘学研究会！」活动登场。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/eri_2.png" data-full="gallery/thumbs/eri_2.png" alt="绘里头像">
+        <div><h3>白尾绘里</h3><span class="jp">Shirao Eri / 白尾エリ</span>
+          <span class="badge">会长</span><span class="badge gr">射击/打手</span></div>
+      </div>
+      <div class="body">
+        <p>从幼时便开始绘画，想创作出如《创世的影像》般得到认可的作品。因画技不如同学而少与人往来。称呼老师为「御者（Master）」，极度抗拒摘下魔法帽。占卜很准。</p>
+        <div class="meta">淡金色三曲腿图光环 · 塔罗牌「魔术师」· 摘帽后露出呆毛 · 武器疑似卡尔卡诺M1891步枪</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/eri_0.png" data-full="gallery/thumbs/eri_0.png" alt="绘里立绘">
+        <img src="gallery/thumbs/eri_1.png" data-full="gallery/thumbs/eri_1.png" alt="绘里记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/tsumugi_0.png" data-full="gallery/thumbs/tsumugi_0.png" alt="纺希头像">
+        <div><h3>椎名纺希</h3><span class="jp">Shiina Tsumugi / 椎名ツムギ</span>
+          <span class="badge">副会长</span><span class="badge gr">坦克/前线</span></div>
+      </div>
+      <div class="body">
+        <p>住在404室，主修实用音乐。善良温和、乐于助人却很脱线，爱用童话般词语称呼他人（称绘里「女主角」、自称「睡美人」）。在校外有死亡金属乐队活动，因想用死亡咆哮召唤恶魔而加入神秘研。</p>
+        <div class="meta">金色藤蔓光环 · EX技能短暂变身为乐队形象 · 专武原型FMG-9折叠冲锋枪 · 立绘曾重制</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/tsumugi_0.png" data-full="gallery/thumbs/tsumugi_0.png" alt="纺希立绘">
+        <img src="gallery/thumbs/tsumugi_1.png" data-full="gallery/thumbs/tsumugi_1.png" alt="纺希新版立绘">
+        <img class="wide" src="gallery/thumbs/tsumugi_2.png" data-full="gallery/thumbs/tsumugi_2.png" alt="纺希记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/kanoe_2.png" data-full="gallery/thumbs/kanoe_2.png" alt="鹿江头像">
+        <div><h3>板垣鹿江</h3><span class="jp">Itagaki Kanoe / 板垣カノエ</span>
+          <span class="badge">成员</span><span class="badge gr">坦克/重装</span></div>
+      </div>
+      <div class="body">
+        <p>神秘研唯一的3年级生却只做辅助。僵尸般肤色、喜欢阴恻恻地笑，会制作「魔药」（热可可和棉花糖），声称和老师有前世缘分。身边伴随黑猫与乌鸦使魔。对外称专业是秘密，实为配音。</p>
+        <div class="meta">浅棕六瓣花光环 · 生日11月2日（墨西哥亡灵节）· 专武「Trismegistus」· 武器原型欧洲喇叭状燧发枪</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/kanoe_0.png" data-full="gallery/thumbs/kanoe_0.png" alt="鹿江立绘">
+        <img src="gallery/thumbs/kanoe_1.png" data-full="gallery/thumbs/kanoe_1.png" alt="鹿江记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/rena_2.png" data-full="gallery/thumbs/rena_2.png" alt="蕾娜头像">
+        <div><h3>衣斐蕾娜</h3><span class="jp">Ibi Rena / 衣斐レナ</span>
+          <span class="badge">成员</span><span class="badge gr">辅助/后排</span></div>
+      </div>
+      <div class="body">
+        <p>主修时装设计，因被分配到404室而成为神秘研成员。嘴上说不相信神秘学，却会偷偷了解相关内容，危急时刻出手相助（敲响无名之钟引开舍监队）。梦想成为基沃托斯第一时尚设计师。</p>
+        <div class="meta">身高152cm · 生日9月21日 · CV梅泽めぐみ · SNS账号@gurumin_official · 武器原型贝雷塔Px4 Storm袖珍型</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/rena_0.png" data-full="gallery/thumbs/rena_0.png" alt="蕾娜立绘">
+        <img src="gallery/thumbs/rena_1.png" data-full="gallery/thumbs/rena_1.png" alt="蕾娜记忆大厅">
+      </div>
+    </div>
+  </div>
+
+  <!-- 特殊交易部 -->
+  <h2 id="trade">三、特殊交易部 <span style="font-size:13px;color:var(--muted)">（第5宿舍 402室）</span></h2>
+  <p class="orgdesc">校内地下黑市的管理者与物资供应链，应对严苛校规禁令走私被禁物资，是学园的非官方社团。在「为谁而存的艺术～伪画与美学的归宿～」中活跃。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/miyo_2.png" data-full="gallery/thumbs/miyo_2.png" alt="美代头像">
+        <div><h3>樱井美代</h3><span class="jp">Sakurai Miyo / 桜井ミヨ</span>
+          <span class="badge g">★3</span><span class="badge">部长</span><span class="badge gr">辅助/后排·振动</span></div>
+      </div>
+      <div class="body">
+        <p>希望金盆洗手的特殊交易部部长，却因性格胆小、部员失控每次都以失败告终。主修文学，谋划天赋极佳，拥有涵盖全校的地下网络，喜欢写恋爱小说。与舍监队裕美是好友，却因此常怀负罪感。社区二创中常被贴「重女」标签。</p>
+        <div class="meta">浅绿十字四瓣花光环 · CV花岩香奈 · 执着于「CuttieBerry87」打字机 · 武器原型伯莱塔M1938A</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/miyo_0.png" data-full="gallery/thumbs/miyo_0.png" alt="美代立绘">
+        <img src="gallery/thumbs/miyo_1.png" data-full="gallery/thumbs/miyo_1.png" alt="美代记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/fuyu_2.png" data-full="gallery/thumbs/fuyu_2.png" alt="冬优头像">
+        <div><h3>若狭冬优（冬）</h3><span class="jp">Wakasa Fuyu / 若狭フユ</span>
+          <span class="badge g">★3</span><span class="badge">营业/技术</span><span class="badge gr">辅助/中排·振动</span></div>
+      </div>
+      <div class="body">
+        <p>特殊交易部的营业及技术担当，主修媒体艺术。喜欢耍帅，但不会接手盗窃的委托。承接了将名画「谁会喜爱紫与蓝」赝品换为真品的特殊委托，由此引出与「慈爱的怪盗」的博弈。</p>
+        <div class="meta">武器原型R9-Arms冲锋枪（来历神秘的黑市武器）· 必杀技「弹药运输」降低敌人防御并造成伤害</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/fuyu_0.png" data-full="gallery/thumbs/fuyu_0.png" alt="冬优立绘">
+        <img src="gallery/thumbs/fuyu_1.png" data-full="gallery/thumbs/fuyu_1.png" alt="冬优记忆大厅">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/ritsu_2.png" data-full="gallery/thumbs/ritsu_2.png" alt="律头像">
+        <div><h3>薄叶律</h3><span class="jp">Usui Ritsu / 薄葉リツ</span>
+          <span class="badge g">★3</span><span class="badge">业务负责人</span><span class="badge gr">辅助/后排·振动</span></div>
+      </div>
+      <div class="body">
+        <p>特殊交易部成员，主修雕刻，兴趣和特长是雕刻与交易，拥有怪力。在伪画事件中徒手推倒树木拦住怪盗，为美代争取到美学赌约的机会——她的那句「真漂亮啊」成为美代判断人们能分辨真伪的关键。</p>
+        <div class="meta">生日与米开朗基罗同日 · 武器原型伯奈利CB-M2无壳弹冲锋枪 · CV不明</div>
+      </div>
+      <div class="gallery">
+        <img src="gallery/thumbs/ritsu_0.png" data-full="gallery/thumbs/ritsu_0.png" alt="律立绘">
+        <img src="gallery/thumbs/ritsu_1.png" data-full="gallery/thumbs/ritsu_1.png" alt="律记忆大厅">
+      </div>
+    </div>
+  </div>
+
+  <!-- 舍监队 -->
+  <h2 id="dorm">四、舍监队 <span style="font-size:13px;color:var(--muted)">（执法管理部门）</span></h2>
+  <p class="orgdesc">执行严苛校规、在出入口查没违禁品、平息学生层出不穷的整活与混乱。干部「米莉亚」的真实身份是七囚人之一。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/akira_0.png" data-full="gallery/thumbs/akira_0.png" alt="晶头像">
+        <div><h3>清澄晶（米莉亚）</h3><span class="jp">Kiyosumi Akira / 清澄アキラ</span>
+          <span class="badge">干部</span><span class="badge g">七囚人「慈爱的怪盗」</span></div>
+      </div>
+      <div class="body">
+        <p>狂猎舍监队干部，真实身份是从联邦学生会矫正局逃脱的「七囚人」之一，称号「慈爱的怪盗」。对艺术品有独到见解与执着，为贯彻美学不断偷盗。在伪画事件中监守自盗，最终以美学赌约与特殊交易部达成合作。</p>
+        <div class="meta">怪盗形象参考怪盗基德/《猫眼三姐妹》/《女神异闻录5》Joker · 神明原型或为北欧女神芙蕾雅 · 武器为手杖形击发枪</div>
+      </div>
+      <div class="gallery">
+        <img class="wide" src="gallery/thumbs/akira_0.png" data-full="gallery/thumbs/akira_0.png" alt="晶立绘">
+      </div>
+    </div>
+    <div class="card">
+      <div class="top">
+        <img class="portrait" src="gallery/thumbs/hiromi_0.png" data-full="gallery/thumbs/hiromi_0.png" alt="裕美头像">
+        <div><h3>裕美</h3><span class="jp">Hiromi / ヒロミ</span>
+          <span class="badge">副队长</span><span class="badge gr">主修文学</span></div>
+      </div>
+      <div class="body">
+        <p>舍监队副队长，主修文学。与美代是好友，很受美代信任，但似乎并未发现美代的走私行为。在伪画事件中因无法破解「慈爱的怪盗」预告信而郁闷，将信的内容分享给美代，间接推动剧情。</p>
+        <div class="meta">金色十字形光环 · 武器原型弗兰齐LF-57冲锋枪 · 普通成员着墨绿西装+礼仪披肩</div>
+      </div>
+      <div class="gallery">
+        <img class="wide" src="gallery/thumbs/hiromi_0.png" data-full="gallery/thumbs/hiromi_0.png" alt="裕美立绘">
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>说明：</b>本图鉴共收录 11 位角色、26 张图片（立绘、记忆大厅、头像），图片来自萌娘百科公开角色图库，文字设定整理自萌娘百科及公开攻略资料，仅作介绍用途。点击任意图片可查看大图。译名采用简中 Wiki 通行译法；部分角色的声优/生日等数据以官方为准。
+  </div>
+  <div class="footer">生成于 2026-11-28 · 蔚蓝档案 狂猎艺术学园角色图鉴</div>
+</div>
+
+<div id="lb"><span class="close" onclick="document.getElementById('lb').classList.remove('show')">×</span><img id="lbimg" src="" alt=""><div class="cap" id="lbcap"></div></div>
+<script>
+  document.querySelectorAll('img[data-full]').forEach(function(img){
+    img.addEventListener('click',function(){
+      document.getElementById('lbimg').src=this.dataset.full;
+      document.getElementById('lbcap').textContent=this.alt;
+      document.getElementById('lb').classList.add('show');
+    });
+  });
+  document.getElementById('lb').addEventListener('click',function(e){
+    if(e.target.id==='lb'||e.target.id==='lbimg') this.classList.remove('show');
+  });
+</script>
+</body>
+</html>

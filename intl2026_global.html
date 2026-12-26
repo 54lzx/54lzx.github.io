@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA 资料站 · 2026 国际服新学生图鉴</title>
+<style>
+:root{--bg:#0d0f15;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--cyan:#5bc8d6;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--text:#e8e6e1;--muted:#a8a9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(13,15,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px}
+.brand .m{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--cyan),var(--iris));display:grid;place-items:center;color:#0d1118;font-size:15px;font-weight:900}
+.brand span{color:var(--cyan)}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb a:hover{color:var(--cyan)}
+.crumb b{color:var(--cyan)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#14242c 0%,#141521 55%,#0d0f15 100%);border-bottom:2px solid var(--cyan)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(91,200,214,.14),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(155,127,212,.12),transparent 55%)}
+.hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:48px 24px 40px}
+.hero .eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:700}
+.hero h1{font-size:40px;letter-spacing:1px;margin:8px 0 6px}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),#a9e6ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{color:#c9cad2;font-size:14.5px;max-width:720px;line-height:1.9}
+.live-dot{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:rgba(91,200,214,.1);border:1px solid rgba(91,200,214,.35);color:var(--cyan);font-size:12px;padding:5px 13px;border-radius:16px}
+.live-dot i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero .stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.hero .stat b{font-size:25px;color:#fff;display:block;line-height:1.2}
+.hero .stat span{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:6px 13px;border-radius:18px;font-size:12.5px;cursor:pointer;transition:.18s}
+.tab:hover{border-color:var(--cyan);color:#fff}
+.tab.on{background:var(--cyan);border-color:var(--cyan);color:#0d1118;font-weight:700}
+.search input{background:var(--panel);border:1px solid var(--line);border-radius:18px;color:var(--text);padding:8px 15px 8px 34px;font-size:13px;width:220px;outline:none}
+.search input:focus{border-color:var(--cyan)}
+.search{position:relative}
+.search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.sec-title{font-size:17px;color:var(--gold);margin:32px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.card .img{height:210px;background:linear-gradient(150deg,#1c2330,#141821);position:relative;overflow:hidden;display:grid;place-items:center}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.card .img .ph{font-size:44px;font-weight:800;color:rgba(155,127,212,.35)}
+.card .img .star{position:absolute;top:8px;left:9px;font-size:11px;font-weight:800;background:rgba(0,0,0,.6);color:var(--gold);padding:2px 8px;border-radius:10px}
+.card .img .type{position:absolute;top:8px;right:9px;font-size:10px;background:rgba(91,200,214,.9);color:#0d1118;padding:2px 7px;border-radius:10px;font-weight:700}
+.card .body{padding:11px 13px 13px;flex:1;display:flex;flex-direction:column}
+.card .body h3{font-size:14.5px;color:#fff;line-height:1.35}
+.card .body .en{font-size:10.5px;color:var(--muted);margin-top:2px;min-height:15px}
+.card .body .date{font-size:11px;color:var(--cyan);margin-top:7px;font-weight:600}
+.card .body .school{font-size:11px;color:#c9a7e0;margin-top:3px}
+.card .body .note{font-size:11px;color:#a9abb5;line-height:1.55;margin-top:7px;flex:1}
+.empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px;grid-column:1/-1}
+/* 时间线表 */
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;font-size:13px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--panel2);color:var(--gold);font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td b{color:#fff}
+.tbl .d{color:var(--cyan);font-weight:600;white-space:nowrap}
+/* 更新日志 */
+.log{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:10px;padding:18px 22px}
+.log h3{color:var(--cyan);font-size:15px;margin-bottom:10px}
+.log ul{list-style:none}
+.log li{position:relative;padding:7px 0 7px 20px;border-bottom:1px solid var(--line);font-size:13px;color:#c9cad2}
+.log li:last-child{border-bottom:none}
+.log li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.log li b{color:#fff}
+.log .ld{color:var(--gold);font-weight:600;margin-right:8px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:22px;color:var(--muted);font-size:12.5px}
+.note b{color:var(--gold)}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:34px}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:6px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:31px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.card .img{height:170px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="brand"><div class="m">BA</div>资料站 <span>ARCHIVE</span></div>
+  <div class="crumb"><a href="index.html">BA 资料站</a> / <b>2026 国际服新学生图鉴</b></div>
+</div></div>
+
+<div class="hero"><div class="hero-in">
+  <div class="eyebrow">BLUE ARCHIVE · GLOBAL 2026</div>
+  <h1>2026 国际服 <span>新学生图鉴</span></h1>
+  <div class="desc">收录 2026 年国际服（Global）首次登场的学生与服装版本，按实装时间排列。含泳装、礼服、武装、魔法少女及主线新角色，配立绘与获取方式。数据随游戏更新持续补充。</div>
+  <div class="live-dot"><i></i>数据截止 2026-11-29 · 持续更新中</div>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">29</b><span>位新学生</span></div>
+    <div class="stat"><b id="sImg">15</b><span>张立绘</span></div>
+    <div class="stat"><b>11</b><span>个月份</span></div>
+    <div class="stat"><b id="sUpd">8</b><span>次更新记录</span></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="tabs" id="tabs"></div>
+    <div class="search"><input id="q" placeholder="搜索学生 / 学校 / 备注…"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+
+  <div class="sec-title">实装时间一览</div>
+  <table class="tbl" id="tbl"></table>
+
+  <div class="sec-title">更新日志</div>
+  <div class="log">
+    <h3>更新记录</h3>
+    <ul>
+      <li><span class="ld">2026-11-29</span><b>扩充立绘至 28 张</b> — 换用 SchaleDB 图库，补齐此前缺图的 13 位（FOX 小队仁子/胡桃/御伽、守月铃美、Kei、爱丽丝/英美/季/莉央武装版、绘里香、瞬与瞬小泳装、京极皋月泳装等），并修正 3 处译名错误（玲美→守月铃美、皐月→京极皋月、爱丽丝/英美罗马字）。</li>
+      <li><span class="ld">2026-11-29</span><b>初版建立</b> — 收录 1—11 月共 29 位国际服新学生，配置 15 张立绘，建立筛选与更新机制。</li>
+      <li><span class="ld">2026-11-17</span>国际服 5 周年第二波：<b>伊吕波(泳装)、伊吹(泳装)</b> 上线。</li>
+      <li><span class="ld">2026-11-10</span>国际服 5 周年 D-Day：<b>真琴(泳装)、皐月(泳装)</b> 上线；活动可得 <b>千秋(泳装)</b>。</li>
+      <li><span class="ld">2026-10-13</span>"岚过天晴"活动：<b>妃咲(泳装)、瞬(泳装)、瞬(小)(泳装)</b> 上线。</li>
+      <li><span class="ld">2026-09-15</span>怪谈追踪篇第 2 章：<b>无月(礼服)、遥香(礼服)</b> 上线。</li>
+      <li><span class="ld">2026-08-18</span>主线第 2 部开启：FOX 小队 <b>仁子、胡桃、御伽</b> 实装。</li>
+      <li><span class="ld">2026-01-17</span>年初泳装批次：<b>若藻(泳装)、野乃美(泳装)、绫音(泳装)</b> 上线。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>数据与更新说明：</b>本图鉴为静态页面，全部数据集中在文件底部脚本的 <code>DATA</code> 数组中。后续新增学生只需追加一条对象（姓名、罗马字、实装日期、月份、星级、服装类型、学校、立绘文件名、备注），卡片、筛选与时间线会自动生成；同时在上方的更新日志补一行即可。<b>当前"实时更新"指数据驱动的持续维护</b>——若需要自动抓取官方公告来更新，可另行接入定时任务。名单与日期整理自官方更新公告、GameKee、巴哈姆特 GNN、NamuWiki 等公开资料，译名采用简中通行译法；部分角色的星级/学校以游戏内为准，标注"—"表示公开资料未明确。立绘引自 <b>SchaleDB</b> 公开图库（按学生 ID 的全身立绘），仅作介绍用途。经核查，条目"阳葵(武装)/Hinata (Armed)"在官方 Wiki 与 SchaleDB 均无对应角色，疑为早期误译，已标注 ⚠ 存疑，待进一步核实。
+  </div>
+  <div class="footer">Generated 2026-11-29 · BA 资料站 · 2026 国际服新学生图鉴</div>
+</div>
+
+<div id="lb"><img src="" alt="放大图"></div>
+
+<script>
+/* ===== 数据区：新增学生只需在此追加对象 ===== */
+const DATA=[
+  {n:'若藻(泳装)',e:'Wakamo (Swimsuit)',d:'2026-01-17',m:1,r:3,t:'泳装',s:'格黑娜·万魔殿',img:'wakamo_swimsuit',note:'★3 泳装限定，神秘系打手。'},
+  {n:'野乃美(泳装)',e:'Nonomi (Swimsuit)',d:'2026-01-17',m:1,r:3,t:'泳装',s:'阿拜多斯·对策委员会',img:'nonomi_swimsuit',note:'★3 泳装限定。'},
+  {n:'绫音(泳装)',e:'Ayane (Swimsuit)',d:'2026-01-17',m:1,r:'—',t:'泳装',s:'阿拜多斯·对策委员会',img:'ayane_swimsuit',note:'年初泳装批次新增学生。'},
+  {n:'美咲(泳装)',e:'Misaki (Swimsuit)',d:'2026-01-27',m:1,r:3,t:'泳装',s:'阿里乌斯',img:'misaki_swimsuit',note:'★3 打手；EX 按目标减益数量对圆形范围造成伤害。'},
+  {n:'玲纱(魔法少女)',e:'Reisa (Magical)',d:'2026-03-10',m:3,r:3,t:'魔法少女',s:'圣三一·修复委员会',img:'reisa_magical',note:'★3 限定，"铝热粉"；粉白魔法裙＋法杖。'},
+  {n:'守月铃美(魔法少女)',e:'Suzumi (Magical)',d:'2026-03-10',m:3,r:3,t:'魔法少女',s:'圣三一·游戏开发部',img:'suzumi_magical',note:'★3 限定，"铝热白"；银发红瞳＋狐尾魔法少女。译名旧作"玲美/Reimi"。'},
+  {n:'月夜(礼服)',e:'Tsukuyo (Dress)',d:'2026-04-28',m:4,r:'—',t:'礼服',s:'—',img:'tsukuyo_dress',note:'礼服版本学生。'},
+  {n:'三千留(礼服)',e:'Michiru (Dress)',d:'2026-04-28',m:4,r:'—',t:'礼服',s:'—',img:'michiru_dress',note:'礼服版本学生。'},
+  {n:'莉央(武装)',e:'Rio (Armed)',d:'2026-05-26',m:5,r:3,t:'武装',s:'千年·研讨会',img:'rio_armed',note:'4.5 周年武装版本。'},
+  {n:'阳葵(武装)',e:'Hinata (Armed)',d:'2026-05-26',m:5,r:'—',t:'武装',s:'—',img:'',note:'⚠ 存疑：官方 Wiki 无此角色，或为误译，待核实。'},
+  {n:'季(武装)',e:'Toki (Armed)',d:'2026-05-26',m:5,r:1,t:'武装',s:'千年·游戏开发部',img:'toki_armed',note:'武装版本；TV 天线＋机械改造。'},
+  {n:'Kei',e:'Kei',d:'2026-06-09',m:6,r:3,t:'原创',s:'千年·特異現象捜査部',img:'kei',note:'FES 限定 ★3；白发红瞳＋大型狙击枪。'},
+  {n:'爱丽丝(武装)',e:'Aris (Armed)',d:'2026-06-09',m:6,r:3,t:'武装',s:'千年·游戏开发部',img:'aris_armed',note:'FES 限定 ★3；机甲化武装形态。'},
+  {n:'柚子(武装)',e:'Yuzu (Armed)',d:'2026-06-23',m:6,r:3,t:'武装',s:'千年·研讨会',img:'yuzu_armed',note:'一般招募追加。'},
+  {n:'英美(武装)',e:'Eimi (Armed)',d:'2026-06-23',m:6,r:3,t:'武装',s:'千年·特異現象捜査部',img:'emi_armed',note:'一般招募追加；武装版。'},
+  {n:'仁子',e:'Niko / FOX 2',d:'2026-08-18',m:8,r:3,t:'原创',s:'SRT·FOX 小队',img:'niko',note:'爆发型辅助；EX 解除 1 名友方减益并附加范围伤害提升。'},
+  {n:'胡桃',e:'Kurumi / FOX 3',d:'2026-08-18',m:8,r:3,t:'原创',s:'SRT·FOX 小队',img:'kurumi',note:'坦克；EX 展开战术护盾，结束时剩余护盾 50% 转为体力。'},
+  {n:'御伽',e:'Otogi / FOX 4',d:'2026-08-18',m:8,r:1,t:'原创',s:'SRT·FOX 小队',img:'otogi',note:'狙击；EX 切换射击姿势提升攻击/攻速/射程；活动奖励获得。'},
+  {n:'绘里香',e:'Erika',d:'2026-09-08',m:9,r:3,t:'原创',s:'格黑娜·万魔殿',img:'erika',note:'常驻实装（卫星村村长）。'},
+  {n:'无月(礼服)',e:'Mutsuki (Dress)',d:'2026-09-15',m:9,r:'—',t:'礼服',s:'格黑娜·便利屋 68',img:'mutsuki_dress',note:'神秘属性打手；EX 单体高额伤害。'},
+  {n:'遥香(礼服)',e:'Haruka (Dress)',d:'2026-09-15',m:9,r:'—',t:'礼服',s:'格黑娜·便利屋 68',img:'haruka_dress',note:'爆炸属性打手；EX 无视部分防御的范围爆发。'},
+  {n:'妃咲(泳装)',e:'Kisaki (Swimsuit)',d:'2026-10-13',m:10,r:3,t:'泳装',s:'山海经·玄龙门',img:'kisaki_swimsuit',note:'Striker/支援·前排；EX 降低最近 3 名前排费用 1 点。'},
+  {n:'瞬(泳装)',e:'Shun (Swimsuit)',d:'2026-10-13',m:10,r:3,t:'泳装',s:'山海经·玄龙门',img:'shun_swimsuit',note:'Striker/打手·后排；EX 单体伤害并追加连击。'},
+  {n:'瞬(小)(泳装)',e:'Shunling (Swimsuit)',d:'2026-10-13',m:10,r:3,t:'泳装',s:'山海经·玄龙门',img:'shunling_swimsuit',note:'同期登场的迷你版本；SchaleDB 作 Shunling。'},
+  {n:'真琴(泳装)',e:'Makoto (Swimsuit)',d:'2026-11-10',m:11,r:3,t:'泳装',s:'格黑娜·万魔殿',img:'makoto_swimsuit',note:'5 周年；神秘打手，范围内敌人越多伤害越高。'},
+  {n:'京极皋月(泳装)',e:'Satsuki (Swimsuit)',d:'2026-11-10',m:11,r:3,t:'泳装',s:'格黑娜·万魔殿',img:'satsuki_swimsuit',note:'振动系治愈师；防晒乳 3 层额外治疗并提升攻击。旧表误作"皐月/Sakurako"。'},
+  {n:'伊吕波(泳装)',e:'Iroha (Swimsuit)',d:'2026-11-17',m:11,r:3,t:'泳装',s:'格黑娜·万魔殿',img:'iroha_swimsuit',note:'5 周年第二波。'},
+  {n:'伊吹(泳装)',e:'Ibuki (Swimsuit)',d:'2026-11-17',m:11,r:3,t:'泳装',s:'格黑娜·万魔殿',img:'ibuki_swimsuit',note:'5 周年第二波。'},
+  {n:'千秋(泳装)',e:'Chiaki (Swimsuit)',d:'2026-11',m:11,r:1,t:'泳装',s:'格黑娜·万魔殿',img:'chiaki_swimsuit',note:'活动奖励 ★1。'}
+];
+/* ===== 数据区结束 ===== */
+
+const MONTHS=[['all','全部'],[1,'1月'],[3,'3月'],[4,'4月'],[5,'5月'],[6,'6月'],[8,'8月'],[9,'9月'],[10,'10月'],[11,'11月']];
+let curM='all', kw='';
+const tabs=document.getElementById('tabs'), grid=document.getElementById('grid');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function card(a){
+  const img=a.img?`<img src="intl2026/thumbs/${a.img}.png" data-full="intl2026/thumbs/${a.img}.png" alt="${esc(a.n)}">`:`<div class="ph">${esc(a.n.charAt(0))}</div>`;
+  const star=a.r==='—'?'★?':('★'.repeat(a.r));
+  return `<article class="card">
+    <div class="img" ${a.img?'data-zoom':''}>${img}<span class="star">${star}</span><span class="type">${esc(a.t)}</span></div>
+    <div class="body"><h3>${esc(a.n)}</h3><div class="en">${esc(a.e)}</div>
+    <div class="date">${esc(a.d)}</div><div class="school">${esc(a.s)}</div>
+    <div class="note">${esc(a.note)}</div></div></article>`;
+}
+function render(){
+  tabs.innerHTML=MONTHS.map(([k,l])=>`<div class="tab ${k==curM?'on':''}" data-m="${k}">${l}</div>`).join('');
+  tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{curM=t.dataset.m;render();});
+  const list=DATA.filter(a=>(curM==='all'||a.m==curM)&&(!kw||(a.n+a.e+a.s+a.note+a.t).toLowerCase().includes(kw.toLowerCase())));
+  grid.innerHTML=list.length?list.map(card).join(''):'<div class="empty">没有匹配的学生，换个关键词试试。</div>';
+  bindZoom();
+}
+function renderTbl(){
+  const rows=DATA.slice().sort((a,b)=>a.d.localeCompare(b.d));
+  document.getElementById('tbl').innerHTML='<tr><th>实装日期</th><th>学生</th><th>星级</th><th>类型</th><th>学校 / 备注</th></tr>'+
+    rows.map(a=>`<tr><td class="d">${esc(a.d)}</td><td><b>${esc(a.n)}</b><br><span style="color:var(--muted);font-size:11px">${esc(a.e)}</span></td><td>${a.r==='—'?'—':'★'+a.r}</td><td>${esc(a.t)}</td><td>${esc(a.s)}</td></tr>`).join('');
+}
+const lb=document.getElementById('lb'),lbimg=lb.querySelector('img');
+function bindZoom(){
+  document.querySelectorAll('[data-zoom]').forEach(el=>{
+    el.style.cursor='zoom-in';
+    el.onclick=()=>{const im=el.querySelector('img');if(im){lbimg.src=im.getAttribute('data-full');lb.classList.add('on');}};
+  });
+}
+lb.onclick=()=>{lb.classList.remove('on');lbimg.src='';};
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value.trim();render();});
+document.getElementById('sTotal').textContent=DATA.length;
+document.getElementById('sImg').textContent=DATA.filter(a=>a.img).length;
+render();renderTbl();
+</script>
+</body>
+</html>

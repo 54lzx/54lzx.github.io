@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · Start Your Engines! ～183号よ永遠に!～ 活动介绍</title>
+<style>
+:root{--bg:#0e1016;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--blue:#5b8fd6;--text:#e8e6e1;--muted:#a8a9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;padding-bottom:50px}
+.hero{position:relative;min-height:360px;background:linear-gradient(135deg,rgba(26,18,32,.95),rgba(14,16,22,.9)),url('covers/engine.jpg') center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 20px 32px;border-bottom:2px solid var(--rose)}
+.hero .eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:12px}
+.hero h1{font-size:32px;line-height:1.3;letter-spacing:.5px}
+.hero h1 span{color:var(--gold)}
+.hero .jp{color:var(--muted);font-size:14px;margin-top:8px}
+.hero .lead{color:#cfcdd2;font-size:14px;max-width:760px;margin-top:14px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.nav a{color:var(--muted);text-decoration:none;font-size:12.5px;padding:5px 12px;border-radius:6px;border:1px solid transparent}
+.nav a:hover{color:var(--gold);background:var(--panel2);border-color:var(--line)}
+h2{font-size:21px;color:var(--gold);margin:36px 0 14px;border-left:4px solid var(--rose);padding-left:12px}
+h3{font-size:16px;color:#d8c79f;margin:20px 0 8px}
+p{color:#d2d0d5;font-size:14px;margin:8px 0}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:14px 18px;margin:16px 0;color:var(--muted);font-size:13px}
+.note b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card .img{height:220px;overflow:hidden;background:#12141b;cursor:zoom-in}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .3s}
+.card .img:hover img{transform:scale(1.03)}
+.card .body{padding:14px 16px}
+.card .name{font-size:17px;font-weight:700;color:#fff}
+.card .jp{font-size:11.5px;color:var(--muted);margin-top:2px}
+.card .tags{margin:8px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin:0 4px 4px 0;background:var(--panel2);color:var(--gold);border:1px solid var(--line)}
+.tag.rose{background:rgba(180,67,94,.25);color:#f0b9c6;border-color:var(--rose)}
+.tag.blue{background:rgba(91,143,214,.2);color:#a9c9ef;border-color:var(--blue)}
+.card .desc{font-size:13px;color:#c9c7ce;line-height:1.7}
+.card .meta{font-size:11.5px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;font-size:13.5px;margin-top:12px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--gold);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.date{color:#e6d9c2;font-weight:600;white-space:nowrap}
+.timeline{position:relative;padding-left:24px;margin-top:14px}
+.timeline:before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin-bottom:12px}
+.tl-item:before{content:'';position:absolute;left:-22px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tl-item.cur:before{background:var(--rose);box-shadow:0 0 0 4px rgba(180,67,94,.2)}
+.tl-item .t{font-size:12px;color:var(--gold);font-weight:600}
+.tl-item .d{font-size:13px;color:#d2d0d5;margin-top:3px}
+.tl-item.cur{border-color:var(--rose);background:linear-gradient(90deg,rgba(180,67,94,.1),var(--panel))}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px}
+.step .n{color:var(--rose);font-size:13px;font-weight:700}
+.step .h{color:#fff;font-size:14px;font-weight:600;margin:4px 0 6px}
+.step .x{font-size:12.5px;color:var(--muted);line-height:1.65}
+.quote{background:var(--panel2);border-left:3px solid var(--rose);border-radius:6px;padding:14px 18px;margin:14px 0;color:#e4d9dd;font-size:14px;font-style:italic}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:20px}
+#lb{position:fixed;inset:0;background:rgba(6,7,10,.94);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:92vh;object-fit:contain;border-radius:6px}
+@media(max-width:700px){.hero h1{font-size:24px}.card .img{height:180px}table{font-size:12px}th,td{padding:8px}}
+</style></head><body>
+
+<div class="hero">
+  <div class="eyebrow">BLUE ARCHIVE · EVENT GUIDE</div>
+  <h1><span>Start Your Engines!</span><br>～Long live No. 183!～</h1>
+  <div class="jp">スタート・ユア・エンジン！～183号よ永遠に！～ · 第64期活动</div>
+  <div class="lead">"久经沙场的冠军们齐聚格黑娜。坦克竞速白热化之际，胜利女神会把微笑献给谁？"——183号特别班系列的最终章，一场以自由与尊严为赌注的坦克竞速。</div>
+</div>
+
+<div class="nav"><div class="wrap">
+  <a href="#overview">活动概览</a><a href="#story">剧情梗概</a><a href="#chars">新角色</a><a href="#game">小游戏</a><a href="#series">系列脉络</a>
+</div></div>
+
+<div class="wrap">
+
+<h2 id="overview">一、活动概览</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>活动名称</td><td>Start Your Engines! ～Long live No. 183!～（引擎启动！～183号永垂不朽!～）</td></tr>
+<tr><td>日文原名</td><td>スタート・ユア・エンジン！～183号よ永遠に！～</td></tr>
+<tr><td>日服档期</td><td><span class="date">2026/10/28 11:00 ～ 11/11 10:59</span>（奖励兑换至 11/18 10:59）</td></tr>
+<tr><td>参与条件</td><td>通关 Area 2-3</td></tr>
+<tr><td>新限定招募</td><td>★★★ <b>梓（赛车）</b>、★★★ <b>日富美（赛车）</b></td></tr>
+<tr><td>活动奖励角色</td><td>★ <b>拉娜</b>（通关活动剧情 01 免费获得）</td></tr>
+<tr><td>活动代币</td><td>选手通行证（Racer Pass）、格黑娜杯入场券、应援旗帜等</td></tr>
+<tr><td>主题小游戏</td><td>「狂飙！格黑娜杯！」坦克竞速</td></tr>
+<tr><td>限定家具</td><td>赛车游戏机（日富美/梓）、电脑工作台（拉娜）、奥德赛邮轮系列家具</td></tr>
+</table>
+<div class="note"><b>背景：</b>本作是 9 月活动「It's our Engine! ～逃离183号!～」的续篇/最终章。前作讲述红冬联邦学园的"183号特别班"为脱离处分、挑战格黑娜杯而筹备战车；本作则进入正赛，并以格黑娜为舞台展开。</div>
+
+<h2 id="story">二、剧情梗概</h2>
+<p>舞台转到<b>格黑娜学园</b>——"格黑娜杯"坦克竞速正赛在这里拉开帷幕。各地的好手云集，规则只有一条：<b>击中所有靶标，并率先返回起跑线</b>。然而开赛后，绝大多数选手便意外被淘汰，赛场暗流涌动。</p>
+<p>红冬联邦学园旧校舍"183号特别班"的三人（安娜、琴音、艾莉娜等）为争取撤销处分、脱离特别班，赌上自由参加比赛。前作中她们刚完成战车的制造，本作正是她们在强手如云的赛场上正面对决的时刻。</p>
+<p>另一方面，圣三一的<b>梓</b>与<b>日富美</b>也以各自的原因参战：日富美希望赢得<b>补考豁免</b>，与朋友们并肩参赛；而被称为"冰之魔女"的梓，则把这身赛车装扮自认为是"能自然融入赛场、散热性优秀的战术服装"——在旁人眼里，她只是穿着可爱装束的梓。</p>
+<div class="quote">"希望你阻止它——这场没有终点的争斗。"<br><span style="font-style:normal;color:var(--muted);font-size:12px">—— 前作宣传语，暗示183号特别班背后未解的冲突</span></div>
+<p>新角色<b>拉娜（古畑拉娜）</b>是183号特别班的一员，因入学考试时在 OMR 卡上直接填写分数被发现而受处分。她好奇心旺盛、常因一时兴起惹出意外，却极重视朋友与老师，在班内担任"副副委员长"，负责电算管理业务。她的加入为这支杂牌军注入了关键的 technical 力量。</p>
+
+<h2 id="chars">三、新角色图鉴</h2>
+<div class="grid">
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/azusa_racing.png" data-full="engine_start/thumbs/azusa_racing.png" alt="梓（赛车）"></div>
+    <div class="body">
+      <div class="name">白洲 梓（赛车）</div>
+      <div class="jp">白洲（しらす）アズサ · Shirasu Azusa</div>
+      <div class="tags"><span class="tag rose">★★★ 限定</span><span class="tag blue">圣三一·补习授课部</span><span class="tag">支援/后排</span></div>
+      <div class="desc">被称为"冰之魔女"的圣三一学生。把赛车服当作"散热性优秀的战术服装"，旁人只觉得她穿得很可爱。EX 技能入场应援 45 秒，提升费用回复并范围治疗。</div>
+      <div class="meta">声优：种崎敦美 · 生日 12/26 · 身高 149cm · 实装 2026/10/28</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/hifumi_racing.png" data-full="engine_start/thumbs/hifumi_racing.png" alt="日富美（赛车）"></div>
+    <div class="body">
+      <div class="name">阿慈谷 日富美（赛车）</div>
+      <div class="jp">阿慈谷（あじたに）ヒフミ · Ajitani Hifumi</div>
+      <div class="tags"><span class="tag rose">★★★ 限定</span><span class="tag blue">圣三一·补习授课部</span><span class="tag">支援</span></div>
+      <div class="desc">多情敏感、总觉得自己不起眼的少女。这次与重要的朋友们一起参加坦克赛车，目标是获得补考豁免。性格温和，容易被感动。</div>
+      <div class="meta">声优：本渡枫 · 生日 11/27 · 身高 158cm · 实装 2026/10/28</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/rana.png" data-full="engine_start/thumbs/rana.png" alt="拉娜"></div>
+    <div class="body">
+      <div class="name">古畑 拉娜</div>
+      <div class="jp">古畑（ふるはた）ラナ · Furuhata Rana</div>
+      <div class="tags"><span class="tag">★ 活动奖励</span><span class="tag blue">红冬联邦学园</span><span class="tag">183号特别班</span></div>
+      <div class="desc">183号特别班的"副副委员长"，负责电算管理。因入学考试时在 OMR 卡上直接填分数被发现而受处分。好奇心旺盛、重视朋友与老师。</div>
+      <div class="meta">声优：饭田光 · 生日 6/13 · 身高 135cm · 通关剧情01免费获得</div>
+    </div>
+  </div>
+</div>
+
+<h3>前作登场 · 183号特别班伙伴</h3>
+<div class="grid">
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/anna.png" data-full="engine_start/thumbs/anna.png" alt="仁木安娜"></div>
+    <div class="body">
+      <div class="name">仁木 安娜</div>
+      <div class="jp">仁木アンナ · Anna</div>
+      <div class="tags"><span class="tag blue">红冬联邦学园</span><span class="tag">183号特别班</span></div>
+      <div class="desc">前作「逃离183号!」实装的 ★3 学生，声优高森奈津美。183号特别班的核心成员之一，为本作的车赛主力。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/erina.png" data-full="engine_start/thumbs/erina.png" alt="二木艾莉娜"></div>
+    <div class="body">
+      <div class="name">二木 艾莉娜</div>
+      <div class="jp">二木エリナ · Erina</div>
+      <div class="tags"><span class="tag blue">红冬联邦学园</span><span class="tag">183号特别班</span></div>
+      <div class="desc">前作「逃离183号!」实装的 ★3 学生。183号特别班成员，与安娜、琴音一同为脱离特别班而战。</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="img"><img src="engine_start/thumbs/kotone.png" data-full="engine_start/thumbs/kotone.png" alt="琴音"></div>
+    <div class="body">
+      <div class="name">琴音</div>
+      <div class="jp">Kotone</div>
+      <div class="tags"><span class="tag blue">红冬联邦学园</span><span class="tag">183号特别班</span></div>
+      <div class="desc">183号特别班三人组成员之一，前作中与安娜、艾莉娜共同筹备战车，挑战格黑娜杯。</div>
+    </div>
+  </div>
+</div>
+
+<h2 id="game">四、小游戏「狂飙！格黑娜杯！」</h2>
+<p>通关活动剧情 12 后解锁的坦克竞速小游戏。战车自动沿赛道前进，玩家用左右键切换车道；撞到障碍会短暂加速，不撞则逐渐减速，弯道会漂移保速。起跑时找准时机点 START 可获得完美起步。</p>
+<div class="steps">
+  <div class="step"><div class="n">01 · 基本操作</div><div class="h">换道与加速</div><div class="x">左右切换车道；撞击障碍短暂加速，连续破坏积攒 COMBO 提升得分。</div></div>
+  <div class="step"><div class="n">02 · 资源</div><div class="h">燃油与道具</div><div class="x">燃油随时间消耗，耗尽即结束；拾取燃油道具补充，冲刺道具瞬间加速。</div></div>
+  <div class="step"><div class="n">03 · 对手</div><div class="h">主炮攻击</div><div class="x">对手战车切入时按攻击键开火，击毁对手可获大量分数并短暂冲刺。</div></div>
+  <div class="step"><div class="n">04 · BOSS</div><div class="h">1对1 单挑</div><div class="x">BOSS 关与战车一对一，需在自身燃油耗尽前把 BOSS 血量打空。</div></div>
+  <div class="step"><div class="n">05 · 养成</div><div class="h">自定义零件</div><div class="x">用 Custom Parts 升级战车的 HP、攻击、装填、极速、转弯等属性。</div></div>
+  <div class="step"><div class="n">06 · 门票</div><div class="h">参赛消耗</div><div class="x">每次入场消耗 400 选手通行证，限时 3:00；第8关"自由练习"免费但无奖励。</div></div>
+</div>
+
+<h2 id="series">五、系列脉络 · 183号特别班篇</h2>
+<div class="timeline">
+  <div class="tl-item"><div class="t">2026/09/23 – 10/07 · 第62期</div><div class="d"><b>It's our Engine! ～逃离183号!～</b> —— 红冬联邦学园篇。183号特别班为脱离处分挑战格黑娜杯，开始制造战车；新角色仁木安娜、二木艾莉娜实装。</div></div>
+  <div class="tl-item cur"><div class="t">2026/10/28 – 11/11 · 第64期</div><div class="d"><b>Start Your Engines! ～Long live No. 183!～</b> —— 格黑娜杯正赛篇。梓(赛车)、日富美(赛车)限定登场，拉娜免费获取；11/18 追加后日谈迷你故事「183 VS 227」。</div></div>
+</div>
+<div class="note"><b>命名对照：</b>日文「183号よ永遠に!」直译为"183号永垂不朽/直到永远"，中文社区有"183号永远加油!"等译法；英文官方作 "Long live No. 183!"。前作英文 "It's our Engine! ～Escape from No. 183!～"。系列舞台跨越红冬联邦学园与格黑娜学园。</div>
+
+<div class="footer">整理于 2026-11-29 · 资料来自 Blue Archive Wiki、官方公告与公开攻略 · 立绘引自 SchaleDB 公开图库，仅作介绍用途<br><a href="wildhunt.html" style="color:var(--gold);text-decoration:none">狂猎专题</a> · <a href="index.html" style="color:var(--gold);text-decoration:none">返回总主页</a></div>
+</div>
+
+<div id="lb"><img src="" alt="放大"></div>
+<script>
+const lb=document.getElementById('lb'),lbimg=lb.querySelector('img');
+document.querySelectorAll('.card .img').forEach(el=>{el.onclick=()=>{lbimg.src=el.querySelector('img').getAttribute('data-full');lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body></html>

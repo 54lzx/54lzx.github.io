@@ -1,247 +1,170 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="auto">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>个人主页</title>
-<meta name="description" content="我的个人网页">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA 资料站 · 蔚蓝档案剧情整理总入口</title>
 <style>
-  :root{
-    --bg:#fafaf9; --surface:#ffffff; --surface-2:#f4f4f2;
-    --text:#18181b; --muted:#71717a; --border:#e4e4e7;
-    --accent:#4f46e5; --accent-2:#0ea5e9;
-    --shadow:0 10px 30px -12px rgba(24,24,27,.12);
-    --radius:16px;
-  }
-  [data-theme="dark"]{
-    --bg:#0c0c0f; --surface:#16161b; --surface-2:#1f1f26;
-    --text:#f4f4f5; --muted:#a1a1aa; --border:#2c2c34;
-    --accent:#818cf8; --accent-2:#38bdf8;
-    --shadow:0 10px 30px -12px rgba(0,0,0,.6);
-  }
-  @media (prefers-color-scheme: dark){
-    [data-theme="auto"]{
-      --bg:#0c0c0f; --surface:#16161b; --surface-2:#1f1f26;
-      --text:#f4f4f5; --muted:#a1a1aa; --border:#2c2c34;
-      --accent:#818cf8; --accent-2:#38bdf8;
-      --shadow:0 10px 30px -12px rgba(0,0,0,.6);
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.7; -webkit-font-smoothing:antialiased;
-    transition:background .25s,color .25s;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  .grad{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{--bg:#0d0f15;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--blue:#5b8dd6;--text:#e8e6e1;--muted:#a8a9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-  /* 导航 */
-  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
-  .brand .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-  .nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;transition:transform .15s,border-color .15s}
-  .theme-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(13,15,21,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px}
+.brand .m{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--rose));display:grid;place-items:center;color:#14121c;font-size:15px;font-weight:900}
+.brand span{color:var(--gold)}
+.topbar .meta{font-size:12px;color:var(--muted)}
 
-  /* Hero */
-  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;padding:88px 0 72px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:999px;margin-bottom:22px}
-  .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-  h1{font-size:clamp(34px,5vw,56px);line-height:1.18;letter-spacing:-.04em;font-weight:800;margin-bottom:18px}
-  .lead{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:30px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;font-size:14px;font-weight:600;transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 20px -8px var(--accent)}
-  .btn-ghost{border:1px solid var(--border);background:var(--surface)}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#1b2030 0%,#141521 55%,#0d0f15 100%);border-bottom:2px solid var(--iris)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 22%,rgba(155,127,212,.16),transparent 60%),radial-gradient(ellipse at 18% 78%,rgba(91,141,214,.13),transparent 55%)}
+.hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:58px 24px 48px}
+.hero .eyebrow{color:var(--iris);letter-spacing:4px;font-size:12px;font-weight:700}
+.hero h1{font-size:46px;letter-spacing:2px;margin:8px 0 6px}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),#f0d9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{color:#c9cad2;font-size:15px;max-width:700px;line-height:1.9}
+.hero .stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.hero .stat b{font-size:26px;color:#fff;display:block;line-height:1.2}
+.hero .stat span{font-size:12px;color:var(--muted)}
 
-  /* 装饰代码卡片 */
-  .terminal{border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-  .terminal .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
-  .terminal .bar i{width:9px;height:9px;border-radius:50%;display:block}
-  .terminal .bar span{margin-left:8px;color:var(--muted);font-size:11px}
-  .terminal pre{padding:18px 20px;line-height:1.9;overflow-x:auto;color:var(--text)}
-  .c-key{color:var(--accent)} .c-str{color:#10b981} .c-com{color:var(--muted)} .c-fn{color:var(--accent-2)}
+/* 分区 */
+.sec-title{font-size:18px;color:var(--gold);margin:36px 0 16px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-title small{font-size:12px;color:var(--muted);font-weight:400}
 
-  /* 区块 */
-  section{padding:56px 0;border-top:1px solid var(--border)}
-  .sec-head{margin-bottom:28px}
-  .sec-head h2{font-size:26px;letter-spacing:-.03em;font-weight:750}
-  .sec-head p{color:var(--muted);font-size:14px;margin-top:4px}
-  .about p{color:var(--muted);max-width:680px;margin-bottom:22px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+/* 专题卡片 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.series{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.22s;min-height:290px;display:flex;flex-direction:column}
+.series.live{cursor:pointer}
+.series.live:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.series.soon{opacity:.72;cursor:default}
+.series .cover{position:relative;height:190px;overflow:hidden;background:#000}
+.series .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.series.live:hover .cover img{transform:scale(1.06)}
+.series.soon .cover img{filter:grayscale(.55) brightness(.7)}
+.series .cover .ovl{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(13,15,21,.92))}
+.series .cover .no{position:absolute;top:14px;left:16px;font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.series .cover .status{position:absolute;top:14px;right:16px;font-size:11px;padding:3px 11px;border-radius:12px;font-weight:700}
+.status.live{background:var(--gold);color:#16131c}
+.status.soon{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.series .cover .ctitle{position:absolute;bottom:16px;left:18px;right:18px;font-size:24px;font-weight:800;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.series .body{padding:16px 20px 18px;flex:1;display:flex;flex-direction:column}
+.series .body .sub{font-size:12px;color:var(--muted);margin-bottom:6px}
+.series .body .desc{font-size:13.5px;color:#c2c3cc;line-height:1.75;flex:1}
+.series .body .meta{display:flex;gap:14px;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+.series .body .meta b{color:#fff;font-size:14px}
+.series .enter{align-self:flex-start;margin-top:12px;font-size:12.5px;color:var(--gold);border-bottom:1px solid transparent;transition:.18s}
+.series.live:hover .enter{border-bottom-color:var(--gold)}
+.series.soon .enter{color:#6c6e7a}
 
-  /* 作品卡片 */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s,border-color .18s}
-  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
-  .card .icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);font-size:18px}
-  .card h3{font-size:16px;font-weight:700}
-  .card p{font-size:13.5px;color:var(--muted);flex:1}
-  .card .more{font-size:13px;font-weight:600;color:var(--accent)}
-  .card .more:hover{text-decoration:underline}
+/* 未来专题占位行 */
+.future{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fcard{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;opacity:.65}
+.fcard .ic{font-size:22px;color:var(--iris);margin-bottom:6px}
+.fcard h4{font-size:14px;color:#d7d8de;margin-bottom:4px}
+.fcard p{font-size:12px;color:var(--muted)}
 
-  /* 联系 */
-  .links{display:flex;flex-wrap:wrap;gap:12px}
-  .link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:14px;font-weight:500;transition:border-color .15s,transform .15s}
-  .link:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .link svg{width:16px;height:16px;flex:none}
-
-  footer{padding:32px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-  .reveal.show{opacity:1;transform:none}
-
-  @media (max-width:760px){
-    .hero{grid-template-columns:1fr;gap:32px;padding:56px 0 48px}
-    .terminal{display:none}
-    .nav-links{gap:14px;font-size:13px}
-    .nav-links a:nth-child(2){display:none}
-  }
+/* 说明 */
+.site-note{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--iris);border-radius:10px;padding:18px 22px}
+.site-note h3{color:var(--iris);font-size:15px;margin-bottom:8px}
+.site-note p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.site-note code{background:var(--bg2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:#e6d9c2;font-size:12px}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:36px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.future{grid-template-columns:1fr}.hero h1{font-size:34px}}
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     只需要改这一处！把下面的个人信息换成你自己的，保存即可。
-     ============================================================ -->
-<script>
-const SITE = {
-  project: "夏虫语冰",              // 项目 / 站点名（浏览器标题、导航、页脚）
-  name: "Makihaibara",             // 你的名字（Hero 大标题）
-  handle: "@Makihaibara",          // 代码卡片里的账号
-  role: "夏虫语冰 · 个人主页",      // 顶部小标签
-  greeting: "你好，我是",           // Hero 开头
-  intro: "在这里记录我写的代码、做过的项目和一点想法。这个页面由 AI 协助实现，托管在 GitHub Pages，随时更新。",
-  about: "我目前正在学习编程与 Web 开发，喜欢把想法变成能跑起来的小东西。平时折腾前端、自动化脚本和 AI 工具，也写一点笔记。欢迎交流，一起把有趣的点子做出来。",
-  skills: ["HTML / CSS", "JavaScript", "Python", "Git", "AI 辅助编程", "Linux", "GitHub Pages"],
-  projects: [
-    { icon:"✦", title:"夏虫语冰", desc:"我的个人主页项目：由 AI 协助编写，托管在 GitHub Pages，零成本、自动 HTTPS，改一行代码就能更新。", href:"https://github.com/54lzx/54lzx.github.io" },
-    { icon:"⚙", title:"小工具 / 脚本", desc:"一个解决自己日常问题的自动化小工具，写成后可挂在这里。（示例项目，请替换）", href:"#" },
-    { icon:"◈", title:"正在做的项目", desc:"留出位置给下一个作品：博客、笔记站、AI 实验都可以。（示例项目，请替换）", href:"#" }
-  ],
-  email: "93147712@qq.com",        // 联系邮箱
-  github: "https://github.com/54lzx",
-  domain: "54lzx.github.io"        // 免费网址（GitHub Pages）
-};
-</script>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark" id="brandMark">Y</span><span id="brandName"></span></a>
-    <nav class="nav-links">
-      <a href="#about">关于</a>
-      <a href="#projects">作品</a>
-      <a href="#contact">联系</a>
-    </nav>
-    <button class="theme-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><div class="m">BA</div>资料站 <span>ARCHIVE</span></div>
+    <div class="meta">蔚蓝档案 · 剧情与角色资料整理 · 持续更新中</div>
   </div>
-</header>
+</div>
 
-<main class="wrap" id="top">
-  <div class="hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span><span id="role"></span></div>
-      <h1><span id="greeting"></span><br><span class="grad" id="heroName"></span></h1>
-      <p class="lead" id="intro"></p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projects">看看我的作品 →</a>
-        <a class="btn btn-ghost" href="#contact">联系我</a>
-      </div>
-    </div>
-    <div class="terminal" aria-hidden="true">
-      <div class="bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>about.js</span></div>
-      <pre><span class="c-key">const</span> me = {
-  <span class="c-key">name</span>: <span class="c-str" id="codeName"></span>,
-  <span class="c-key">handle</span>: <span class="c-str" id="codeHandle"></span>,
-  <span class="c-key">project</span>: <span class="c-str" id="codeProject"></span>,
-  <span class="c-key">role</span>: <span class="c-str" id="codeRole"></span>,
-  <span class="c-key">stack</span>: [<span class="c-str">"HTML/CSS"</span>, <span class="c-str">"JS"</span>, <span class="c-str">"AI"</span>],
-  <span class="c-key">status</span>: <span class="c-str">"building ✨"</span>
-};
-
-<span class="c-fn">console.log</span>(me.name + <span class="c-str">" 的个人主页"</span>);
-<span class="c-com">// 由 AI 协助编写 · 0 元托管</span></pre>
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">BLUE ARCHIVE · STORY ARCHIVE</div>
+    <h1>蔚蓝档案 <span>资料站</span></h1>
+    <div class="desc">按剧情专题整理蔚蓝档案的设定、角色与故事。每个专题拥有独立次级首页，持续扩充——目前收录【狂猎艺术学园】【2026 国际服新学生图鉴】【183号特别班篇】，【FOX 小队】等专题筹备中。</div>
+    <div class="stats">
+      <div class="stat"><b id="sn">3</b><span>个已上线专题</span></div>
+      <div class="stat"><b>8</b><span>篇图文档案</span></div>
+      <div class="stat"><b>46</b><span>位角色收录</span></div>
+      <div class="stat"><b>47</b><span>张图片素材</span></div>
     </div>
   </div>
+</div>
 
-  <section id="about" class="about reveal">
-    <div class="sec-head"><h2>关于我</h2><p>一点自我介绍</p></div>
-    <p id="aboutText"></p>
-    <div class="tags" id="skills"></div>
-  </section>
+<div class="wrap">
+  <div class="sec-title">剧情专题 <small>点击已上线专题进入次级首页</small></div>
+  <div class="grid" id="grid"></div>
 
-  <section id="projects" class="reveal">
-    <div class="sec-head"><h2>作品与项目</h2><p>把做过的东西放在这里</p></div>
-    <div class="grid" id="projectGrid"></div>
-  </section>
+  <div class="sec-title">规划中的专题 <small>后续持续整理</small></div>
+  <div class="future" id="future"></div>
 
-  <section id="contact" class="reveal">
-    <div class="sec-head"><h2>联系我</h2><p>欢迎来信、提 issue 或一起做点东西</p></div>
-    <div class="links" id="contactLinks"></div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <span id="footerLeft"></span>
-  <span>用 AI 编写 · 静态托管 · 无追踪</span>
-</footer>
+  <div class="site-note">
+    <h3>站点结构 · 拓展说明</h3>
+    <p>本站采用两层结构：<b>总主页</b>（本页 <code>index.html</code>）只负责专题导航，<b>次级首页</b>（如 <code>wildhunt.html</code>）承载各专题的具体档案。新增专题时，复制一个次级首页、替换其中的 <code>ARTICLES</code> 数据与文案，再在下方 <code>SERIES</code> 数组登记一条即可。</p>
+    <p>专题状态分 <code>live</code>（已上线，可点击进入）与 <code>soon</code>（筹备中，仅展示）。规划中的专题写在 <code>FUTURE</code> 数组。封面统一放 <code>covers/</code>，建议尺寸 1200×560。所有文件均为本地资源，可整体打包迁移。</p>
+  </div>
+  <div class="footer">Generated 2026-11-29 · BA 资料站 · 整理自公开资料，仅作介绍用途</div>
+</div>
 
 <script>
-(function(){
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const $ = id => document.getElementById(id);
+/* ===== 已上线专题：新增专题在这里追加 ===== */
+const SERIES=[
+  {
+    id:'wildhunt', no:'SERIES 01', status:'live',
+    title:'狂猎艺术学园', sub:'Wild Hunt Academy of Arts',
+    desc:'以"极致艺术"为核心的学园。收录学园设定、11 位角色图鉴、六个关键活动剧情与多服上线时间线，含真奈美的角色介绍与塑造解析。',
+    cover:'covers/campus.jpg', url:'wildhunt.html',
+    meta:[['6','篇档案'],['11','位角色'],['26','张图片']]
+  },
+  {
+    id:'intl2026', no:'SERIES 02', status:'live',
+    title:'2026 国际服新学生', sub:'Blue Archive Global 2026 · New Students',
+    desc:'收录 2026 年国际服首次登场的学生与服装版本，按实装月份排列，支持筛选与搜索。随游戏更新持续补充。',
+    cover:'covers/intl2026.jpg', url:'intl2026_global.html',
+    meta:[['29','位学生'],['28','张立绘'],['实时','更新']]
+  },
+  {
+    id:'engine183', no:'SERIES 03', status:'live',
+    title:'183号特别班篇', sub:'Start Your Engines! ~Long live No. 183!~',
+    desc:'红冬联邦学园"183号特别班"的格黑娜杯坦克竞速篇。含活动概览、剧情梗概、三位新角色与系列脉络（前作「逃离183号!」）。',
+    cover:'covers/engine.jpg', url:'引擎启动_183号活动介绍.html',
+    meta:[['1','篇档案'],['6','位角色'],['2','期活动']]
+  }
+];
 
-  document.title = SITE.project + " · " + SITE.name;
-  $("brandMark").textContent = (SITE.name.trim()[0] || "M").toUpperCase();
-  $("brandName").textContent = SITE.project;
-  $("role").textContent = SITE.role;
-  $("greeting").textContent = SITE.greeting;
-  $("heroName").textContent = SITE.name;
-  $("intro").textContent = SITE.intro;
-  $("aboutText").textContent = SITE.about;
-  $("codeName").textContent = '"' + SITE.name + '"';
-  $("codeHandle").textContent = '"' + SITE.handle + '"';
-  $("codeProject").textContent = '"' + SITE.project + '"';
-  $("codeRole").textContent = '"' + SITE.role + '"';
-  $("footerLeft").textContent = "© " + new Date().getFullYear() + " " + SITE.name + " · " + SITE.project + " · " + SITE.domain;
+/* ===== 规划中的专题 ===== */
+const FUTURE=[
+  {ic:'狐', title:'FOX 小队专题', desc:'SRT 特殊学园 · 主线第 2 部'},
+  {ic:'兔', title:'RABBIT 小队专题', desc:'SRT 特殊学园 · 主线对手篇'},
+  {ic:'＋', title:'更多剧情专题', desc:'持续整理中，敬请期待'}
+];
 
-  $("skills").innerHTML = SITE.skills.map(s => '<span class="tag">' + esc(s) + '</span>').join("");
-  $("projectGrid").innerHTML = SITE.projects.map(p =>
-    '<article class="card"><div class="icon">' + esc(p.icon) + '</div>' +
-    '<h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>' +
-    (p.href && p.href !== '#' ? '<a class="more" href="' + esc(p.href) + '" target="_blank" rel="noopener">查看详情 →</a>' : '<span class="more">待补充链接</span>') +
-    '</article>'
-  ).join("");
-
-  const mail = '<a class="link" href="mailto:' + esc(SITE.email) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>' + esc(SITE.email) + '</a>';
-  const gh = SITE.github ? '<a class="link" href="' + esc(SITE.github) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>' : '';
-  $("contactLinks").innerHTML = mail + gh;
-
-  // 主题切换
-  const btn = $("themeBtn");
-  const saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.dataset.theme = saved;
-  btn.addEventListener("click", () => {
-    const cur = document.documentElement.dataset.theme;
-    const dark = cur === "dark" || (cur === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  });
-
-  // 滚动淡入
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } }), { threshold:.08 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-})();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(){
+  document.getElementById('grid').innerHTML=SERIES.map(s=>{
+    const live=s.status==='live';
+    return `<article class="series ${live?'live':'soon'}" ${live?`onclick="location.href='${s.url}'"`:''}>
+      <div class="cover"><img src="${s.cover}" alt="${esc(s.title)}"><div class="ovl"></div>
+        <span class="no">${esc(s.no)}</span><span class="status ${s.status}">${live?'已上线':'筹备中'}</span>
+        <div class="ctitle">${esc(s.title)}</div></div>
+      <div class="body"><div class="sub">${esc(s.sub)}</div><div class="desc">${esc(s.desc)}</div>
+        <div class="meta">${s.meta.map(m=>`<span><b>${m[0]}</b> ${m[1]}</span>`).join('')}</div>
+        <span class="enter">${live?'进入专题 →':'即将推出'}</span>
+      </div></article>`;
+  }).join('');
+  document.getElementById('future').innerHTML=FUTURE.map(f=>`<div class="fcard"><div class="ic">${f.ic}</div><h4>${esc(f.title)}</h4><p>${esc(f.desc)}</p></div>`).join('');
+  document.getElementById('sn').textContent=SERIES.filter(s=>s.status==='live').length;
+}
+render();
 </script>
 </body>
 </html>

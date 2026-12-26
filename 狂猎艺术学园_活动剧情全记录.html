@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 狂猎艺术学园 活动剧情全记录</title>
+<style>
+  :root{--bg:#0e1016;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--text:#e8e6e1;--muted:#a8a9b3;--green:#2f5d4a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;padding-bottom:60px}
+  .hero{position:relative;height:340px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,22,.35),rgba(14,16,22,.96))}
+  .hero .inner{position:relative;z-index:2;padding:0 20px}
+  .hero h1{font-size:38px;letter-spacing:2px;text-shadow:0 3px 20px #000}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:#d7d3ca;margin-top:10px;font-size:14px;letter-spacing:1px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:30px}
+  .intro p{color:var(--muted);font-size:14.5px;margin:8px 0}
+  .intro b{color:var(--gold)}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 0}
+  .nav a{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 14px;border-radius:20px;text-decoration:none;font-size:12.5px;transition:.2s}
+  .nav a:hover{border-color:var(--gold);color:var(--gold)}
+  /* timeline */
+  .tl{position:relative;margin-top:36px;padding-left:44px}
+  .tl::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--rose),var(--gold))}
+  .act{position:relative;margin-bottom:38px}
+  .act::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+  .act.latest::before{border-color:var(--rose);box-shadow:0 0 12px var(--rose)}
+  .act h2{font-size:22px;color:var(--gold);margin-bottom:2px}
+  .act .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .act .sub .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:2px 8px;margin-right:6px}
+  .act .sub .tag.hot{background:var(--rose);border-color:var(--rose);color:#fff}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card p{color:#d5d4d8;font-size:14px;margin:9px 0}
+  .card b{color:var(--gold)}
+  .card .label{display:inline-block;color:var(--rose);font-weight:700;font-size:13px;margin-top:12px}
+  .quote{border-left:3px solid var(--gold);padding:8px 14px;color:#e6d9c2;font-style:italic;background:var(--panel2);border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+  .shots{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .shots img{width:calc(33.33% - 6px);border-radius:8px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:.2s}
+  .shots img:hover{border-color:var(--gold)}
+  @media(max-width:640px){.shots img{width:calc(50% - 4px)}}
+  .threads{margin-top:44px}
+  h2.big{font-size:24px;border-left:4px solid var(--rose);padding-left:14px;margin-bottom:16px}
+  .tcard{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
+  .tcard h3{color:var(--gold);font-size:16px;margin-bottom:6px}
+  .tcard p{color:var(--muted);font-size:13.5px}
+  .note{background:#1b2029;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:13px;margin-top:26px}
+  .footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:44px}
+  #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+  #lb.show{display:flex}
+  #lb img{max-width:94vw;max-height:82vh;object-fit:contain;border-radius:6px}
+  #lb .cap{color:#ccc;font-size:13px;margin-top:14px}
+  #lb .close{position:absolute;top:20px;right:28px;color:#fff;font-size:30px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="wildhunt_campus.jpg" alt="狂猎艺术学园">
+  <div class="inner">
+    <h1>狂猎艺术学园 · <span>活动剧情全记录</span></h1>
+    <p>从怪谈 exploring 到伪画博弈，再到象牙塔的来客 —— 狂猎篇故事完整时间线</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="intro">
+    <p>狂猎艺术学园是《蔚蓝档案》中登场较晚、却迅速铺开完整故事线的学园。它没有一口气讲完，而是把线索藏在<strong>一个个活动</strong>里：404 宿舍的怪谈、慈爱的怪盗的预告函、伪画与真迹的赌局、评议会长从不示人的美术馆……直到最新活动，所有伏笔似乎都指向同一个问题——<b>「艺术的价值，究竟由谁定义？」</b></p>
+    <p>下面按剧情时间线，逐一梳理狂猎篇的六个关键活动。</p>
+  </div>
+
+  <div class="nav">
+    <a href="#a0">序章</a><a href="#a1">纯白的预告信</a><a href="#a2">-ive aLIVE!</a><a href="#a3">神秘学研究会</a><a href="#a4">未确认谜团</a><a href="#a5">伪画与美学</a><a href="#a6">象牙塔与不速之客</a>
+  </div>
+
+  <div class="tl">
+
+    <!-- 序章 -->
+    <div class="act" id="a0">
+      <h2>序章 · 狂猎之门</h2>
+      <div class="sub"><span class="tag">学园初登场</span><span class="tag">2025年8月（日服）</span></div>
+      <div class="card">
+        <p>一座以星形要塞为布局、以文艺复兴美学为骨的学园出现在基沃托斯。校规严苛到近乎苛刻，安保森严，然而学生们却用层出不穷的"创造性反抗"回应——这便是狂猎的第一印象：<b>艺术、哥特、神秘学与隐藏在秩序之下的自由</b>。</p>
+        <p>最先揭开了学园面纱的，是住在第 4 宿舍 404 室的"神秘学研究会"，以及那名游走于暗处的"慈爱的怪盗"。</p>
+        <div class="shots">
+          <img src="gallery/thumbs/akira_0.png" data-full="gallery/thumbs/akira_0.png" alt="清澄晶（慈爱的怪盗）立绘">
+        </div>
+      </div>
+    </div>
+
+    <!-- 第一幕 -->
+    <div class="act" id="a1">
+      <h2>第一幕 · 纯白的预告信 ～虚饰之馆与美学的所在之处～</h2>
+      <div class="sub"><span class="tag">关键角色：清澄晶</span><span class="tag">怪盗初登场</span></div>
+      <div class="card">
+        <p>晶向倒卖艺术品的"明太郎"发出一封预告函，表面是要盗取艺术品，实则借机暗示此地藏着一个地下拍卖场。游戏开发部扮成 C&C、砂狼白子（时）扮成兔女郎卷入其中，在被明太郎围攻之际，晶出手相救。</p>
+        <p>确认彼此利害一致后，双方选择合作。晶在最后展现出绝技，与众人的努力下成功夺回艺术品。逃走途中，她还录下老师的语音，反复重播了三遍——这位怪盗对老师的心动，从一开始就埋下了伏笔。</p>
+        <span class="label">看点</span>
+        <p>"慈爱的怪盗"的真实身份此时仍不明朗；她那句"下次见面会是怎样的演出，连我自己也不知道"，奠定了她贯穿狂猎篇的神秘气质。</p>
+        <div class="quote">"怪盗啊……总是期盼着能有位侦探来将自己捕获的。" —— 清澄晶</div>
+      </div>
+    </div>
+
+    <!-- 第二幕 -->
+    <div class="act" id="a2">
+      <h2>第二幕 · -ive aLIVE!</h2>
+      <div class="sub"><span class="tag">关键角色：椎名纺希</span><span class="tag">死亡金属</span></div>
+      <div class="card">
+        <p>纺希在公园睡觉时遇见了爱莉与老师，得知来龙去脉后，决定为乐队写一首曲子。甜点部的乐队活动结束后，老师前去观看纺希的演出——却目睹了她那<strong>惊世骇俗的死亡金属现场</strong>。那位平日温柔脱线、说话像童话的少女，在舞台上的爆发力判若两人。</p>
+        <p>这场活动让纺希"实用音乐专业＋校外死亡金属乐队"的反差设定深入人心，也为她后来加入神秘研——"想用死亡咆哮召唤恶魔"——提供了注脚。</p>
+        <div class="shots">
+          <img src="gallery/thumbs/tsumugi_1.png" data-full="gallery/thumbs/tsumugi_1.png" alt="纺希新版立绘">
+          <img src="gallery/thumbs/tsumugi_2.png" data-full="gallery/thumbs/tsumugi_2.png" alt="纺希记忆大厅">
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三幕 -->
+    <div class="act" id="a3">
+      <h2>第三幕 · 我们是神秘学研究会！ ～学园的不可思议与古老的咒语～</h2>
+      <div class="sub"><span class="tag">新角色：白尾绘里、板垣鹿江</span><span class="tag">首次深入狂猎</span></div>
+      <div class="card">
+        <p>这是玩家真正踏入狂猎学园的起点。纺希带着老师参观校园，认识了 404 室的伙伴们：执着于画出《创世的影像》的会长绘里、僵尸系少女鹿江、以及嘴上不信神秘学却总被拉来参加的蕾娜。一行人走访美术馆、艺术之街等"怪谈景点"做社团活动，结果一路引起骚乱。</p>
+        <p>回到宿舍后，她们<strong>召唤了恶魔</strong>——爆炸引来舍监队，神秘研连同老师一起被关进禁闭室。所幸鹿江与舍监队干部"米莉亚"（实为晶）是好友，托关系把五人放了出来。</p>
+        <span class="label">高潮 · 魔法阵计划</span>
+        <p>大家决定完成一个能实现愿望的魔法阵，调查后发现阵法必须穿过舍监队宿舍。行动当晚，舍监队穷追不舍；就在四人被逼到绝境时，蕾娜敲响"无名之钟"引开守卫，魔法阵终于完成。绘里的法阵获得了认可，纺希得到了新曲灵感，鹿江的"前世缘分"得以延续，蕾娜也收获了属于自己的快乐。</p>
+        <span class="label">伏笔</span>
+        <p>晶现身传达了评议会长真奈美对魔法阵的"艺术认可"——这是真奈美首次以间接方式登场。剧情最后，晶主动向老师坦白：<b>自己就是"慈爱的怪盗"</b>。而真奈美也通过远程通话称赞魔法阵是"美丽的艺术品"。</p>
+        <div class="shots">
+          <img src="gallery/thumbs/eri_0.png" data-full="gallery/thumbs/eri_0.png" alt="白尾绘里立绘">
+          <img src="gallery/thumbs/kanoe_0.png" data-full="gallery/thumbs/kanoe_0.png" alt="板垣鹿江立绘">
+          <img src="gallery/thumbs/rena_0.png" data-full="gallery/thumbs/rena_0.png" alt="衣斐蕾娜立绘">
+        </div>
+      </div>
+    </div>
+
+    <!-- 第四幕 -->
+    <div class="act" id="a4">
+      <h2>第四幕 · 基沃托斯·未确认谜团 ～追寻未知生物槌之子～</h2>
+      <div class="sub"><span class="tag">关键角色：衣斐蕾娜</span><span class="tag">都市传说</span></div>
+      <div class="card">
+        <p>为了"证伪"灵异现象，蕾娜与网友木乃香、翼相约寻找传说中的未知生物"槌之子"。四人一路遭遇可疑的巴士、发出警告的路人，还在山上挖出一个装着石像的不祥木盒——埋回去后它却又自行现身地面。电话亭变身的机器人前来复仇，唯一通向外界的桥也被破坏。</p>
+        <p>这一切都是太妹们的阴谋：她们散布"槌之子"的谣言，就是为了引导木乃香单独行动。最终木乃香轻松制服了所有太妹，危机化解。事后蕾娜把经历分享给神秘研的舍友，三人却露出了欣慰的目光——她们知道，蕾娜其实很享受这样的冒险。</p>
+        <div class="shots">
+          <img src="gallery/thumbs/rena_1.png" data-full="gallery/thumbs/rena_1.png" alt="蕾娜记忆大厅">
+        </div>
+      </div>
+    </div>
+
+    <!-- 第五幕 -->
+    <div class="act" id="a5">
+      <h2>第五幕 · 为谁而存在的艺术 ～伪画与美学的去向～</h2>
+      <div class="sub"><span class="tag">新角色：樱井美代、若狭冬优、薄叶律</span><span class="tag">国服译名：为谁而存的艺术</span></div>
+      <div class="card">
+        <p>老师踏入狂猎后，被从天而降的走私品砸晕，醒来时已身处第 5 宿舍 402 室——特殊交易部的"黑市"。部长美代是个想金盆洗手却总失败的胆小鬼，主修文学的她拥有覆盖全校的地下网络；营业担当冬优爱耍帅却不接盗窃委托；负责实务的律拥有怪力，主修雕刻。</p>
+        <span class="label">委托与博弈</span>
+        <p>冬优接到一项特殊委托：把名画<strong>「谁会喜爱紫与蓝」</strong>的赝品换为真品。美代内心挣扎后决定接手。与此同时，"慈爱的怪盗"晶向赝品委托人发出预告函，并以舍监队干部的身份接下"防范怪盗"的委托——一场监守自盗。</p>
+        <p>预告时间到，晶放下烟幕换装，打败看守后夺走特殊交易部携带的画作，却发现那是赝品。老师现身，双方交换情报，终于看清委托人的真正目的：<b>用赝品替换真品，借展览报复社会</b>。因美学理念不合，晶与美代一度谈崩；正当怪盗拂袖而去时，藏在一旁的律徒手推倒大树拦住去路，为美代争取到机会。</p>
+        <span class="label">赌局与结局</span>
+        <p>美代提出赌约：<strong>将真品与赝品同时展出</strong>，若观众能认出真品，怪盗就放弃行动。展览当天，观众全都聚集在真品之前——美代赢了。她的底气来自律初见赝品时脱口而出的那句"真漂亮啊"：那并不像是对画作的形容，让她相信人们天生具备分辨真伪的能力。委托人被晶以赝品制造罪当场逮捕。</p>
+        <div class="quote">"因为怪盗啊……总是期盼着能有位侦探来将自己捕获的。" —— 清澄晶</div>
+        <div class="shots">
+          <img src="gallery/thumbs/miyo_0.png" data-full="gallery/thumbs/miyo_0.png" alt="樱井美代立绘">
+          <img src="gallery/thumbs/fuyu_0.png" data-full="gallery/thumbs/fuyu_0.png" alt="若狭冬优立绘">
+          <img src="gallery/thumbs/ritsu_0.png" data-full="gallery/thumbs/ritsu_0.png" alt="薄叶律立绘">
+        </div>
+      </div>
+    </div>
+
+    <!-- 第六幕 -->
+    <div class="act latest" id="a6">
+      <h2>第六幕 · 被操纵的艺术 ～象牙塔与不速之客～</h2>
+      <div class="sub"><span class="tag hot">最新活动 · 2026/11/25</span><span class="tag">新角色：云类鹫真奈美、云林院乌拉拉</span></div>
+      <div class="card">
+        <p>故事终于来到权力中枢。狂猎艺术学院的学生会"艺术评议会"向老师提出协助调查的请求：市面上出现了<strong>一个不管什么破烂都肯出高价的买家</strong>。价值标准本就因人而异，但评议会主席却因此越发感到危机——这位来路不明的买家，对狂猎而言，究竟是不是一位不速之客？</p>
+        <p>会长真奈美，人称"贪欲收藏家"，拥有一座除自己外从未让任何人进入的私人美术馆，据说藏着传说级艺术品。副会长乌拉拉，表面是温柔怯懦的千金小姐，实则承担评议会大半工作，身边还流传着"玫瑰园"私人武装的传闻。两人共同演绎这场围绕"收藏欲望"展开的新章。</p>
+        <div class="quote">"这一瞬间，同样也可以称之为感官的艺术吧。我准备好纪念品咯。" —— 云类鹫真奈美</div>
+        <div class="quote">"和老师在一起的话……秘密就会越来越多呢。" —— 云林院丽良（乌拉拉）</div>
+        <p><b>活动玩法：</b>通关收集"狂猎的印章""玛娜美的特别兑换券""昂贵的蔷薇"，参与"寻宝"翻格子玩法，可兑换家具「评议会会长专用椅」「实木花台」等奖励。活动持续至 12 月 9 日。</p>
+        <div class="shots">
+          <img src="gallery/thumbs/manami_0.png" data-full="gallery/thumbs/manami_0.png" alt="真奈美记忆大厅">
+          <img src="gallery/thumbs/urara_0.png" data-full="gallery/thumbs/urara_0.png" alt="乌拉拉记忆大厅">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="threads">
+    <h2 class="big">贯穿全篇的三条暗线</h2>
+    <div class="tcard">
+      <h3>① 慈爱的怪盗 · 清澄晶</h3>
+      <p>七囚人之一，同时是狂猎舍监队干部"米莉亚"。从"纯白的预告信"到"伪画与美学"，她始终游走在法律与美学之间。她对老师倾倒，却始终保留着"下次演出连我自己也不知道"的神秘感。她与美代的赌局，本质上是两种美学观的对决。</p>
+    </div>
+    <div class="tcard">
+      <h3>② 评议会长的私人美术馆</h3>
+      <p>真奈美拥有一座从未让人进入的美术馆，连慈爱的怪盗都未能成功潜入。从神秘研活动中她远程称赞学生的魔法阵，到最新活动亲自登场，这位"贪欲收藏家"始终站在故事的最深处，观察着一切。</p>
+    </div>
+    <div class="tcard">
+      <h3>③ 艺术与真伪的哲学</h3>
+      <p>狂猎篇反复追问同一个母题：伪画与真迹，谁更有价值？"破烂"与珍品，界限在哪里？当"不管什么破烂都肯出高价的买家"出现时，这个问题被推向了新的高度——也许，价值从来不由物品本身决定，而由观看它的人定义。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>说明：</b>本文剧情整理自萌娘百科角色词条、官方活动公告与公开攻略资料，按剧情时间线编排，部分细节为便于阅读做了概括性转述。各活动在不同服务器（日服／国际服／简中服）的上线时间与译名存在差异；图片来自萌娘百科公开图库，仅作介绍用途。点击图片可查看大图。
+  </div>
+  <div class="footer">生成于 2026-11-28 · 蔚蓝档案 狂猎艺术学园活动剧情全记录</div>
+</div>
+
+<div id="lb"><span class="close" onclick="document.getElementById('lb').classList.remove('show')">×</span><img id="lbimg" src="" alt=""><div class="cap" id="lbcap"></div></div>
+<script>
+  document.querySelectorAll('img[data-full]').forEach(function(img){
+    img.addEventListener('click',function(){
+      document.getElementById('lbimg').src=this.dataset.full;
+      document.getElementById('lbcap').textContent=this.alt;
+      document.getElementById('lb').classList.add('show');
+    });
+  });
+  document.getElementById('lb').addEventListener('click',function(e){
+    if(e.target.id==='lb'||e.target.id==='lbimg') this.classList.remove('show');
+  });
+</script>
+</body>
+</html>
