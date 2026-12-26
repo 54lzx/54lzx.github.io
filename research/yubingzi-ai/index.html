@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-accent="__THEME__">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="语冰子 —— 你的 AI 对话伙伴。深色星空主题，横版专业布局，支持 DeepSeek 官方 API 与本地 Ollama，可自由装配插件。">
+  <title>语冰子</title>
+  <link rel="icon" type="image/png" href="static/img/logo-64.png">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="static/vendor/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/themes.css?v=1.3">
+  <link rel="stylesheet" href="static/css/style.css?v=1.3">
+  <link id="hljs-light" rel="stylesheet" href="static/vendor/github.min.css" disabled>
+  <link id="hljs-dark" rel="stylesheet" href="static/vendor/github-dark.min.css">
+</head>
+<body>
+
+<!-- 图标库 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M11 2.5l2.2 6.1 6.1 2.2-6.1 2.2L11 19.1l-2.2-6.1L2.7 10.8l6.1-2.2z"/>
+    <path fill="currentColor" stroke="none" d="M19.2 14.8l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z"/>
+  </symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 10.9 10 10 0 0 0 12 2z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="6.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="18" cy="10.2" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c3.2 2.7 8.8 2.7 12 0v-4.5"/><line x1="22" y1="10" x2="22" y2="15"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.5 21 12 17.5 5.5 21 7.5 14 2 9.5 9 9 12 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-bar-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="9" y1="20" x2="10" y2="17.5"/><line x1="15" y1="20" x2="14" y2="17.5"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></symbol>
+</svg>
+
+<!-- 访问令牌页（打开链接后，填写令牌即可使用） -->
+<div class="lock-screen hidden" id="lock-screen">
+  <div class="lock-card">
+    <img class="lock-logo" src="static/img/logo-192.png" alt="语冰子">
+    <div class="brand-script lock-title">语冰子</div>
+    <p class="lock-sub">这个应用已开启访问令牌保护<br>输入令牌后即可开始对话</p>
+    <form id="lock-form" autocomplete="on">
+      <div class="input-group">
+        <input class="input lock-input" id="lock-password" type="password" placeholder="访问令牌 / token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button class="btn btn-primary" id="lock-submit" type="submit">进入</button>
+      </div>
+      <div class="lock-error" id="lock-error"></div>
+    </form>
+    <button class="btn btn-ghost btn-sm lock-settings-btn" id="lock-go-settings" type="button">先进入设置填 API Key</button>
+    <div class="lock-foot">令牌只保存在本机浏览器；数据保存在服务器本地，不会上传到第三方</div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <!-- 左侧栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="static/img/logo-64.png" alt="">
+      <div class="brand-text">
+        <div class="brand-name brand-script">语冰子</div>
+        <div class="brand-sub">AI 对话伙伴</div>
+      </div>
+      <span class="brand-tag">v1.3</span>
+    </div>
+    <button class="btn-new" id="btn-new-chat" type="button" title="开启新对话">
+      <svg class="i i-sm"><use href="#i-plus"/></svg><span class="btn-label">开启新对话</span>
+    </button>
+    <div class="conv-search-wrap" id="conv-search-wrap">
+      <svg class="i conv-search-ico"><use href="#i-search"/></svg>
+      <input id="conv-search" type="search" placeholder="搜索对话（Ctrl+K）" autocomplete="off" spellcheck="false" aria-label="搜索对话">
+      <button class="conv-search-clear" id="conv-search-clear" type="button" aria-label="清空搜索">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="conv-scroll">
+      <div id="conv-list"></div>
+    </div>
+    <!-- 会话统计（/api/stats）：会话数 / 消息数 / 估算 tokens -->
+    <div class="side-stats" id="side-stats" title="本地数据库统计"></div>
+    <div class="sidebar-foot">
+      <button class="foot-btn" id="btn-plugins-side" type="button" title="插件中心">
+        <svg class="i i-sm"><use href="#i-puzzle"/></svg><span class="btn-label">插件</span>
+      </button>
+      <button class="foot-btn" id="btn-settings-side" type="button" title="设置">
+        <svg class="i i-sm"><use href="#i-sliders"/></svg><span class="btn-label">设置</span>
+      </button>
+    </div>
+  </aside>
+  <div id="sidebar-overlay"></div>
+
+  <!-- 主区域 -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn btn-menu" id="btn-menu" type="button" aria-label="展开侧栏">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-collapse-side" type="button" title="收起 / 展开侧栏（Ctrl+B）" aria-label="收起或展开侧栏">
+        <svg class="i"><use href="#i-panel-left"/></svg>
+      </button>
+      <div class="topbar-title" id="conv-title">新对话</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-export-chat" type="button" title="导出当前对话为 Markdown" aria-label="导出当前对话" disabled>
+          <svg class="i"><use href="#i-download"/></svg>
+        </button>
+        <button class="model-btn" id="model-btn" type="button" aria-haspopup="true" title="切换模型">
+          <span class="model-dot" id="model-dot"></span>
+          <span id="model-label">deepseek-chat</span>
+          <svg class="i i-sm"><use href="#i-chevron-down"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="切换深浅色" title="切换深浅色">
+          <svg class="i"><use id="theme-icon-use" href="#i-sun"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat" id="chat">
+      <div class="chat-inner">
+        <section class="welcome" id="welcome">
+          <div class="welcome-glow" aria-hidden="true"></div>
+
+          <div class="home-grid">
+            <!-- 首页头部：星空夜空 + 语冰子 -->
+            <div class="home-hero">
+              <div class="home-stars" aria-hidden="true">
+                <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+                <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+                <span class="star s7"></span><span class="star s8"></span><span class="star s9"></span>
+                <span class="star s10"></span><span class="star s11"></span><span class="star s12"></span>
+                <span class="star s13"></span><span class="star s14"></span>
+              </div>
+              <img class="welcome-logo" src="static/img/logo-192.png" alt="语冰子">
+              <div class="welcome-eyebrow"><span class="eyebrow-dot"></span>语冰子 · 你的 AI 对话伙伴</div>
+              <h1 class="welcome-title">你好，我是<span class="brand-script">语冰子</span></h1>
+              <p>像冰一样冷静思考，像水一样流畅表达。<br>支持 DeepSeek 官方 API 与本地 Ollama，可自由装配插件。</p>
+              <div class="home-state" id="home-status"></div>
+              <div class="home-actions">
+                <button class="btn btn-primary btn-sm" id="home-key-btn" type="button">
+                  <svg class="i i-sm"><use href="#i-key"/></svg>填写 API Key
+                </button>
+                <button class="btn btn-ghost btn-sm" id="home-token-btn" type="button">
+                  <svg class="i i-sm"><use href="#i-shield"/></svg>访问令牌
+                </button>
+                <button class="btn btn-ghost btn-sm" id="btn-quick-tools" type="button">
+                  <svg class="i i-sm"><use href="#i-puzzle"/></svg>快捷工具
+                </button>
+              </div>
+              <!-- 首页统计条（/api/stats） -->
+              <div class="home-stats" id="home-stats"></div>
+            </div>
+
+            <!-- 右栏：启动失败卡片 + 工具卡 + 模型分布 + 快捷提问 -->
+            <div class="home-side">
+              <!-- 启动失败时给用户可操作的错误卡片，而不是一句"初始化失败" -->
+              <!-- 静态托管提示（GitHub Pages 无后端）：脚本未注入 backend 时展示 -->
+              <div class="static-note" id="static-note">
+                <div class="static-note-title">此页为 GitHub Pages 静态展示</div>
+                <p>语冰子的前端界面与交互可在此浏览；对话、设置等服务端能力需在本地运行 <code>python app.py</code>（或 <code>bash start.sh</code>）后使用。源码与本页同目录，见 <code>server/</code> 与 <code>README.md</code>。</p>
+              </div>
+              <div class="boot-error hidden" id="boot-error">
+                <div class="boot-error-head">
+                  <svg class="i"><use href="#i-alert"/></svg>
+                  <div>
+                    <div class="boot-error-title">首页数据没有加载出来</div>
+                    <div class="boot-error-text" id="boot-error-text"></div>
+                  </div>
+                </div>
+                <div class="boot-error-actions" id="boot-error-actions">
+                  <button class="btn btn-primary btn-sm" data-boot-action="settings" type="button">打开设置填写 API Key</button>
+                  <button class="btn btn-ghost btn-sm" data-boot-action="token" type="button">填写访问令牌</button>
+                  <button class="btn btn-ghost btn-sm" data-boot-action="retry" type="button">重新加载</button>
+                </div>
+              </div>
+
+              <!-- 快捷工具卡片 -->
+              <div class="home-tools" id="home-tools">
+                <button class="tool-card" type="button" data-tool="suggest">
+                  <span class="tool-ico"><svg class="i"><use href="#i-sparkles"/></svg></span>
+                  <span class="tool-main"><b>开始聊天</b><span>挑一条示例或直接提问</span></span>
+                </button>
+                <button class="tool-card" type="button" data-tool="settings">
+                  <span class="tool-ico"><svg class="i"><use href="#i-key"/></svg></span>
+                  <span class="tool-main"><b>填写 API Key</b><span>保存后即可用你自己的额度</span></span>
+                </button>
+                <button class="tool-card" type="button" data-tool="plugins">
+                  <span class="tool-ico"><svg class="i"><use href="#i-puzzle"/></svg></span>
+                  <span class="tool-main"><b>插件中心</b><span>5 个内置 + 自定义插件</span></span>
+                </button>
+                <button class="tool-card" type="button" data-tool="token">
+                  <span class="tool-ico"><svg class="i"><use href="#i-shield"/></svg></span>
+                  <span class="tool-main"><b>访问令牌</b><span id="home-token-state">未设置访问令牌</span></span>
+                </button>
+              </div>
+
+              <!-- 模型分布小卡（/api/stats 的 by_model） -->
+              <div class="home-models" id="home-models"></div>
+
+              <!-- 快捷提问 -->
+              <div class="home-section-title"><svg class="i i-sm"><use href="#i-zap"/></svg>试试这样问</div>
+              <div class="suggestions" id="suggestions">
+                <button class="suggestion" type="button" data-prompt="帮我写一封向客户致歉并说明延期原因的工作邮件，语气真诚、专业。">
+                  <span class="suggestion-icon"><svg class="i"><use href="#i-pen"/></svg></span>
+                  <span class="suggestion-text">
+                    <span class="suggestion-title">写一封工作邮件</span>
+                    <span class="suggestion-desc">说明背景与诉求，语气专业得体</span>
+                  </span>
+                </button>
+                <button class="suggestion" type="button" data-prompt="用通俗易懂的例子解释一下什么是量子纠缠。">
+                  <span class="suggestion-icon"><svg class="i"><use href="#i-zap"/></svg></span>
+                  <span class="suggestion-text">
+                    <span class="suggestion-title">解释一个复杂概念</span>
+                    <span class="suggestion-desc">用生活中的例子讲明白</span>
+                  </span>
+                </button>
+                <button class="suggestion" type="button" data-prompt="把下面这句话翻译成地道的英文：真正的效率不是更快地做事，而是只做真正重要的事。">
+                  <span class="suggestion-icon"><svg class="i"><use href="#i-globe"/></svg></span>
+                  <span class="suggestion-text">
+                    <span class="suggestion-title">中英互译</span>
+                    <span class="suggestion-desc">让表达更地道、更准确</span>
+                  </span>
+                </button>
+                <button class="suggestion" type="button" data-prompt="用 Python 写一个快速排序，并分析它的时间复杂度和空间复杂度。">
+                  <span class="suggestion-icon"><svg class="i"><use href="#i-code"/></svg></span>
+                  <span class="suggestion-text">
+                    <span class="suggestion-title">写一段代码</span>
+                    <span class="suggestion-desc">附带思路与复杂度分析</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="messages" id="messages"></div>
+      </div>
+    </div>
+
+    <footer class="composer-wrap">
+      <div class="composer-inner">
+        <div class="chips" id="plugin-chips"></div>
+        <div class="composer" id="composer">
+          <div class="slash-menu" id="slash-menu"></div>
+          <textarea id="input" rows="1" placeholder="给语冰子发送消息…（输入 / 可调用插件）" autocomplete="off" enterkeyhint="send"></textarea>
+          <div class="composer-bar">
+            <button class="composer-tool" id="btn-plugin-composer" type="button" title="插件中心">
+              <svg class="i i-sm"><use href="#i-puzzle"/></svg>插件
+            </button>
+            <button class="composer-tool" id="btn-quick-tool" type="button" title="快捷工具">
+              <svg class="i i-sm"><use href="#i-sliders"/></svg>工具
+            </button>
+            <button class="composer-tool" id="btn-composer-send" type="button" title="发送消息（移动端也方便点）">
+              <svg class="i i-sm"><use href="#i-send"/></svg>发送
+            </button>
+            <span class="composer-hint"><span class="kbd">Enter</span> 发送 · <span class="kbd">Shift+Enter</span> 换行 · <span class="kbd">Ctrl+/</span> 聚焦</span>
+            <button class="send-btn" id="btn-send" type="button" disabled aria-label="发送">
+              <svg class="i"><use id="send-icon-use" href="#i-send"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="popover quick-tools" id="quick-tools"></div>
+        <div class="composer-foot">语冰子 · 内容由 AI 生成，请仔细甄别重要信息</div>
+      </div>
+    </footer>
+
+    <!-- 模型切换浮层 -->
+    <div class="popover" id="model-pop"></div>
+  </main>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="overlay" id="modal-settings" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">设置</div>
+        <div class="modal-sub">配置外观、模型服务、生成参数与访问保护</div>
+      </div>
+      <button class="icon-btn" data-close="modal-settings" type="button" aria-label="关闭">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- 外观 -->
+      <div class="settings-section">
+        <div class="section-label"><svg class="i i-sm"><use href="#i-sun"/></svg>外观模式</div>
+        <div class="segmented cols-3" id="theme-mode-segment">
+          <button type="button" data-mode="dark" class="active"><svg class="i"><use href="#i-moon"/></svg>深色</button>
+          <button type="button" data-mode="light"><svg class="i"><use href="#i-sun"/></svg>浅色</button>
+          <button type="button" data-mode="auto"><svg class="i"><use href="#i-laptop"/></svg>跟随系统</button>
+        </div>
+        <div class="desc">默认使用深色「暗夜星空」主题；跟随系统时会随设备的深浅色设置自动切换。</div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label"><svg class="i i-sm"><use href="#i-palette"/></svg>主题色</div>
+        <div class="accent-grid" id="accent-grid"></div>
+        <div class="desc">选择后立即生效并自动保存，云端分享链接对所有访客统一生效。</div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label"><svg class="i i-sm"><use href="#i-cloud"/></svg>模型服务</div>
+        <div class="segmented" id="provider-tabs">
+          <button type="button" data-tab="deepseek" class="active">
+            <svg class="i i-sm"><use href="#i-cloud"/></svg>DeepSeek 官方 API
+          </button>
+          <button type="button" data-tab="ollama">
+            <svg class="i i-sm"><use href="#i-cpu"/></svg>本地 Ollama
+          </button>
+        </div>
+
+        <div id="panel-deepseek">
+          <div class="field">
+            <label for="set-api-key">API Key</label>
+            <div class="input-group">
+              <input class="input" id="set-api-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+              <button class="btn btn-ghost btn-icon" id="set-eye" type="button" aria-label="显示或隐藏 API Key">
+                <svg class="i i-sm"><use id="eye-use" href="#i-eye"/></svg>
+              </button>
+            </div>
+            <div class="desc">在 platform.deepseek.com 创建 API Key。密钥只保存在本机数据库，不会上传到任何第三方。</div>
+          </div>
+          <div class="field">
+            <label for="set-deepseek-url">接口地址（Base URL）</label>
+            <input class="input" id="set-deepseek-url" placeholder="https://api.deepseek.com" spellcheck="false">
+          </div>
+          <div class="field">
+            <label>模型</label>
+            <div class="model-cards" id="ds-model-cards"></div>
+          </div>
+          <div class="test-row">
+            <button class="btn btn-ghost btn-sm" id="btn-test-deepseek" type="button">测试连接</button>
+            <span class="test-result" id="test-result-deepseek"></span>
+          </div>
+        </div>
+
+        <div id="panel-ollama" hidden>
+          <div class="field">
+            <label for="set-ollama-url">服务地址</label>
+            <input class="input" id="set-ollama-url" placeholder="http://localhost:11434" spellcheck="false">
+            <div class="desc">先在终端运行 <code>ollama serve</code>，再用 <code>ollama pull deepseek-r1:7b</code> 等命令下载模型。</div>
+          </div>
+          <div class="field">
+            <label for="set-ollama-model">模型</label>
+            <div class="input-group">
+              <select class="input" id="set-ollama-model"></select>
+              <button class="btn btn-ghost" id="btn-refresh-ollama" type="button">刷新列表</button>
+            </div>
+            <div class="desc" id="ollama-hint">点击「刷新列表」检测本地已安装的模型。</div>
+          </div>
+          <div class="test-row">
+            <span class="test-result" id="test-result-ollama"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label"><svg class="i i-sm"><use href="#i-zap"/></svg>生成参数</div>
+        <div class="field">
+          <label for="set-temp">温度（Temperature）<span class="field-val" id="set-temp-val">1.0</span></label>
+          <input type="range" id="set-temp" min="0" max="2" step="0.1" value="1">
+          <div class="desc">越低回答越稳定严谨，越高越发散有创意。deepseek-reasoner 会自动忽略该参数。</div>
+        </div>
+        <div class="field">
+          <label for="set-sysprompt">系统提示词</label>
+          <textarea class="textarea" id="set-sysprompt" rows="3" placeholder="给 AI 设定角色与回答要求…"></textarea>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-label"><svg class="i i-sm"><use href="#i-shield"/></svg>访问令牌（Token）</div>
+        <div class="field">
+          <label for="set-password">访问令牌 <span class="field-badge" id="password-state">未设置</span></label>
+          <div class="input-group">
+            <input class="input" id="set-password" type="password" placeholder="自己设一个 token（至少 6 位），别人打开链接需先填写" autocomplete="new-password">
+            <button class="btn btn-ghost btn-icon" id="set-clear-password" type="button" title="取消访问令牌" aria-label="取消访问令牌">
+              <svg class="i i-sm"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div class="desc" id="password-desc">公开分享链接后，建议设置访问令牌，避免他人消耗你的 API 额度。令牌只保存哈希值；忘记时可在服务器删除数据库里的 access_password_hash 与 access_salt 重置。</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close="modal-settings" type="button">取消</button>
+      <button class="btn btn-primary" id="btn-save-settings" type="button">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<!-- 访问令牌弹窗 -->
+<div class="overlay" id="modal-token" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">填写访问令牌</div>
+        <div class="modal-sub">如果这个应用设置了访问令牌，把它粘贴到这里就能直接使用。</div>
+      </div>
+      <button class="icon-btn" data-close="modal-token" type="button" aria-label="关闭">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="set-token">访问令牌（Token）</label>
+        <input class="input" id="set-token" type="password" placeholder="粘贴访问令牌" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="desc">令牌只会保存在当前浏览器的本地存储里，不会上传到服务器；填写过一次后自动记住。</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="btn-token-settings" type="button">去设置里设置令牌</button>
+      <button class="btn btn-primary" id="btn-save-token" type="button">保存并继续</button>
+    </div>
+  </div>
+</div>
+
+<!-- 插件中心弹窗 -->
+<div class="overlay" id="modal-plugins" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">插件中心</div>
+        <div class="modal-sub">开启插件后，语冰子会按插件指令处理对话；也可以在输入框用 <code>/命令</code> 临时调用。</div>
+      </div>
+      <button class="icon-btn" data-close="modal-plugins" type="button" aria-label="关闭">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="plugin-list-view">
+        <div class="plugin-grid" id="plugin-grid"></div>
+        <button class="plugin-new" id="btn-new-plugin" type="button">
+          <svg class="i i-sm"><use href="#i-plus"/></svg>新建自定义插件
+        </button>
+      </div>
+      <form id="plugin-form" hidden>
+        <div class="form-row">
+          <div class="field" style="flex:1">
+            <label for="pf-name">插件名称 *</label>
+            <input class="input" id="pf-name" maxlength="24" placeholder="例如：小红书文案">
+          </div>
+          <div class="field" style="width:88px">
+            <label for="pf-icon">图标</label>
+            <input class="input" id="pf-icon" maxlength="2" value="🧩">
+          </div>
+          <div class="field" style="width:150px">
+            <label for="pf-command">触发指令</label>
+            <input class="input" id="pf-command" placeholder="/xhs" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pf-desc">一句话简介</label>
+          <input class="input" id="pf-desc" maxlength="60" placeholder="这个插件能帮用户做什么？">
+        </div>
+        <div class="field">
+          <label for="pf-prompt">系统提示词 *</label>
+          <textarea class="textarea" id="pf-prompt" rows="5" placeholder="告诉语冰子在这个插件下应该扮演什么角色、遵守哪些规则、输出什么格式…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="btn-plugin-form-back" type="button">返回</button>
+          <button class="btn btn-primary" id="btn-create-plugin" type="submit">创建插件</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div class="overlay" id="modal-confirm" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:430px">
+    <div class="modal-head">
+      <div class="modal-title" id="confirm-title">确认操作</div>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-msg" id="confirm-message"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="btn-confirm-cancel" type="button">取消</button>
+      <button class="btn btn-danger" id="btn-confirm-ok" type="button">删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-root" id="toast-root"></div>
+
+<script src="static/js/polyfills.js?v=1.3"></script>
+<script src="static/vendor/marked.min.js"></script>
+<script src="static/vendor/highlight.min.js"></script>
+<script src="static/vendor/dompurify.min.js"></script>
+<script src="static/js/markdown.js?v=1.3"></script>
+<script src="static/js/app.js?v=1.3"></script>
+</body>
+</html>
