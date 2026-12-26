@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="static/vendor/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/themes.css?v=1.4">
-  <link rel="stylesheet" href="static/css/style.css?v=1.4">
+  <link rel="stylesheet" href="static/css/themes.css?v=1.5">
+  <link rel="stylesheet" href="static/css/style.css?v=1.5">
   <link id="hljs-light" rel="stylesheet" href="static/vendor/github.min.css" disabled>
   <link id="hljs-dark" rel="stylesheet" href="static/vendor/github-dark.min.css">
 </head>
@@ -95,7 +95,7 @@
         <div class="brand-name brand-script">语冰子</div>
         <div class="brand-sub">AI 对话伙伴</div>
       </div>
-      <span class="brand-tag">v1.3</span>
+      <span class="brand-tag">v1.5</span>
     </div>
     <button class="btn-new" id="btn-new-chat" type="button" title="开启新对话">
       <svg class="i i-sm"><use href="#i-plus"/></svg><span class="btn-label">开启新对话</span>
@@ -273,10 +273,26 @@
         <div class="chips" id="plugin-chips"></div>
         <div class="composer" id="composer">
           <div class="slash-menu" id="slash-menu"></div>
+          <!-- 提示词模板浮层：点「模板」按钮展开，点选即填入输入框 -->
+          <div class="template-pop" id="template-pop" role="dialog" aria-label="提示词模板">
+            <div class="tmpl-head">
+              <span class="tmpl-title"><svg class="i i-sm"><use href="#i-layers"/></svg>提示词模板</span>
+              <button class="tmpl-manage" id="btn-manage-templates" type="button">管理模板</button>
+            </div>
+            <div class="tmpl-search-wrap">
+              <svg class="i i-sm"><use href="#i-search"/></svg>
+              <input id="tmpl-search" type="search" placeholder="搜索模板：润色 / 周报 / 代码审查…" autocomplete="off" spellcheck="false" aria-label="搜索模板">
+            </div>
+            <div class="tmpl-list" id="tmpl-list"></div>
+            <div class="tmpl-foot">点一下填入输入框 · <code>{{内容}}</code> 会替换成你已输入的文字</div>
+          </div>
           <textarea id="input" rows="1" placeholder="给语冰子发送消息…（输入 / 可调用插件）" autocomplete="off" enterkeyhint="send"></textarea>
           <div class="composer-bar">
             <button class="composer-tool" id="btn-plugin-composer" type="button" title="插件中心">
               <svg class="i i-sm"><use href="#i-puzzle"/></svg>插件
+            </button>
+            <button class="composer-tool" id="btn-template-composer" type="button" title="提示词模板（常用提示词一键填入）">
+              <svg class="i i-sm"><use href="#i-layers"/></svg>模板
             </button>
             <button class="composer-tool" id="btn-quick-tool" type="button" title="快捷工具">
               <svg class="i i-sm"><use href="#i-sliders"/></svg>工具
@@ -497,6 +513,61 @@
   </div>
 </div>
 
+<!-- 提示词模板管理弹窗（v1.5） -->
+<div class="overlay" id="modal-templates" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">提示词模板</div>
+        <div class="modal-sub">内置 13 个常用场景模板，也可以新建自己的；正文里的 <code>{{内容}}</code> 会替换成输入框里已经输入的文字。</div>
+      </div>
+      <button class="icon-btn" data-close="modal-templates" type="button" aria-label="关闭">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="template-list-view">
+        <div class="template-grid" id="template-grid"></div>
+        <button class="plugin-new" id="btn-new-template" type="button">
+          <svg class="i i-sm"><use href="#i-plus"/></svg>新建自定义模板
+        </button>
+      </div>
+      <form id="template-form" hidden>
+        <div class="tmpl-form-title" id="tf-form-title">新建模板</div>
+        <div class="form-row">
+          <div class="field" style="flex:1">
+            <label for="tf-name">模板名称 *</label>
+            <input class="input" id="tf-name" maxlength="24" placeholder="例如：周报生成器">
+          </div>
+          <div class="field" style="width:88px">
+            <label for="tf-icon">图标</label>
+            <input class="input" id="tf-icon" maxlength="2" value="📝">
+          </div>
+          <div class="field" style="width:120px">
+            <label for="tf-category">分类</label>
+            <select class="input" id="tf-category">
+              <option value="写作">写作</option>
+              <option value="编程">编程</option>
+              <option value="学习">学习</option>
+              <option value="效率">效率</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tf-content">模板内容 *</label>
+          <textarea class="textarea" id="tf-content" rows="5" placeholder="模板正文，可用 {{内容}} 占位：应用模板时会替换成输入框里已输入的文字"></textarea>
+          <div class="desc">支持 <code>{{内容}}</code> 占位符：输入框已有文字时会替换进占位符；输入框为空时占位符会变成提示文字并被选中，直接打字即可覆盖。</div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" id="btn-template-form-back" type="button">返回</button>
+          <button class="btn btn-primary" id="btn-save-template" type="submit">保存模板</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- 确认弹窗 -->
 <div class="overlay" id="modal-confirm" role="dialog" aria-modal="true">
   <div class="modal" style="max-width:430px">
@@ -515,13 +586,13 @@
 
 <div class="toast-root" id="toast-root"></div>
 
-<script src="static/js/polyfills.js?v=1.4"></script>
+<script src="static/js/polyfills.js?v=1.5"></script>
 <script src="static/vendor/marked.min.js"></script>
 <script src="static/vendor/highlight.min.js"></script>
 <script src="static/vendor/dompurify.min.js"></script>
-<script src="static/js/markdown.js?v=1.4"></script>
-<script src="static/js/static-builtins.js?v=1.4"></script>
-<script src="static/js/static-adapter.js?v=1.4"></script>
-<script src="static/js/app.js?v=1.4"></script>
+<script src="static/js/markdown.js?v=1.5"></script>
+<script src="static/js/static-builtins.js?v=1.5"></script>
+<script src="static/js/static-adapter.js?v=1.5"></script>
+<script src="static/js/app.js?v=1.5"></script>
 </body>
 </html>

@@ -109,6 +109,10 @@
       messages: [],
       editingId: null,
       plugins: [],
+      templates: [],
+      // 提示词模板（v1.5）
+      tmplQuery: "",
+      editingTemplateId: null,
       ollamaModels: null,
       // {models, error} | null
       streaming: false,
@@ -241,7 +245,25 @@
         "side-stats",
         "home-stats",
         "home-models",
-        "theme-mode-segment"
+        "theme-mode-segment",
+        // v1.5 提示词模板
+        "btn-template-composer",
+        "template-pop",
+        "tmpl-search",
+        "tmpl-list",
+        "btn-manage-templates",
+        "modal-templates",
+        "template-list-view",
+        "template-grid",
+        "btn-new-template",
+        "template-form",
+        "tf-form-title",
+        "tf-name",
+        "tf-icon",
+        "tf-category",
+        "tf-content",
+        "btn-template-form-back",
+        "btn-save-template"
       ];
       ids.forEach((id) => {
         const key = id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
@@ -1592,6 +1614,7 @@
       state.slashItems = items;
       if (state.slashIndex >= items.length) state.slashIndex = 0;
       renderSlash();
+      closeTemplatesPopover();
       el.slashMenu.classList.add("open");
     }
     function renderSlash() {
@@ -1727,6 +1750,210 @@
           yield api("/plugins/" + id, { method: "DELETE" });
           yield refreshPlugins();
           toast("插件已删除");
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
+    }
+    const TPL_PLACEHOLDER = "{{内容}}";
+    const TPL_HINT = "（在此输入要处理的内容）";
+    const TPL_CATEGORIES = ["写作", "编程", "学习", "效率", "其他"];
+    function filteredTemplates() {
+      const q = (state.tmplQuery || "").trim().toLowerCase();
+      if (!q) return state.templates;
+      return state.templates.filter((t) => {
+        const hay = ((t.name || "") + " " + (t.category || "") + " " + (t.content || "")).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+    function renderTemplateList() {
+      if (!el.tmplList) return;
+      const list = filteredTemplates();
+      el.tmplList.innerHTML = "";
+      if (!list.length) {
+        const empty = div("tmpl-empty");
+        empty.textContent = state.tmplQuery ? "没有匹配的模板，换个关键词试试" : "还没有模板，点右上角「管理模板」新建一个";
+        el.tmplList.appendChild(empty);
+        return;
+      }
+      TPL_CATEGORIES.forEach((cat) => {
+        const group = list.filter((t) => (t.category || "其他") === cat);
+        if (!group.length) return;
+        const head = div("tmpl-group-title");
+        head.textContent = cat + " · " + group.length;
+        el.tmplList.appendChild(head);
+        group.forEach((t) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "tmpl-item";
+          item.dataset.tmplId = t.id;
+          const preview = String(t.content || "").replace(/\s+/g, " ").trim();
+          item.innerHTML = '<span class="tmpl-ico">' + esc(t.icon || "📝") + '</span><span class="tmpl-main"><span class="tmpl-name">' + esc(t.name || "") + (t.builtin ? "" : '<em class="tmpl-tag">自定义</em>') + '</span><span class="tmpl-preview">' + esc(preview.slice(0, 90)) + (preview.length > 90 ? "…" : "") + "</span></span>";
+          el.tmplList.appendChild(item);
+        });
+      });
+    }
+    function openTemplatesPopover() {
+      if (!el.templatePop) return;
+      if (el.quickTools) el.quickTools.classList.remove("open");
+      closeSlash();
+      state.tmplQuery = "";
+      if (el.tmplSearch) el.tmplSearch.value = "";
+      renderTemplateList();
+      el.templatePop.classList.add("open");
+      try {
+        if (el.tmplSearch) el.tmplSearch.focus();
+      } catch (e) {
+      }
+    }
+    function closeTemplatesPopover() {
+      if (el.templatePop) el.templatePop.classList.remove("open");
+    }
+    function toggleTemplatesPopover() {
+      if (!el.templatePop) return;
+      if (el.templatePop.classList.contains("open")) closeTemplatesPopover();
+      else openTemplatesPopover();
+    }
+    function applyTemplate(t) {
+      if (!t || !el.input) return;
+      let text = t.content || "";
+      const cur = (el.input.value || "").trim();
+      let selFrom = -1;
+      let selTo = -1;
+      if (text.indexOf(TPL_PLACEHOLDER) !== -1) {
+        if (cur) {
+          text = text.split(TPL_PLACEHOLDER).join(cur);
+        } else {
+          const parts = text.split(TPL_PLACEHOLDER);
+          text = parts.map((part, i) => i === 0 ? part : (i === 1 ? TPL_HINT : "") + part).join("");
+          selFrom = text.indexOf(TPL_HINT);
+          selTo = selFrom + TPL_HINT.length;
+        }
+      }
+      el.input.value = text;
+      closeTemplatesPopover();
+      closeSlash();
+      autoResize();
+      updateSendState();
+      el.input.focus();
+      try {
+        if (selFrom < 0) {
+          selFrom = text.length;
+          selTo = text.length;
+        }
+        el.input.setSelectionRange(selFrom, selTo);
+      } catch (e) {
+      }
+    }
+    function refreshTemplates() {
+      return __async(this, null, function* () {
+        try {
+          const res = yield api("/templates");
+          state.templates = res && res.templates || [];
+        } catch (e) {
+        }
+      });
+    }
+    function showTemplateList() {
+      if (!el.templateForm) return;
+      el.templateListView.hidden = false;
+      el.templateForm.hidden = true;
+      state.editingTemplateId = null;
+    }
+    function renderTemplateGrid() {
+      if (!el.templateGrid) return;
+      el.templateGrid.innerHTML = "";
+      state.templates.forEach((t) => {
+        const card = div("plugin-card template-card");
+        card.dataset.id = t.id;
+        card.innerHTML = '<div class="plugin-top"><div class="plugin-icon">' + esc(t.icon || "📝") + '</div><div class="plugin-head"><div class="plugin-name">' + esc(t.name || "") + (t.builtin ? '<span class="plugin-tag">内置</span>' : '<span class="plugin-tag custom">自定义</span>') + '<span class="plugin-tag">' + esc(t.category || "其他") + '</span></div></div><div class="plugin-side">' + (t.builtin ? "" : '<button class="icon-btn" type="button" data-edit-template="' + esc(t.id) + '" title="编辑模板"><svg class="i i-sm"><use href="#i-edit"/></svg></button><button class="icon-btn" type="button" data-del-template="' + esc(t.id) + '" title="删除模板"><svg class="i i-sm"><use href="#i-trash"/></svg></button>') + '</div></div><div class="plugin-desc tmpl-full">' + esc(t.content || "") + "</div>";
+        el.templateGrid.appendChild(card);
+      });
+    }
+    function openTemplatesModal() {
+      return __async(this, null, function* () {
+        openOverlay("modal-templates");
+        showTemplateList();
+        renderTemplateGrid();
+        yield refreshTemplates();
+        renderTemplateGrid();
+      });
+    }
+    function showTemplateForm(tpl) {
+      if (!el.templateForm) return;
+      el.templateListView.hidden = true;
+      el.templateForm.hidden = false;
+      el.templateForm.reset();
+      state.editingTemplateId = tpl ? tpl.id : null;
+      el.tfFormTitle.textContent = tpl ? "编辑模板" : "新建模板";
+      el.tfName.value = tpl ? tpl.name || "" : "";
+      el.tfIcon.value = tpl ? tpl.icon || "📝" : "📝";
+      el.tfCategory.value = tpl ? tpl.category || "其他" : "写作";
+      el.tfContent.value = tpl ? tpl.content || "" : "";
+      try {
+        el.tfName.focus();
+      } catch (e) {
+      }
+    }
+    function saveTemplate(e) {
+      return __async(this, null, function* () {
+        e.preventDefault();
+        const body = {
+          name: el.tfName.value.trim(),
+          icon: el.tfIcon.value.trim() || "📝",
+          category: el.tfCategory.value || "其他",
+          content: el.tfContent.value.trim()
+        };
+        if (!body.name) {
+          toast("请填写模板名称", "error");
+          el.tfName.focus();
+          return;
+        }
+        if (!body.content) {
+          toast("请填写模板内容", "error");
+          el.tfContent.focus();
+          return;
+        }
+        const btn = el.btnSaveTemplate;
+        btn.disabled = true;
+        try {
+          if (state.editingTemplateId) {
+            yield api("/templates/" + encodeURIComponent(state.editingTemplateId), {
+              method: "PUT",
+              body
+            });
+            toast("模板已更新");
+          } else {
+            yield api("/templates", { method: "POST", body });
+            toast("模板已创建");
+          }
+          yield refreshTemplates();
+          showTemplateList();
+          renderTemplateGrid();
+          if (el.templatePop && el.templatePop.classList.contains("open")) renderTemplateList();
+        } catch (err) {
+          toast(err.message, "error", 3500);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+    function deleteCustomTemplate(id) {
+      return __async(this, null, function* () {
+        const t = state.templates.filter((x) => x.id === id)[0];
+        if (!t) return;
+        const ok = yield confirmDialog({
+          title: "删除模板",
+          message: "确定要删除自定义模板「<strong>" + esc(t.name) + "</strong>」吗？<br>删除后无法恢复。",
+          okText: "删除"
+        });
+        if (!ok) return;
+        try {
+          yield api("/templates/" + encodeURIComponent(id), { method: "DELETE" });
+          yield refreshTemplates();
+          renderTemplateGrid();
+          if (el.templatePop && el.templatePop.classList.contains("open")) renderTemplateList();
+          toast("模板已删除");
         } catch (err) {
           toast(err.message, "error");
         }
@@ -2335,6 +2562,11 @@
       });
       el.input.addEventListener("keydown", (e) => {
         if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === "Escape" && el.templatePop && el.templatePop.classList.contains("open")) {
+          e.preventDefault();
+          closeTemplatesPopover();
+          return;
+        }
         const slashOpen = el.slashMenu.classList.contains("open");
         if (slashOpen) {
           if (e.key === "ArrowDown") {
@@ -2379,6 +2611,69 @@
         else sendFromInput();
       });
       el.btnPluginComposer.addEventListener("click", openPluginsModal);
+      if (el.btnTemplateComposer) {
+        el.btnTemplateComposer.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleTemplatesPopover();
+        });
+      }
+      if (el.templatePop) {
+        el.templatePop.addEventListener("click", (e) => {
+          const item = e.target.closest(".tmpl-item");
+          if (!item) return;
+          const t = state.templates.filter((x) => x.id === item.dataset.tmplId)[0];
+          if (t) applyTemplate(t);
+        });
+      }
+      if (el.tmplSearch) {
+        el.tmplSearch.addEventListener("input", () => {
+          state.tmplQuery = el.tmplSearch.value || "";
+          renderTemplateList();
+        });
+        el.tmplSearch.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            e.preventDefault();
+            closeTemplatesPopover();
+            el.input.focus();
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            const first = filteredTemplates()[0];
+            if (first) applyTemplate(first);
+          }
+        });
+      }
+      if (el.btnManageTemplates) {
+        el.btnManageTemplates.addEventListener("click", () => {
+          closeTemplatesPopover();
+          openTemplatesModal();
+        });
+      }
+      if (el.btnNewTemplate) el.btnNewTemplate.addEventListener("click", () => showTemplateForm(null));
+      if (el.btnTemplateFormBack) {
+        el.btnTemplateFormBack.addEventListener("click", () => {
+          showTemplateList();
+          renderTemplateGrid();
+        });
+      }
+      if (el.templateForm) el.templateForm.addEventListener("submit", saveTemplate);
+      if (el.templateGrid) {
+        el.templateGrid.addEventListener("click", (e) => {
+          const ed = e.target.closest("[data-edit-template]");
+          if (ed) {
+            const t = state.templates.filter((x) => x.id === ed.dataset.editTemplate)[0];
+            if (t) showTemplateForm(t);
+            return;
+          }
+          const del = e.target.closest("[data-del-template]");
+          if (del) deleteCustomTemplate(del.dataset.delTemplate);
+        });
+      }
+      document.addEventListener("click", (e) => {
+        if (!el.templatePop || !el.templatePop.classList.contains("open")) return;
+        if (e.target.closest("#template-pop") || e.target.closest("#btn-template-composer") || e.target.closest("#quick-tools")) return;
+        closeTemplatesPopover();
+      });
       if (el.btnQuickTool) {
         el.btnQuickTool.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -2444,6 +2739,10 @@
       el.btnConfirmCancel.addEventListener("click", () => resolveConfirm(false));
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
+        if (el.templatePop && el.templatePop.classList.contains("open")) {
+          closeTemplatesPopover();
+          return;
+        }
         if (el.modelPop.classList.contains("open")) {
           closeModelPopover();
           return;
@@ -2465,6 +2764,7 @@
       const tools = [
         { id: "settings", icon: "i-sliders", name: "打开设置", desc: "配置 API Key、模型与生成参数" },
         { id: "plugins", icon: "i-puzzle", name: "插件中心", desc: "选择常驻插件或用 /命令 临时调用" },
+        { id: "templates", icon: "i-layers", name: "提示词模板", desc: (state.templates.length ? state.templates.length + " 个模板" : "常用提示词") + "，点一下填入输入框" },
         { id: "token", icon: "i-shield", name: "填写访问令牌", desc: s.access_protected ? "已开启访问保护，需填写令牌" : "分享后设置令牌，避免额度被盗用" }
       ];
       el.quickTools.innerHTML = '<div class="pop-section-title">快捷工具</div>' + tools.map(
@@ -2477,6 +2777,7 @@
           el.quickTools.classList.remove("open");
           if (k === "settings") openSettings();
           else if (k === "plugins") openPluginsModal();
+          else if (k === "templates") openTemplatesPopover();
           else if (k === "token") openTokenModal();
         });
       });
@@ -2511,14 +2812,16 @@
         state.loading = true;
         refreshHomeState();
         try {
-          const [settings, convRes, pluginRes] = yield Promise.all([
+          const [settings, convRes, pluginRes, tplRes] = yield Promise.all([
             api("/settings"),
             api("/conversations"),
-            api("/plugins")
+            api("/plugins"),
+            api("/templates")
           ]);
           state.settings = settings;
           state.conversations = convRes.conversations || [];
           state.plugins = pluginRes.plugins || [];
+          state.templates = tplRes && tplRes.templates || [];
           if (settings.theme_accent) applyAccent(settings.theme_accent);
           const mode = settings.theme_mode || state.themeMode || "dark";
           if (mode !== state.themeMode || resolveTheme(mode) !== state.theme) {

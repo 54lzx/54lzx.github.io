@@ -12,8 +12,10 @@ GitHub Pages 只托管静态文件、没有后端，因此本目录附带 `stati
   `https://api.deepseek.com`（该接口已开启 CORS），不经过任何第三方服务器；
 - 也支持填本地 Ollama 地址（如 `http://localhost:11434`），但需要让 Ollama 允许跨域：
   启动前设置环境变量 `OLLAMA_ORIGINS=*`，再 `ollama serve`；
-- 内置 5 个插件、自定义插件、编辑重发、停止生成、重新生成、对话搜索/重命名/删除、
+- 内置 5 个插件、自定义插件、**13 个提示词模板 + 自定义模板（v1.5）**、编辑重发、停止生成、重新生成、对话搜索/重命名/删除、
   Markdown 导出、用量统计、深色/浅色/跟随系统均可使用；
+- 提示词模板：输入框「模板」按钮打开浮层（按分类、可搜索），点选即填入；正文里的 `{{内容}}` 会替换成
+  输入框已输入的文字（为空时占位符变成提示并被选中）；「管理模板」里可新建 / 编辑 / 删除自定义模板，存 `localStorage`；
 - 没有访问令牌 / 多设备同步（那是带后端完整版的能力）。
 
 > 静态版没有服务器，请勿在公共电脑上保存 API Key；清除浏览器站点数据会清空本地设置与对话。
@@ -34,5 +36,5 @@ PORT=8000 python app.py      # 或 bash start.sh
 - `index.html`、`static/`：前端（相对路径引用，无需构建）；
 - `static/js/app.js`：由 `build.mjs` 构建；本目录副本只把 API 基址改为 `./api`；
 - `static/js/static-adapter.js`：静态直连适配器（仅本目录使用）；
-- `static/js/static-builtins.js`：内置插件数据（由 `server/plugins/*.py` 生成）；
+- `static/js/static-builtins.js`：内置插件与提示词模板数据（由 `tools/gen_static_builtins.py` 生成）；
 - `server/`、`app.py`、`start.sh`、`requirements.txt`：带后端的完整版源码。

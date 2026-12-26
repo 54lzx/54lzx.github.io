@@ -99,6 +99,14 @@ def init_db() -> None:
                 system_prompt TEXT NOT NULL,
                 created_at INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS templates (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                icon TEXT DEFAULT '📝',
+                category TEXT DEFAULT '其他',
+                content TEXT NOT NULL,
+                created_at INTEGER NOT NULL
+            );
             """
         )
         # v1.3：消息补充耗时 / token 用量，旧库自动补列
@@ -367,6 +375,70 @@ def create_custom_plugin(
 def delete_custom_plugin(plugin_id: str) -> bool:
     with get_db() as db:
         cur = db.execute("DELETE FROM plugins WHERE id = ?", (plugin_id,))
+    return cur.rowcount > 0
+
+
+# ------------------------------------------------------- custom templates
+
+
+def list_custom_templates() -> list[dict]:
+    with get_db() as db:
+        rows = db.execute(
+            "SELECT id, name, icon, category, content, created_at "
+            "FROM templates ORDER BY created_at ASC, rowid ASC"
+        ).fetchall()
+    items = []
+    for r in rows:
+        d = dict(r)
+        d["builtin"] = False
+        items.append(d)
+    return items
+
+
+def create_custom_template(
+    name: str, icon: str, category: str, content: str
+) -> dict:
+    template_id = new_id("tpl_")
+    ts = now_ms()
+    with get_db() as db:
+        db.execute(
+            "INSERT INTO templates(id, name, icon, category, content, created_at) "
+            "VALUES(?, ?, ?, ?, ?, ?)",
+            (template_id, name, icon or "📝", category or "其他", content, ts),
+        )
+    return {
+        "id": template_id,
+        "name": name,
+        "icon": icon or "📝",
+        "category": category or "其他",
+        "content": content,
+        "created_at": ts,
+        "builtin": False,
+    }
+
+
+def update_custom_template(template_id: str, **fields) -> dict | None:
+    allowed = {"name", "icon", "category", "content"}
+    updates = {k: v for k, v in fields.items() if k in allowed and v is not None}
+    if not updates:
+        return None
+    sets = ", ".join(f"{k} = ?" for k in updates)
+    with get_db() as db:
+        cur = db.execute(
+            f"UPDATE templates SET {sets} WHERE id = ?",
+            (*updates.values(), template_id),
+        )
+    if not cur.rowcount:
+        return None
+    for t in list_custom_templates():
+        if t["id"] == template_id:
+            return t
+    return None
+
+
+def delete_custom_template(template_id: str) -> bool:
+    with get_db() as db:
+        cur = db.execute("DELETE FROM templates WHERE id = ?", (template_id,))
     return cur.rowcount > 0
 
 

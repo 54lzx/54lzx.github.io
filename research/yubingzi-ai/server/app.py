@@ -18,12 +18,13 @@ from pydantic import BaseModel
 import db
 import providers
 from plugins import all_plugins, find_plugin, resolve_enabled
+import templates as tpl_lib
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 APP_NAME = "语冰子"
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.5.0"
 # 可选主题色（与前端 css/themes.css + js/app.js 中的清单保持一致）
 THEMES = [
     "indigo", "blue", "sky", "violet", "purple", "rose", "green", "amber", "slate",
@@ -384,6 +385,110 @@ def delete_plugin(plugin_id: str) -> dict:
     settings = db.get_settings()
     enabled = [pid for pid in settings.get("enabled_plugins", []) if pid != plugin_id]
     db.update_settings({"enabled_plugins": enabled})
+    return {"ok": True}
+
+
+# ---------------------------------------------------------- prompt templates
+
+
+class TemplateCreate(BaseModel):
+    name: str
+    icon: str = "📝"
+    category: str = "其他"
+    content: str
+
+
+class TemplatePatch(BaseModel):
+    name: str | None = None
+    icon: str | None = None
+    category: str | None = None
+    content: str | None = None
+
+
+def _clean_template_fields(name, icon, category, content) -> dict:
+    """校验并整理模板字段（创建与编辑共用）。"""
+    out: dict = {}
+    if name is not None:
+        name = name.strip()
+        if not name:
+            raise HTTPException(400, "模板名称不能为空")
+        if len(name) > 24:
+            raise HTTPException(400, "模板名称不能超过 24 个字")
+        out["name"] = name
+    if icon is not None:
+        out["icon"] = (icon or "").strip()[:4] or "📝"
+    if category is not None:
+        category = (category or "").strip()[:8] or "其他"
+        if category not in tpl_lib.CATEGORIES:
+            category = "其他"
+        out["category"] = category
+    if content is not None:
+        content = content.strip()
+        if not content:
+            raise HTTPException(400, "模板内容不能为空")
+        if len(content) > 4000:
+            raise HTTPException(400, "模板内容过长（最多 4000 字）")
+        out["content"] = content
+    return out
+
+
+def _public_template(t: dict) -> dict:
+    return {
+        "id": t["id"],
+        "name": t["name"],
+        "icon": t.get("icon") or "📝",
+        "category": t.get("category") or "其他",
+        "content": t.get("content") or "",
+        "builtin": bool(t.get("builtin")),
+        "order": t.get("order", 99),
+    }
+
+
+@app.get("/api/templates")
+def get_templates() -> dict:
+    return {"templates": [_public_template(t) for t in tpl_lib.all_templates()]}
+
+
+@app.post("/api/templates")
+def create_template(body: TemplateCreate) -> dict:
+    fields = _clean_template_fields(
+        body.name, body.icon, body.category, body.content
+    )
+    tpl = db.create_custom_template(
+        name=fields["name"],
+        icon=fields.get("icon", "📝"),
+        category=fields.get("category", "其他"),
+        content=fields["content"],
+    )
+    tpl["order"] = 100 + len(db.list_custom_templates()) - 1
+    return _public_template(tpl)
+
+
+@app.put("/api/templates/{template_id}")
+def update_template(template_id: str, body: TemplatePatch) -> dict:
+    tpl = tpl_lib.find_template(template_id)
+    if not tpl:
+        raise HTTPException(404, "模板不存在")
+    if tpl.get("builtin"):
+        raise HTTPException(400, "内置模板不可修改，可以复制内容后新建自定义模板")
+    fields = _clean_template_fields(body.name, body.icon, body.category, body.content)
+    updated = db.update_custom_template(template_id, **fields)
+    if not updated:
+        raise HTTPException(404, "模板不存在")
+    for t in tpl_lib.all_templates():
+        if t["id"] == template_id:
+            return _public_template(t)
+    return _public_template(updated)
+
+
+@app.delete("/api/templates/{template_id}")
+def delete_template(template_id: str) -> dict:
+    tpl = tpl_lib.find_template(template_id)
+    if not tpl:
+        raise HTTPException(404, "模板不存在")
+    if tpl.get("builtin"):
+        raise HTTPException(400, "内置模板不可删除")
+    db.delete_custom_template(template_id)
     return {"ok": True}
 
 

@@ -91,7 +91,8 @@
       },
       conversations: Array.isArray(d.conversations) ? d.conversations : [],
       messages: (d.messages && typeof d.messages === 'object') ? d.messages : {},
-      customPlugins: Array.isArray(d.customPlugins) ? d.customPlugins : []
+      customPlugins: Array.isArray(d.customPlugins) ? d.customPlugins : [],
+      customTemplates: Array.isArray(d.customTemplates) ? d.customTemplates : []
     };
   }
 
@@ -242,6 +243,62 @@
     var list = allPlugins();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
+  }
+
+  // ------------------------------------------------------------ 提示词模板（v1.5）
+  var TPL_CATS = ['写作', '编程', '学习', '效率', '其他'];
+  function builtinTemplates() {
+    var arr = window.__YBZ_BUILTIN_TEMPLATES__;
+    return Array.isArray(arr) ? arr : [];
+  }
+  function allTemplates() {
+    var list = builtinTemplates().map(function (t) {
+      return {
+        id: t.id, name: t.name, icon: t.icon || '📝', category: t.category || '其他',
+        content: t.content || '', order: t.order || 99, builtin: true
+      };
+    });
+    state.customTemplates.forEach(function (t, i) {
+      list.push({
+        id: t.id, name: t.name, icon: t.icon || '📝', category: t.category || '其他',
+        content: t.content || '', order: 100 + i, builtin: false, created_at: t.created_at
+      });
+    });
+    return list;
+  }
+  function publicTemplate(t) {
+    return {
+      id: t.id, name: t.name, icon: t.icon || '📝', category: t.category || '其他',
+      content: t.content || '', builtin: !!t.builtin, order: t.order || 99
+    };
+  }
+  function findTemplate(id) {
+    if (!id) return null;
+    var list = allTemplates();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  /** 校验并规范化模板字段，返回 { fields } 或 { error } */
+  function cleanTemplateFields(body, partial) {
+    var out = {};
+    if (!partial || body.name !== undefined) {
+      var name = trimStr(body.name);
+      if (!name) return { error: '模板名称不能为空' };
+      if (name.length > 24) return { error: '模板名称不能超过 24 个字' };
+      out.name = name;
+    }
+    if (body.icon !== undefined) out.icon = trimStr(body.icon).slice(0, 4) || '📝';
+    if (body.category !== undefined) {
+      var cat = trimStr(body.category).slice(0, 8) || '其他';
+      out.category = TPL_CATS.indexOf(cat) >= 0 ? cat : '其他';
+    }
+    if (!partial || body.content !== undefined) {
+      var content = trimStr(body.content);
+      if (!content) return { error: '模板内容不能为空' };
+      if (content.length > 4000) return { error: '模板内容过长（最多 4000 字）' };
+      out.content = content;
+    }
+    return { fields: out };
   }
 
   // ------------------------------------------------------------ 会话 / 消息
@@ -877,6 +934,54 @@
         persist();
         return Promise.resolve(jsonRes(200, { ok: true }));
       }
+    }
+
+    if (path === 'templates') {
+      if (method === 'GET') {
+        return Promise.resolve(jsonRes(200, { templates: allTemplates().map(publicTemplate) }));
+      }
+      if (method === 'POST') {
+        var ct = cleanTemplateFields(body, false);
+        if (ct.error) return Promise.resolve(detailError(400, ct.error));
+        var nt = {
+          id: uid('tpl_'), name: ct.fields.name, icon: ct.fields.icon || '📝',
+          category: ct.fields.category || '其他', content: ct.fields.content, created_at: now()
+        };
+        state.customTemplates.push(nt);
+        persist();
+        return Promise.resolve(jsonRes(200, publicTemplate({
+          id: nt.id, name: nt.name, icon: nt.icon, category: nt.category,
+          content: nt.content, builtin: false, order: 100 + state.customTemplates.length - 1
+        })));
+      }
+      return Promise.resolve(detailError(405, '方法不允许'));
+    }
+    if (path.indexOf('templates/') === 0) {
+      var tid = decodeURIComponent(path.slice('templates/'.length));
+      var tpl = findTemplate(tid);
+      if (!tpl) return Promise.resolve(detailError(404, '模板不存在'));
+      if (method === 'PUT') {
+        if (tpl.builtin) return Promise.resolve(detailError(400, '内置模板不可修改，可以复制内容后新建自定义模板'));
+        var ut = cleanTemplateFields(body, true);
+        if (ut.error) return Promise.resolve(detailError(400, ut.error));
+        for (var ti = 0; ti < state.customTemplates.length; ti++) {
+          if (state.customTemplates[ti].id !== tid) continue;
+          if (ut.fields.name !== undefined) state.customTemplates[ti].name = ut.fields.name;
+          if (ut.fields.icon !== undefined) state.customTemplates[ti].icon = ut.fields.icon;
+          if (ut.fields.category !== undefined) state.customTemplates[ti].category = ut.fields.category;
+          if (ut.fields.content !== undefined) state.customTemplates[ti].content = ut.fields.content;
+          break;
+        }
+        persist();
+        return Promise.resolve(jsonRes(200, publicTemplate(findTemplate(tid))));
+      }
+      if (method === 'DELETE') {
+        if (tpl.builtin) return Promise.resolve(detailError(400, '内置模板不可删除'));
+        state.customTemplates = state.customTemplates.filter(function (x) { return x.id !== tid; });
+        persist();
+        return Promise.resolve(jsonRes(200, { ok: true }));
+      }
+      return Promise.resolve(detailError(405, '方法不允许'));
     }
 
     if (path === 'conversations') {
