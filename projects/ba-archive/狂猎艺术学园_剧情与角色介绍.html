@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 狂猎艺术学园 剧情与新角色设定</title>
+<style>
+  :root{
+    --bg:#0e1016; --panel:#171a24; --panel2:#1e2230; --line:#2c3142;
+    --gold:#d9b26b; --rose:#b4435e; --text:#e8e6e1; --muted:#a8a9b3; --green:#2f5d4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;padding:0 0 60px}
+  .hero{position:relative;height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.85)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,22,.35),rgba(14,16,22,.95))}
+  .hero .inner{position:relative;z-index:2;padding:0 20px}
+  .hero h1{font-size:40px;letter-spacing:2px;text-shadow:0 3px 20px #000}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:#d7d3ca;margin-top:12px;font-size:15px;letter-spacing:1px}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:3px 14px;font-size:12px;margin-top:16px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  section{margin-top:46px}
+  h2{font-size:25px;border-left:4px solid var(--rose);padding-left:14px;margin-bottom:18px}
+  h3{font-size:18px;color:var(--gold);margin:18px 0 8px}
+  p.desc{color:var(--muted);margin:10px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .char{display:grid;grid-template-columns:300px 1fr;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+  @media(max-width:820px){.char{grid-template-columns:1fr}}
+  .char img{width:100%;border-radius:12px;background:#000;display:block}
+  .badge{display:inline-block;background:var(--rose);color:#fff;font-size:12px;padding:2px 10px;border-radius:6px;margin-right:6px}
+  .badge.g{background:var(--gold);color:#20170a}
+  .badge.gr{background:var(--green);color:#eaf5ef}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:var(--gold);width:96px;white-space:nowrap;font-weight:600}
+  ul{margin:8px 0 4px 20px;color:var(--muted)}
+  li{margin:4px 0}
+  .quote{border-left:3px solid var(--gold);padding:8px 14px;color:#e6d9c2;font-style:italic;background:var(--panel2);border-radius:0 8px 8px 0;margin:12px 0}
+  .note{background:#1b2029;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;color:var(--muted);font-size:13px}
+  .facility{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+  .facility div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+  .facility b{color:var(--gold)}
+  a{color:var(--gold)}
+  .footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:50px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="wildhunt_campus.jpg" alt="狂猎艺术学园 校园夜景">
+  <div class="inner">
+    <h1>蔚蓝档案 · <span>狂猎艺术学园</span></h1>
+    <p>ワイルドハント芸術学院 · Wildhunt Academy of Arts · 최신 스토리 &amp; 신규 캐릭터</p>
+    <div class="tag">最新活动剧情 + 新角色设定图文详解（截至 2026.11.28）</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>一、学园概览</h2>
+  <div class="card" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <img src="wildhunt_logo.png" alt="狂猎艺术学园校徽" style="width:150px;border-radius:10px;background:#000">
+    <div style="flex:1;min-width:260px">
+      <p class="desc">狂猎艺术学园是基沃托斯一所以<strong>极致艺术</strong>为核心、融合音乐、戏剧与视觉艺术的知名学园。建筑风格借鉴文艺复兴时期的意大利美学，地形布局参考荷兰的<strong>星形要塞</strong>（可最大限度消除防御死角）。</p>
+      <p class="desc">最大特色：表面上拥有基沃托斯数一数二的<strong>严苛规章与边境安保</strong>，实际上却激发出学生们各种脑洞大开的"创造性反抗"——上有政策，下有对策。校名"Wild Hunt（狂猎）"源自西欧传说中群鬼骑马狩猎的意象，整体弥漫艺术、哥特、神秘学交织的气息。</p>
+      <p class="desc">学生会长：<strong>云类鹫真奈美</strong>（艺术评议会会长）。</p>
+    </div>
+  </div>
+  <h3>校内主要设施</h3>
+  <div class="facility">
+    <div><b>狂猎本馆</b><br>最大建筑，学生会与舍监队办公室所在地，一般学生鲜少接近。</div>
+    <div><b>顿悟广场</b><br>本馆前方广场，无论天气总有街头表演与行为艺术上演。</div>
+    <div><b>第3宿舍栋</b><br>学生宿舍区之一，舍监队严密监视，但总存在漏洞。</div>
+    <div><b>艺术情报馆</b><br>图书馆，收藏书籍、唱片、乐谱、胶片、版画原版等艺术品。</div>
+    <div><b>Eye of Art</b><br>音乐会、戏剧、舞蹈演出场所，据传采用千年学园最新建筑技术。</div>
+    <div><b>无名氏画廊</b><br>匿名赞助者建造的展览馆，需严格检查但一般人也入场参观。</div>
+    <div><b>顶端钟楼</b><br>最高的钟楼，其回响常令人感动，或令人头痛。</div>
+  </div>
+  <h3>校内四大组织</h3>
+  <ul>
+    <li><b>艺术评议会</b>：最高行政决策机构，统筹学园运营、把控艺术标准、制定校规与安保政策。会长：云类鹫真奈美；副会长：云林院丽良（乌拉拉）。</li>
+    <li><b>神秘学研究会</b>（第4宿舍404室）：研究古咒文与超自然并融入艺术创作，常引发事件而被舍监队重点监控。会长：白尾绘里；副会长：椎名纺希；成员：板垣鹿江、衣斐蕾娜。</li>
+    <li><b>特殊交易部</b>（第5宿舍402室）：校内地下黑市，走私被禁物资，非官方社团。部长：樱井美代；成员：若狭冬优（冬）、薄叶律。</li>
+    <li><b>舍监队</b>：执法管理部门，执行严苛校规、查没违禁品、平息混乱。干部：清澄晶（化名米莉亚，即"慈爱的怪盗"）；副队长：裕美。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>二、最新剧情：被操纵的艺术 ～象牙塔与不速之客～</h2>
+  <div class="card">
+    <p><span class="badge">日服</span><span class="badge g">2026/11/25 维护后 ~ 12/9 10:59</span><span class="badge gr">参加条件：通关 Area 2-3</span></p>
+    <p class="desc" style="margin-top:14px"><strong>剧情梗概：</strong>狂猎艺术学院的学生会"艺术评议会"向老师提出了协助调查的请求。据说，出现了一个<strong>不管什么破烂都肯出高价的买家</strong>。虽说价值标准因人而异，但评议会主席却越发感到危机……难道这位买家，对狂猎而言就是不速之客吗？</p>
+    <div class="quote">"这一瞬间，同样也可以称之为感官的艺术吧。我准备好纪念品咯。" —— 云类鹫真奈美</div>
+    <p class="desc">本次活动围绕"艺术的价值标准"与"收藏的欲望"展开，与真奈美"贪欲收藏家"的设定高度呼应；而副会长乌拉拉身上，也似乎藏着更多秘密。</p>
+    <h3>活动玩法与奖励</h3>
+    <ul>
+      <li>通关关卡收集活动道具：<b>狂猎的印章</b>、<b>玛娜美的特别兑换券</b>、<b>昂贵的蔷薇</b>。</li>
+      <li>"寻宝"玩法：用狂猎印章翻格子，找出"宝藏清单"上的宝物，可获得「卡农的手帐」与培养素材。</li>
+      <li>商店兑换：青辉石、附带家具动作的家具<b>「评议会会长专用椅」</b>、<b>「实木花台」</b>等。</li>
+      <li>报酬兑换期间：2026/11/25 维护后 ~ 12/16 10:59。</li>
+      <li>活动 PV：<a href="https://youtu.be/sUxcq6bt0Bc" target="_blank">point.jp / YouTube 链接</a></li>
+    </ul>
+    <p class="note">同期国服（简中）于 2026/11/26 开启「为谁而存的艺术 ～赝品与美学的归宿～」：特殊交易部接到奇怪委托，将美术馆赝品调包为真品，而"慈爱的怪盗"预告函飞来令事态失控。同步实装新三星角色<b>美代</b>（特殊交易部部长）与<b>冬</b>（自称营业室长）。</p>
+  </div>
+</section>
+
+<section>
+  <h2>三、新角色设定</h2>
+
+  <div class="char">
+    <img src="manami_ml.png" alt="云类鹫真奈美 记忆大厅立绘">
+    <div>
+      <h3 style="margin-top:0">云类鹫真奈美 <span style="font-size:13px;color:var(--muted)">Uruwashi Manami / 云类鹫マナミ</span></h3>
+      <p><span class="badge g">★3</span><span class="badge gr">STRIKER · 坦克/前线</span><span class="badge">艺术评议会 会长</span></p>
+      <div class="quote">"这一瞬间，或许可以称之为感官的艺术吧。我来为您准备纪念品。"</div>
+      <table>
+        <tr><th>声优</th><td>内田真礼</td></tr>
+        <tr><th>身高/年龄</th><td>163cm / 17岁</td></tr>
+        <tr><th>生日/星座</th><td>6月19日 / 双子座</td></tr>
+        <tr><th>兴趣</th><td>美术品收集</td></tr>
+        <tr><th>外观</th><td>金发、异色瞳（左金右红）、羽翼型光环、黑色羽翼、折扇、哥特风、黑色吊带袜与过膝靴</td></tr>
+        <tr><th>卡池</th><td>「勇猛猎人的引导者」（猛き狩人の先導者）</td></tr>
+      </table>
+      <ul>
+        <li>狂猎艺术学园学生会长，拥有一座<strong>除自己外从未让任何人进入的私人美术馆</strong>，藏有传说级艺术品。</li>
+        <li>有"贪欲收藏家"的一面，据本人说并无恶意，但性格难以捉摸，真实意图极难揣测。</li>
+        <li>只要能拿出成果，对艺术活动抱持宽容态度；是 Momo Friends 粉丝，在私人美术馆展示相关收藏。</li>
+        <li>原本主修舞蹈，因脚踝受伤被迫终止。</li>
+        <li><b>考据：</b>武器原型为伯莱塔 M1938A 冲锋枪；角色原型或为北欧神话的<strong>奥丁</strong>（异色瞳+黑鸦羽翼+战争之神的猎人卡池标题）。</li>
+        <li><b>技能：</b>EX 技能消耗全部剩余弹药对 1 名敌人造成伤害并提升自身防御，随后累积我方对该敌人的攻击，一定时间后转化为"振动"类型攻击再次造成伤害。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="char">
+    <img src="urara_ml.png" alt="云林院乌拉拉 记忆大厅立绘">
+    <div>
+      <h3 style="margin-top:0">云林院丽良 / 乌拉拉 <span style="font-size:13px;color:var(--muted)">Unrin'in Urara / 雲林院ウララ</span></h3>
+      <p><span class="badge g">★3</span><span class="badge gr">支援 · 背部护具</span><span class="badge">艺术评议会 副会长</span></p>
+      <div class="quote">"和老师在一起的话……秘密就会越来越多呢。"</div>
+      <table>
+        <tr><th>声优</th><td>大葵梨央</td></tr>
+        <tr><th>身高/年龄</th><td>158cm / 16岁</td></tr>
+        <tr><th>生日/星座</th><td>7月28日 / 狮子座</td></tr>
+        <tr><th>兴趣</th><td>台本（剧本）收集</td></tr>
+        <tr><th>外观</th><td>深蓝发、蓝瞳、贝雷帽、超长发、鬓角麻花辫、玫瑰造型光环（外有荆棘凸起）、手枪</td></tr>
+        <tr><th>卡池</th><td>「梦幻之园的荆棘公主」</td></tr>
+      </table>
+      <ul>
+        <li>狂猎艺术学院学生会副会长，主修戏剧，常饰演"怯懦的千金小姐"一类角色。</li>
+        <li>表面温柔善良、端庄细心，实则具备胜任副会长的卓越能力，承担了评议会的大部分工作；表里如一却深谋远虑，甚至有连自己都未察觉的精明老练。</li>
+        <li>从米莉亚口中曾暗示存在一支名为<strong>「玫瑰园」的私人武装部队</strong>，周遭流传着真伪不明的传闻。</li>
+        <li>宅系性格，谈及喜好话题会比平时更健谈积极；偏好恐怖片、黑暗英雄题材剧本；拥有私人玫瑰园并每日亲自照料。</li>
+        <li><b>考据：</b>名字取自玫瑰品种 Urara；武器原型为伯莱塔 M93R 冲锋手枪。形象公开时某张惊恐表情差分引发玩家热议。</li>
+        <li><b>技能：</b>EX 技能赋予 1 名友方"费用超载状态"（可超额使用技能费用），并在一定时间内提升攻击力。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">国服同期新角色（简中版 11/26）</h3>
+    <ul>
+      <li><b>樱井美代</b>（Sakurai Miyo）：特殊交易部部长★3，突击/辅助/后排、振动攻击、弹力装甲。目标是让特殊交易部解散，但因性格胆小、部员失控而遥遥无期。CV 花岩香奈。</li>
+      <li><b>若狭冬优（冬）</b>：特殊交易部自称营业室长★3，突击/辅助/中排、振动攻击、特殊装甲。必杀"弹药运输"可降低敌人防御并造成伤害。</li>
+    </ul>
+    <p class="note">注：日服与国服的角色译名存在差异，本文统一采用萌娘百科/中文 Wiki 通行译名（真奈美＝玛娜美，丽良＝乌拉拉）。图片为萌娘百科公开的角色立绘／记忆大厅图，仅作介绍用途。</p>
+  </div>
+</section>
+
+<div class="footer">资料来源：萌娘百科、Blue Archive Wiki、OurPlay、百度百科、游戏社等公开资料整理 · 生成于 2026-11-28</div>
+
+</div>
+</body>
+</html>

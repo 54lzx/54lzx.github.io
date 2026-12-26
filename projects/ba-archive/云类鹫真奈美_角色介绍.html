@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蔚蓝档案 · 云类鹫真奈美 角色介绍</title>
+<style>
+:root{--bg:#0e1016;--panel:#171a24;--panel2:#1e2230;--line:#2c3142;--gold:#d9b26b;--rose:#b4435e;--iris:#9b7fd4;--text:#e8e6e1;--muted:#a8a9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;padding-bottom:60px}
+a{color:var(--gold)}
+.hero{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(160deg,#241a2c 0%,#141521 55%,#0e1016 100%);border-bottom:2px solid var(--gold)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(217,178,107,.12),transparent 60%)}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 20px}
+.hero .crest{width:64px;height:64px;opacity:.9;margin-bottom:4px}
+.hero h1{font-size:40px;letter-spacing:2px;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--gold)}
+.hero .jp{color:var(--muted);font-size:15px;letter-spacing:3px}
+.hero .role{display:inline-block;margin-top:6px;padding:5px 16px;border:1px solid var(--gold);border-radius:20px;color:var(--gold);font-size:13px;letter-spacing:1px}
+.hero .quote{margin-top:14px;max-width:620px;color:#d7cbb3;font-style:italic;font-size:15px;line-height:1.9}
+.hero .quote::before{content:"「"}.hero .quote::after{content:"」"}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.sec{margin-top:38px}
+.sec h2{font-size:21px;color:var(--gold);border-left:4px solid var(--rose);padding-left:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+/* 档案 + 立绘 */
+.profile{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.portrait-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.portrait-box img{width:100%;display:block}
+.portrait-box .cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#ddd;font-size:12px;padding:22px 12px 10px;text-align:center}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.info-grid div{padding:9px 6px;border-bottom:1px solid var(--line)}
+.info-grid div:nth-last-child(-n+2){border-bottom:none}
+.info-grid .k{color:var(--muted);font-size:12px;display:block}
+.info-grid .v{color:#fff;font-size:14.5px;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin:2px 4px 2px 0;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.tag.g{background:rgba(217,178,107,.14);color:var(--gold);border-color:rgba(217,178,107,.35)}
+.tag.i{background:rgba(155,127,212,.14);color:#c3aef0;border-color:rgba(155,127,212,.35)}
+/* 立绘大图 */
+.hero-art{margin-top:22px;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in;background:#000}
+.hero-art img{width:100%;display:block}
+.hero-art .hint{position:absolute;top:12px;right:14px;background:rgba(0,0,0,.6);color:#eee;font-size:11px;padding:4px 10px;border-radius:12px}
+/* 人设要点 */
+.traits{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.trait{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.trait h3{font-size:15px;color:var(--gold);margin-bottom:6px}
+.trait p{font-size:13.5px;color:#cfd0d6}
+.trait .num{float:right;color:var(--rose);font-size:20px;font-weight:800;opacity:.5}
+/* 剧情时间线 */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--rose))}
+.tl-item{position:relative;margin-bottom:18px;break-inside:avoid}
+.tl-item::before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,178,107,.15)}
+.tl-item .d{color:var(--gold);font-size:12px;font-weight:600}
+.tl-item .t{color:#fff;font-weight:600;font-size:15px}
+.tl-item .desc{color:#c7c8d0;font-size:13.5px;margin-top:2px}
+/* 考据 */
+.lore{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lore .card{border-top:3px solid var(--iris)}
+.lore .card.w{border-top-color:var(--gold)}
+.lore h3{font-size:16px;margin-bottom:10px;color:#fff}
+.lore .badge{display:inline-block;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted);margin-bottom:8px}
+.lore p{font-size:13.5px;color:#c9cad2;margin-bottom:8px}
+.lore .link-line{color:var(--gold);font-size:13px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+/* 技能 */
+.skill{background:linear-gradient(135deg,#1c202e,#171a24);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.skill .st{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.skill .lv{background:var(--gold);color:#1a1520;font-weight:800;font-size:12px;padding:2px 9px;border-radius:4px}
+.skill h3{font-size:15px;color:#fff}
+.skill p{font-size:13.5px;color:#c9cad2}
+.pull{background:rgba(180,67,94,.1);border:1px solid rgba(180,67,94,.4);border-radius:12px;padding:18px 22px}
+.pull h3{color:#e79ab0;font-size:16px;margin-bottom:8px}
+.pull .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pull .row:last-child{border-bottom:none}
+.pull .row .k{color:var(--muted)}
+.pull .row .v{color:#fff;font-weight:600}
+/* 杂谈 */
+.notes{list-style:none}
+.notes li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--line);font-size:13.5px;color:#c9cad2}
+.notes li:last-child{border-bottom:none}
+.notes li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+/* 相关 */
+.related{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.related img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.related h3{color:#fff;font-size:15px}
+.related p{color:var(--muted);font-size:13px}
+/* 图库 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal figure{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.gal img{width:100%;height:200px;object-fit:cover;object-position:top center;display:block}
+.gal figcaption{font-size:12px;color:var(--muted);padding:8px 10px;text-align:center}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:30px;color:var(--muted);font-size:12.5px}
+.note b{color:var(--gold)}
+.footer{text-align:center;color:#6c6e7a;font-size:12px;margin-top:36px}
+/* 灯箱 */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:6px}
+@media(max-width:760px){.hero h1{font-size:30px}.profile{grid-template-columns:1fr}.traits,.lore{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <img class="crest" src="wildhunt_logo.png" alt="狂猎艺术学园校徽">
+    <div class="jp">Uruwashi Manami</div>
+    <h1>云类鹫 <span>真奈美</span></h1>
+    <div class="role">艺术评议会 会长 · ★3 坦克 / 前线</div>
+    <div class="quote">这一瞬间，或许可以称之为感官的艺术吧。我来为您准备纪念品。</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 档案 -->
+  <div class="sec">
+    <h2>一、角色档案</h2>
+    <div class="card profile">
+      <div class="portrait-box">
+        <img src="gallery/thumbs/manami_1.png" data-full="manami_portrait.png" alt="真奈美头像">
+        <div class="cap">学生档案头像 · 点击放大</div>
+      </div>
+      <div>
+        <div class="info-grid">
+          <div><span class="k">本名</span><span class="v">雲類鷲 マナミ（Uruwashi Manami）</span></div>
+          <div><span class="k">译名</span><span class="v">云类鹫真奈美 / 玛娜美 / 学美</span></div>
+          <div><span class="k">别号</span><span class="v">会长、贪欲收藏家</span></div>
+          <div><span class="k">所属</span><span class="v">狂猎艺术学园 · 艺术评议会</span></div>
+          <div><span class="k">身高 / 年龄</span><span class="v">163cm · 17岁</span></div>
+          <div><span class="k">生日 / 星座</span><span class="v">6月19日 · 双子座</span></div>
+          <div><span class="k">发色 / 瞳色</span><span class="v">金发 · 左金右红（异色瞳）</span></div>
+          <div><span class="k">声优</span><span class="v">内田真礼（日语）</span></div>
+          <div><span class="k">兴趣</span><span class="v">美术品收集</span></div>
+          <div><span class="k">战斗定位</span><span class="v">STRIKER · 坦克 / 前线</span></div>
+        </div>
+        <div style="margin-top:14px">
+          <span class="tag g">学生会长</span><span class="tag g">收藏家</span><span class="tag i">异色瞳</span>
+          <span class="tag">羽翼型翅膀</span><span class="tag">长直</span><span class="tag">御姐</span>
+          <span class="tag">折扇</span><span class="tag">手套</span><span class="tag">哥特风</span>
+          <span class="tag">黑色吊带袜</span><span class="tag">过膝靴</span><span class="tag">高跟鞋</span><span class="tag">冲锋枪</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" data-full="manami_ml.png">
+      <img src="gallery/thumbs/manami_0.png" alt="真奈美记忆大厅立绘">
+      <span class="hint">记忆大厅立绘 · 点击放大</span>
+    </div>
+  </div>
+
+  <!-- 人设 -->
+  <div class="sec">
+    <h2>二、人物设定</h2>
+    <div class="traits">
+      <div class="trait"><span class="num">01</span><h3>狂猎学生会长</h3><p>狂猎艺术学园的学生会长，艺术评议会的最高负责人。只要学生能拿出成果，她对各类艺术活动都抱持宽容态度。</p></div>
+      <div class="trait"><span class="num">02</span><h3>私人美术馆</h3><p>拥有一座除了自己以外从未让任何人进入的私人美术馆，据说馆内收藏着传说级的艺术品——连怪盗都未能潜入的禁地。</p></div>
+      <div class="trait"><span class="num">03</span><h3>贪欲收藏家</h3><p>有"贪欲收藏家"的一面，据本人说并无恶意，但因性格难以捉摸，实在很难揣摩其真实意图。</p></div>
+      <div class="trait"><span class="num">04</span><h3>Momo Friends 粉丝</h3><p>是 Momo Friends 的粉丝，并在私人美术馆内展示了数件相关收藏品。</p></div>
+      <div class="trait"><span class="num">05</span><h3>舞者出身</h3><p>原本主修专业是舞蹈，但因脚踝受伤而被迫终止——这段经历也藏在她优雅的举止之下。</p></div>
+      <div class="trait"><span class="num">06</span><h3>副会长搭档</h3><p>与艺术评议会副会长云林院丽良（乌拉拉）一同主持学园运营，两人是评议会的核心组合。</p></div>
+    </div>
+  </div>
+
+  <!-- 出场时间线 -->
+  <div class="sec">
+    <h2>三、登场与剧情时间线</h2>
+    <div class="card">
+      <div class="tl">
+        <div class="tl-item"><div class="d">2025/08 · 神秘学研究会</div><div class="t">首次被提及</div><div class="desc">在活动「我们的神秘学研究会！～学园的不可思议与古老的咒语～」中，以远程通话形式与画了巨大魔法阵的神秘学研究部对话，称赞她们"创作了美丽的艺术品"。当时除名字与身份外，信息一概不明。</div></div>
+        <div class="tl-item"><div class="d">2026/11/22 · 官推公开</div><div class="t">形象正式解禁</div><div class="desc">日服官方推特公开真奈美的实装形象，此前玩家关于"笑面教授即评议会长"的猜测随之被推翻。</div></div>
+        <div class="tl-item"><div class="d">2026/11/25 · 最新活动</div><div class="t">被操纵的艺术 ～象牙塔与不速之客～</div><div class="desc">艺术评议会请老师协助调查"不管什么破烂都肯出高价的买家"。真奈美与副会长乌拉拉正式作为可招募角色登场。活动至 12/09。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 考据 -->
+  <div class="sec">
+    <h2>四、角色考据</h2>
+    <div class="lore">
+      <div class="card">
+        <span class="badge">原型考据</span>
+        <h3>北欧神话 · 奥丁（Odin）</h3>
+        <p>奥丁常被描绘为独眼长须、有两只黑鸦相伴的形象，是战争与智慧之神。真奈美的异色瞳、长发、金色圈圈眼与腰间黑色羽翼，被认为是对"独眼＋黑鸦"的巧妙化用。</p>
+        <div class="link-line">其卡池标题"勇猛猎人的引导者"（猛き狩人の先導者）中的"猎人"意象，也与奥丁的战争之神身份相契合。</div>
+      </div>
+      <div class="card w">
+        <span class="badge">武器考据</span>
+        <h3>伯莱塔 M1938A 冲锋枪</h3>
+        <p>武器原型可能是伯莱塔 M1938A（Beretta M1938A）：1938 年推出的 M1938 改良型，采用刚性木制枪托与开放式枪机、双扳机组件（前扳机半自动、后扳机全自动），9mm 口径。</p>
+        <div class="link-line">理论射速 600 发/分钟，二战期间为意大利军队主要单兵武器，服役至 1961 年后被 M12 取代。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 游戏数据 -->
+  <div class="sec">
+    <h2>五、游戏数据与技能</h2>
+    <div class="skill">
+      <div class="st"><span class="lv">EX 技能</span><h3>感官的艺术，纪念品</h3></div>
+      <p>消耗全部剩余弹药对 1 名敌人造成伤害，同时提升自身防御力，并开始累积我方对受到伤害的该敌人发起的攻击；一定时间后，可将累积的攻击转换为"振动"类型攻击，再次造成伤害。</p>
+    </div>
+    <div class="pull">
+      <h3>精选招募 · 勇猛猎人的引导者</h3>
+      <div class="row"><span class="k">招募角色</span><span class="v">★3 云类鹫真奈美</span></div>
+      <div class="row"><span class="k">日服期间</span><span class="v">2026/11/25 维护后 ～ 12/09 10:59</span></div>
+      <div class="row"><span class="k">同期卡池</span><span class="v">梦幻之园的荆棘公主 · ★3 乌拉拉</span></div>
+      <div class="row"><span class="k">首次奖励</span><span class="v">获得时赠神名文字 ×100</span></div>
+    </div>
+  </div>
+
+  <!-- 杂谈 -->
+  <div class="sec">
+    <h2>六、杂谈彩蛋</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>曾有玩家根据 2026 年 4 月官方 7th PV 中"笑面教授"与以舍监队身份活动的清澄晶同框的片段，推测教授就是神秘的评议会长真奈美；这一推测随着 2026/11/22 真奈美形象公开而被推翻。</li>
+        <li>真奈美可能是本作中实装速度最快的学生会长角色——从首次被提及到开放招募仅约一年多。</li>
+        <li>由于真奈美的光环形状特殊，形象刚发布后社区立刻涌现大量相关玩梗（"锤佬"）。</li>
+        <li>"贪欲收藏家"的她据称并无恶意，但那句"我来为您准备纪念品"总让人难以揣摩真实意图——这也是角色魅力的核心。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 相关人物 -->
+  <div class="sec">
+    <h2>七、相关人物</h2>
+    <div class="related">
+      <img src="gallery/thumbs/urara_1.png" alt="乌拉拉头像">
+      <div><h3>云林院丽良（乌拉拉）</h3><p>艺术评议会副会长，协助真奈美参与学园运营。★3 支援 / 背部，同期精选卡池"梦幻之园的荆棘公主"登场。性格温和深受学生爱戴，但也带着些神秘感。</p></div>
+    </div>
+  </div>
+
+  <!-- 图库 -->
+  <div class="sec">
+    <h2>八、图片一览</h2>
+    <div class="gal">
+      <figure><img src="gallery/thumbs/manami_0.png" data-full="manami_ml.png" alt="记忆大厅立绘"><figcaption>记忆大厅立绘</figcaption></figure>
+      <figure><img src="gallery/thumbs/manami_1.png" data-full="manami_portrait.png" alt="学生档案头像"><figcaption>学生档案头像</figcaption></figure>
+      <figure><img src="gallery/thumbs/urara_0.png" data-full="wildhunt_campus.jpg" alt="狂猎学园夜景"><figcaption>狂猎学园夜景（关联）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>资料说明：</b>本页内容整理自萌娘百科、百度百科、官方公告与公开攻略资料，图片引自萌娘百科公开图库，仅作介绍用途。译名采用简中 Wiki 通行译法（真奈美＝玛娜美＝学美）。技能描述以游戏内实际数据为准；部分个人剧情细节官方尚未完全公开。
+  </div>
+  <div class="footer">生成于 2026-11-28 · 蔚蓝档案 云类鹫真奈美 角色介绍</div>
+</div>
+
+<div id="lb"><img src="" alt="放大图"></div>
+<script>
+var lb=document.getElementById('lb'), lbimg=lb.querySelector('img');
+document.querySelectorAll('[data-full]').forEach(function(el){
+  el.addEventListener('click',function(e){e.stopPropagation();lbimg.src=this.getAttribute('data-full');lb.classList.add('on');});
+});
+lb.addEventListener('click',function(){lb.classList.remove('on');lbimg.src='';});
+</script>
+</body>
+</html>
