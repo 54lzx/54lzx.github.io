@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夏虫咖啡厅 · 文章随笔</title>
+<style>
+:root{
+  --bg:#faf6f0; --panel:#fffdf9; --panel-2:#f6efe6; --text:#3b2f2a; --muted:#8a786c;
+  --border:#e8dccf; --accent:#9a5b3b; --accent-2:#c98a5b; --accent-soft:#f7ebe0;
+  --ok:#3f7d58; --warn:#a8642a; --danger:#b4443c; --shadow:0 10px 28px rgba(90,60,40,.07);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1512; --panel:#241d19; --panel-2:#2c231e; --text:#efe4da; --muted:#b19c8d;
+    --border:#3d3028; --accent:#d69a72; --accent-2:#e5b48b; --accent-soft:#332720;
+    --ok:#7cc49a; --warn:#e6a867; --danger:#ef857c; --shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:30px 18px 70px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;color:#fff;box-shadow:0 8px 20px rgba(154,91,59,.25)}
+h1{margin:0;font-size:23px;letter-spacing:.02em}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:18px}
+.card .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.18s;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{padding:5px 11px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],textarea{font:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;outline:none}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--accent)}
+input[type=text],input[type=password]{flex:1;min-width:170px}
+textarea{width:100%;resize:vertical;min-height:170px;line-height:1.8}
+input[type=file]{display:none}
+.msg{margin-top:10px;font-size:13px;color:var(--muted)}
+.msg.error{color:var(--danger)}
+.msg.ok{color:var(--ok)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gate-box{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--panel-2)}
+.gate-box h3{margin:0 0 6px;font-size:15px}
+.gate-box p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.tabs{display:flex;gap:6px;background:var(--panel-2);padding:5px;border-radius:11px;margin-bottom:14px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field .hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.art{display:block;text-align:left;width:100%;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:18px;cursor:pointer;transition:.2s;box-shadow:var(--shadow);font:inherit;color:var(--text)}
+.art:hover{border-color:var(--accent);transform:translateY(-2px)}
+.art .tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:8px}
+.art h3{margin:0 0 6px;font-size:17px}
+.art .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art .meta{margin-top:10px;color:var(--muted);font-size:12px}
+.read-head{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:18px}
+.read-head .tag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.read-head h2{margin:6px 0 4px;font-size:26px;line-height:1.4}
+.read-head .meta{font-size:13px;color:var(--muted)}
+.body p{margin:0 0 1.15em;text-indent:2em;font-size:16px;line-height:2}
+.body p.subhead{text-indent:0;font-weight:700;color:var(--accent);font-size:17px;margin:1.4em 0 .8em}
+.body p.note{text-indent:0;font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:14px;margin-top:22px;line-height:1.8}
+.reviews{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+.reviews h3{margin:0 0 12px;font-size:16px}
+.review{border:1px solid var(--border);border-radius:11px;padding:12px 14px;background:var(--panel-2);margin-bottom:10px}
+.review .rmeta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.review .rtext{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.notice{font-size:12px;color:var(--warn);margin-top:12px}
+.hidden{display:none!important}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-hidden="true">☕</div>
+  <div>
+    <h1>夏虫咖啡厅</h1>
+    <p class="sub">文章随笔 · 坐下来，读几篇，留一句话</p>
+  </div>
+</header>
+
+<div class="card" id="gate">
+  <h2>选择身份</h2>
+  <p class="hint">访客可以阅读全部作品并留下评价；作者凭密码进入，可上传文章或线上创作。</p>
+  <div class="gate">
+    <div class="gate-box">
+      <h3>🧑‍💼 访客</h3>
+      <p>阅读全部文章随笔，也可以在喜欢的文章下留下评价。</p>
+      <button class="btn primary" id="enterGuest" type="button">以访客身份进入</button>
+    </div>
+    <div class="gate-box">
+      <h3>✍️ 作者</h3>
+      <p>输入作者密码后，可上传文章、直接线上创作并查看评价。</p>
+      <div class="inline">
+        <input type="password" id="authInput" placeholder="输入作者密码" autocomplete="off">
+        <button class="btn" id="enterAuthor" type="button">验证进入</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="bar">
+    <div class="row">
+      <span class="badge" id="roleBadge">访客</span>
+      <span style="font-size:13px;color:var(--muted)" id="statusText">正在加载作品…</span>
+    </div>
+    <div class="row" id="authorActions">
+      <button class="btn sm primary" id="openAuthor" type="button">✍️ 写新文章</button>
+      <button class="btn sm" id="exitAuthor" type="button">退出作者模式</button>
+    </div>
+    <button class="btn sm" id="backBtn" type="button">← 返回列表</button>
+    <button class="btn sm" id="refreshBtn" type="button">↻ 刷新</button>
+  </div>
+
+  <div class="card hidden" id="authorPanel">
+    <h2>作者工作台</h2>
+    <p class="hint">上传已有文稿（txt / md）或直接在浏览器里创作，保存后立即对访客可见。</p>
+    <div class="tabs">
+      <button class="tab active" id="tab-compose" type="button">线上创作</button>
+      <button class="tab" id="tab-upload" type="button">上传文章</button>
+    </div>
+    <div id="composePane">
+      <div class="field"><label for="cTitle">标题</label><input type="text" id="cTitle" placeholder="给文章起个名字"></div>
+      <div class="field"><label for="cTag">题记 / 分类（可选）</label><input type="text" id="cTag" placeholder="如：为心、随笔、读书"></div>
+      <div class="field"><label for="cBody">正文</label><textarea id="cBody" placeholder="在这里写下你的文章…"></textarea></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="publishCompose" type="button">发布文章</button></div>
+    </div>
+    <div id="uploadPane" class="hidden">
+      <div class="field"><label>选择文稿文件</label>
+        <div class="inline">
+          <button class="btn" id="chooseFile" type="button">选择 .txt / .md 文件</button>
+          <span id="fileName" style="font-size:13px;color:var(--muted)">未选择</span>
+        </div>
+        <input type="file" id="fileInput" accept=".txt,.md,.markdown,text/plain">
+      </div>
+      <div class="field"><label for="uTitle">标题</label><input type="text" id="uTitle" placeholder="留空则用文件名"></div>
+      <div class="field"><label for="uTag">题记 / 分类（可选）</label><input type="text" id="uTag" placeholder="如：为心、随笔"></div>
+      <div class="field"><label for="uBody">正文（可编辑）</label><textarea id="uBody" placeholder="选好文件后正文会显示在这里"></textarea></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="publishUpload" type="button">发布文章</button></div>
+    </div>
+    <div class="msg" id="authorMsg"></div>
+    <div class="notice">新增文章与访客评价保存在第三方公开存储，建议重要文章让我同步进仓库以永久留存；请勿上传涉密内容。</div>
+  </div>
+
+  <div id="listView">
+    <div class="grid" id="articleGrid"></div>
+    <div class="msg" id="listMsg"></div>
+  </div>
+
+  <div id="readView" class="hidden">
+    <div class="card">
+      <div class="read-head">
+        <div class="tag" id="readTag"></div>
+        <h2 id="readTitle"></h2>
+        <div class="meta" id="readMeta"></div>
+      </div>
+      <div class="body" id="readBody"></div>
+    </div>
+    <div class="card">
+      <div class="reviews">
+        <h3>留言与评价 <span id="reviewCount" style="color:var(--muted);font-size:13px;font-weight:400"></span></h3>
+        <div class="field">
+          <input type="text" id="rvName" placeholder="署名（可选，默认访客）" style="max-width:220px">
+        </div>
+        <div class="field">
+          <textarea id="rvText" placeholder="写下你的评价或感想（不超过 300 字）" style="min-height:100px"></textarea>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="submitReview" type="button">提交评价</button></div>
+        <div class="msg" id="reviewMsg"></div>
+        <div id="reviewList" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>夏虫咖啡厅 · 夏虫语冰的文章随笔 · 纯静态页面</footer>
+</div>
+
+<script id="seedArticles" type="application/json">[{"id":"seed-1","title":"字说","tag":"达意","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["盖自古至今，文以传意，故文人多书写以自表。近世来，余多见风骚以重笔为彩，不吝铺陈，辞令尤为奢华，而苟以此为过矣。夫文字之义，不在华美，在于达意。","奢丽文字，在于字形之美。形美流于表，不在于内，阅读饱目足而已。若无领会意，则盖丽衣披朽尸，是无用也。而领会字意，在于通情。通情即明共鸣。以表父女离别，若为俗手，盖着墨于凄凉神情与煽泪言语，或动人，而驻心浅矣。而今余见一才，书离别，以父交托其女爱食之谱，所言无非用料、用时，而生死将别、日后难见溢于纸面，同阅者无不泪下。","夫文之习盖源于心，而今世人多究字之华美，而轻达意，可见人之浮于表而轻于内。故欲纠之，需正其心，诚其意，不以形美为尚，而以意至为纲。","字乃文人之心迹，盖以字承情意。非摒弃炼字选词，而警浮夸之害。若反追形美，则文字必如通篇颂歌，合卷者无不茫然其所谓也。是以自省。","校记   是篇录自润色定本，仅正笔误与拗口处数处，原稿字句一仍其旧。"],"seed":true},{"id":"seed-2","title":"疯学者说并记","tag":"为心","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["疯学者说","时冬月，天寒，见雪景银山，游兴大发，便携书册出门。行途中，见一湖心亭，为雪所裹，一时茫然，忽觉旧景再现。忆亦为一雪日，余尝见一之士，与余谈于湖心亭，而其所述，凡千言，皆醒然似昨日。","文士姓高，所貌已不可记，乃余偶见于书院，相谈甚欢，遂为友。当日雪大，文士上门，延余坐亭谈景，余欣然而往。文士曰：“子观此雪景，屏俗世之烟火，似就异境，妙哉，妙哉！”余则曰：“是耶，雪大，是一景，而余更见雪中寒民生计艰，愿雪勿持多日。”文士抬眉，似有不屑，曰：“弟何出此言？即有百姓哀怨于雪中，亦与我何干，兄但与我共览景而已。”余闻此言，心中一寒，曰：“兄所言极是，但余所记乃民生多艰，非败兴之意。”文士着箸，拾一肉片，曰：“吾非怪罪于汝，但就余长于子，有一言可相告：若少忧于他人，便可少忧于心中。”余默然点头，食不知味，未几，推座而起，心寒而去，文士兀自一人赏雪。归余屋，余有所思，但文士所言不假，然而，然而……","时春日到，文士信于余，延余访其家。余适逢假日，遂前往。文士所居深简，隔俗世，入内，但见数花、一院、一屋而已，真乃文人所居之处。主人闻余至，裹衣迎余，似忘当日之不悦。文人展其所著书示余，一谈心，一谈世，笑曰：“子可读之，或有所悟。”余应之，问其近况，其曰：“亦即耕书自娱，不问世事耳。”神情自若。出门去，自叹其生活自由似世外之人，而余有所困。依其言，乃忧也过甚所致？而余常思，学人所立身，乃以所学且力万生，若不忧民，该何往？头痛甚，余疾返家。","光阴苒然，想是又一年秋日，友人甲访余，曰：“黑鹤先生病也，子知之？”余摇头。友人异之：“子不知其病也？予尝见子藏其书。”余方知那文人自号黑鹤先生，而其病也，自大异，问其故，友人不知。","余自访其家，途中想其作风简朴，有遗风，何至于疯狂？再至其门，入内，花草杂乱，石盆倾斜，其仆人告余主人愿见余，遂进屋。先生坐于堂，衣不齐，神情颓然，已无自在之神态。“乐，弟来吾。”其曰，双目无神。余不知是坐是立，但应道：“听闻先生不乐，故往见之……”先生叹曰：“不适……呵，不适。李生，且告余，子以这世人万棋成麻？”余问道：“何为棋，麻？”先生曰：“棋者，有序，有意义。麻者，无意义。棋者之繁，自有其义，而绝麻乱结，欲弃之而后快。”余观先生之态，遂曰：“兄此态，是以为麻耶？”先生叹气不应，良久，起身狂呼：“是棋是麻与我何干！若千万人难逃一死，所谓存在、意义者又相干？余所著文，有何意！都将化为尘土！散去！散去！”医师入内，抚先生坐，示意余辞去，先生低头不语，余去。返家途中，见儿童嬉戏道旁，不禁心中暗道：文人知世上事繁杂，故屏之以求快，此乃一智，而忘其世上犹有细小美好之处。若全然寄身于宏大而虚渺之命题，是殆将疯也。","儿童笑而去，余立道边，看夕阳西下，若有所悟。万事到头，或难逃一死，至少，余有诗茶与人生，足矣；而世上多事，足以慰平生。","而今雪大，余观湖心亭着雪，亦念吾民多艰，而此与积雪并无大碍。风寒，故余还家，正踏雪而归，似有访戴之感，而戴何在？","◆◆◆","记《疯学者说》","诗曰：","百世纷扰留黑羽，墙高自隔雪中意。","诗茶书棋终成麻，文士风采去无惜。","问君疯愁为几何，痴目不识来去情。","人间喜悲是有理，勿忘执笔为谁立。","雪大，余返家，见夏虫子早候余于家中，见余披雪而归，笑而不语。余自脱外衣，自言见雪中亭而忆黑鹤先生。夏虫子听而时微颔首，余自述所思，夏虫子微笑不止。","“李生，若往日，子有所思，常有所忧；而今余见子已自得其意，甚慰乎。”","余与之对坐，曰：“自公之见，有所思？”","夏虫子微看室顶，曰：“学人立身，依子之见，乃为民；而依黑鹤先生，乃为己。为民为己，实乃一体两面。”","“愿详其故。”余言道。","“为己立学者，不思则亡；若有所思至极深者，常入死境难返，此为文人之所以疯。而为人立学者，亦宜常自省：其心为民，为民之心甚妙，然而其亦宜遭变。子想故之恶人，全然恶者盖少也，而有人自以为民，实乃行不义之事；学人亦然，自以为民，而实乃害民。故曰：为己为民，实乃一体，皆以私心，欲窥天理。”","“然则子言，学人不应为天理而思乎？”余问之。","“非也。吾所言，乃极坏之处境；常理而言，学人未必如此。实则中极之义，子早已发现。”","“是……”","“子言自文人家中归家，适逢儿童嬉戏。是耶，无论为己为人，学人都应爱世；爱世而后学，则可不至自陷绝境。以吾所见，子甚爱世界，可无忧也。”","余思些许，问：“是子之谓乎？非独为己，亦非独为人？”","夏虫子看雪景，曰：“为心。”","“为心？”","“余心怀世界，心中有己。为心而学，为己又为人。而为心学，可不欺于己，不欺于世，自然爱己爱世。”","余慨然曰：“子更得道也。”","夏虫子笑曰：“何伤乎？且看雪落，茶绿，书黄，无亦乐乎！李生，亦应多赏景。”","余应道：“而余刚自雪中而返。”","余二人共饮茶，雪中寒意，不足以冷茶意。","校记   是篇合前说后记为一篇，顺语序、正笔误若干，四季结构、棋麻之辩、黑鹤先生与「为心」落点一仍其旧。"],"seed":true},{"id":"seed-3","title":"徽州猎虎人","tag":"猎虎","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["徽州有唐氏，世以猎虎营生。逢虎患出没，人必延之。","余尝访是地，至一野林。有木屋，屋中居一人，乃一猎虎人也。余步行久，足倦，遂求水。主人即给之，见余有文气，遂与攀谈。方知主人乃一唐氏族人。","余异之，以其离群索居，正似一野虎。其人年方四十，目光炯烁，发有青丝，墨里藏针。问其故，主人曰性喜山林，厌与人往，故人因离之。视屋内，一枪、一床、一桌、数书而已。见其有书，益异之：猎虎而阅书，是不俗也。","辞，行至城，见旧友，谈之。友人言曰：“此人乃唐氏好手，更乃徽州能人。尝数日于封山中捕虎，一人归而数虎亡，时人皆归功之。然言其好读书，同席者皆不知也。”","余愈异之，遂再访其人，并携酒肉。至屋，猎人点灯读书，见余至，欣然相谈。余观其非拙于交际，疑其非厌与人往。借酒劲问之，猎人笑曰：“见投机者便多言，烦世俗之交际耳。”余愈发异之。","猎人曰：“虽有某技，然亦有所扰。猎虎而归初，人异之；久之，则人以为常；再久之，时人淡忘也。偶有虎患，才请之。遇安时，无所事，自读书于屋以自聊。不知人当为己活，而反为虎活。若为虎活，则杀虎以自活，实乃私也；若为己活，人皆以虎知己，而不知其本己。”席间叹息不止，余亦有所思。","明日告辞，返程，似闻虎啸，不禁叹曰：猎虎人为虎困，而人不知其人。盖人皆以本职困，而异者更如此。人皆以孤目视人，则天下所泯良善之人多矣！","再闻虎啸，悲苦剧矣。视天，片然雪矣。不知猎虎人冬日可温食。","校记   是篇录自润色定本，顺语序、正笔误若干，人物气质、对话与结尾雪中一问一仍其旧。"],"seed":true},{"id":"seed-4","title":"刘不言传并记","tag":"不言","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["刘不言传","刘不言非其本名，而吾难忆其名，只留其书信，署不言名，故写作刘不言。","刘不言乃余同窗，相识于书院。其人瘦长，双眼深远，似有所思，又似无神，难明辨之。初入书院，非相识也，故所言不多。","至游于冬日时，与余同行，有所谈。其谈吐自然，质朴言中有所思，余方知其览书非少，且与余有同好，故相交为好友。","至年后，关系甚好。常聊圣哲，谈所思所想，语亦深。常于困乏时，共行树下，赏景非意所在，每为其谈所领。至有所交往，方知其出身农家，其父严甚，至于常与母争吵，其苦深，便读书以自埋少年心。平时非不善言，乃自思方佳，不需与人谈。","其尝曰：“李生，余羡汝，汝为何日皆笑，似无所忧？”余视之，曰：“信此？非余无所忧，但子有所忧，沉郁心中不解。”刘默然不应。","余另一友姓施，亦与刘交好。余三人常共行，笑谈至大至深之义，实少年心气，不知天地之深浅。施笑中有思，余慨然而谈，刘常视极远，以平淡似水之言，吐露悲极之言。","余所赏刘者，非其书阅甚，乃其所历有不幸，然常慰他人，余以其心善。","一日，施友见余，曰：“余近日少交于刘也。”余怪之，问其缘由，施摇头不语。","与刘常谈，刘所言深奥，然其所言大多切理。余今日所思，觉其常有绝境呐喊之感。及书院毕业，余等各奔东西，所谈渐少。然刘常书信于余，其所言常切中要害，但大多冷淡而无人情，余渐烦之。至此时，余已数月未有来往。","余知其所言不虚，盖其所经苦难，言语冷淡。余以为，虽有千万可怪之处，然人应有所爱，此不可改。余尝谈于刘，问及其常以身慰人，其言：“余历苦难事不可不多，所见之事广于耳闻，何不以身慰之？”而余私以为，苦难非谈资，以己之苦难往告于人，非理也。又子之苦难非彼之苦难，纵人有所感，亦悲伤消极于彼，非以理告人之义所在。","刘君尝与我交密甚，然余竟忘其名？若言余忘之，而余又著文以记之，甚怪也欤。","◆◆◆","记《刘不言传》","诗曰：","墨色非夜意，苦难岂立人？","人离理渐明，是他是余心。","夏虫子携诗酒与清风往见于余，见余长舒短叹，观余几上卷册所记，问之：“李生，奈何郁极至此？”","余展《刘不言传》示夏虫子，曰：“余记刘君，然余不知余所言是否苛甚。盖人不处其位，不知其境，况刘乃吾旧友。”","夏虫子阅毕，曰：“李生，子言且不论严明与否，余所奇者，在乎刘君其人。子言不知其名，以‘不言’记之，又著文以述。李生，子结识刘君于书院，而今数年矣。所记事或实，然刘之象，已全然非其本人，而有子之所在。”","余怪之，起身煮茶，开窗，风入室内，卷沉郁之气而出，返座。夏虫子静视余，将有所言。余问：“此何谓也？”","夏虫子曰：“子尝谈子知世上苦难深也，而人应有所为。而人欲有所为，必先识己。子所不知，或子有所知而所避者，乃非知己之人必有所为。人知己、知理后，会有所谓无感者。其所知万人苦深重且不忍窥，故自封以默视之。无感之人非愚，其所见者不可谓不多，然所知之事终成其坎。”","余叹曰：“吾恐之矣。”","夏虫子颔首，曰：“是耶。子恐之，而子之所恐，化为刘君，而所成之像方为子所记之者，即刘不言。至此时，世上有无刘君实不扰也。子所记者，乃心中之象，或也可称之：一隅之子，非子之全身，乃子之细小处放大而成。”","余视茶水，水面青绿，似一镜，其上，为余，为刘不言？“然余所言正确与否？”","夏虫子视外，缓然言道：“何患乎？纵不实，亦子之所见。所记者乃子之本身所化，子有妄言，又何妨？但知其所不明，鉴之于自身方可。”","余顿感心中沉郁消去十之八九，故喜曰：“子所言切合吾意！在理，在理！”","夏虫子便笑曰：“如此，便请阅余所携之诗文。或，李生，世上空白待汝往填，何伤于此？”","风过，茶饮，余顾左右，刘君似在，又似不在。","校记   是篇合前传后记为一篇，顺语序、正笔误若干，人物、对话、警句与结尾余味一仍其旧。"],"seed":true},{"id":"seed-5","title":"竹风铃记","tag":"好茶","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["余有一竹铃，手制也。乃昔游于一学园，遇一竹艺匠人所授也。竹铃陋甚，然余置之数周，偶视之，顿生怅然于心中。","匠人尝曰：“制工善者，余留之，而以私作偿之。”同行者莫不摩拳擦掌，欲一试身手而后快，余亦然。竹铃布理简明，难制奇巧之品，余遂试新意于外形。乃选竹、试竹刀、穿线以合之，又以胶固之，令其坚。作一四枝星，自谓异乎于人，遂交于匠人。","匠人视之，曰：“其形巧矣，然做工甚粗，不足为吾意。”余叹息不已，取之归家，挂于墙，常见之而无所思。","近日余起身饮水，顾之，忽有所感：余制风铃，为求匠人青眼，着浓墨于外形，而漠视细微之工处，故本末倒置耳。","观今之世人，为求有赏于人、异乎于众，多择奇技淫巧，此亦本末倒置，而不思乎？","告于夏虫子，其笑曰：“李生，子有其悟，善也。然子有亏于竹铃也。”夏虫子拂铃，铃作响，如流水，似鸣蝉，曰：“铃虽未尽子意，但子手制之，其承子之巧思，乃子心境外见。子何不爱乎？其有不善处，亦为一美。子非完人，何求所制之物乃完物？推之于世上万物，纵有不美，何不爱乎？推之于人事，不合意者多矣，苟行之，即有其意；爱之，留之，有何不可？”","余濡茗以奉，曰：“在理。”适风过余庭，竹铃作响，更好与余共饮，曰：“好茶。”","是为记。","校记   是篇录自润色定本，字句一仍其旧，未更一字。"],"seed":true},{"id":"seed-6","title":"伊卡洛斯说","tag":"为飞行而飞行","date":"丙午年十一月初十","author":"夏虫语冰","paragraphs":["其一","古人言西西弗斯者，首推加缪氏。其述西氏推石而锲不舍，扬其不弃之意志、高超之精神，实以西氏为众生，巨石为困境也。","余以为，观古神话，有伊卡洛斯者，其义更有进于西氏。以其选择、态度与意义耳。此伊卡洛斯说之发端也。","其二","伊卡洛斯者，工匠代达洛斯之子也。其父陷于岛，制双翼，遂飞于空。日灼其蜡，伊氏坠海而亡。","后人常责伊氏之愚，以为制羽翼以致亡，其策不明。余则曰：伊氏岂不知逃亡之行九死一生？无论渡海抑或乘船，大抵必死。此乃必亡必败之局。","若为常人，必痛哭灰心，以至自沉于海。而观伊氏，独制双翼，飞于碧天。此乃献身于精神、文化、艺术，乃超越存亡之本性也。人之必死，犹有择路之权。凡人曰：“若吾必死，静俟而已。”伊氏则曰：“吾将以身试天，即必死，亦必求绝妙也。”","西西弗斯者，其困境非必死之局，其苦刑非自选也。伊氏较于此，自选其路，故曰：论选择，伊氏胜焉。","其三","伊氏本可不死，然不顾父之劝阻，逼近于日，故翼蜡熔而身没。","世人或讥曰：“此乃妄举也。”","余则欲问：“若尔为人，尔将何为？盖战战兢兢，平凡而已，一时怕过高，一时怕过低，惶恐求生而已。”","伊氏者，身处死境，而上取太阳。其有双翼，乃亘古无人能及；而其不止于此，生之诱惑，不敌其探求未知之欲耳。近太阳，非不听劝也，乃不惧死之险，不安苟活之法，不顾俗人之见，自择其路，以自由进取、向死之心，以身探九天，此乃先驱也。","西西弗斯者，安于推石，其行固伟大，亦限于神明之戏耍耳。伊氏不安所限，破其所限，自设挑战。故曰：论态度，伊氏胜焉。","其四","盖一久远之议题，乃人处神所设困境。神所设之难，乃人所断不敢及者，而人于此，即现其本性。","西西弗斯者，知巨石必落，犹推石而起，乃高贵之反抗者。","伊卡洛斯者，知羽翼将熔，犹飞天而近日，乃清醒之问道者。","子曰：“朝闻道，夕死可矣。”伊氏不安于神明所困，知人难胜天，知殁亡之结局，知天高而水深。而余所见，是其负羽翼，升天而起。其所知者，不止于己所不能，更在于“余虽不能，余亦将取……”","论其所教于后人者，非西氏之反抗，乃不安于阻困：纵必死，纵可活，仍将有气力，一抖双翼，振飞于天。","于己，余辈盖迷失一代，有困于人者，有困于学者，有困于业者。处困也，何人不狂呼：“此诚必困之地也！”或有人知西氏，履其棘地不怨，自甘其苦，谓之“坚持”。而鲜有人如伊氏，敢行前人不为之举，敢破陈规，敢曰：“余将另行其路！”此气，乃人之可贵心气，乃不服天之心气；跃于不弃，其乃不止也。不止之于不弃，盖一进也。论意义，伊氏胜西氏。","凡此四说，统读伊氏之言行，必有所遗。而余但知，余之所言不尽善也；然知其不善，而有写之之气，又何尝不为效伊氏耳？","◆◆◆","记《伊卡洛斯说》诗曰：","日灼风烈海深寒，己弱罚重羽薄难振。","振飞天空神不为，穿行云间人有力。","但知火熔坠永亡，却求未知终不弃。","纸笔难尽公之义，尺寸简笔留余迹。","余常听友人甲曰：“人间苦甚，但忍之。”","友人乙亦附言曰：“但如此，愿熬者可出头。”","余非不赏坚持之义，但忧若人尽不知苦行之意态，概推磨之驴也，回环往复，至其死而已。","故余作《伊卡洛斯说》。而于今夜，余看窗外之墨色，点星光闪烁云间，不知何者为伊卡洛斯。","余则叹曰：“世上伊者，盖死而不及闻也。”","夏虫子闻之，笑曰：“余尝闻有一跛足者，对健足者曰：‘跑者十之八九足痛而亡也。’跛足者未尝跑，言跑者之多亡，全然不知跑者岂为安有双足而跑？其为跑而跑。今言伊卡洛斯之仿者多亡，亦知其所能，但不知其所飞行，不为求活，不为求知，但为求飞；其为飞行而飞行，而亡亦乃飞行之终点耳，又何憾焉？”","余叹曰：“有理。然人知伊氏之义，其可学伊氏耳？其大抵一神话而已。”","夏虫子淡定视余，笑曰：“李生，余知人之不足，故作之以遗之；但人亦有可贵之处。伊氏者，乃理想之化物，而人学之必少。但千传以来，虽有求活全义者，亦有舍身求理者。人有所不足，人亦有所超越。人因己之不足，而欲学足者之精神，故曰：人之妙，即在乎人非全妙者。而子之患，全然无需忧也。”","余视之良久，曰：“善，夏虫子。但随余共赏此夜景耳，余知余行文记事之义所在耳。”","夏虫子笑不止：“是也，但赏此景，此文，此人，此生！”","于是余二人皆狂笑不已。","时丙午年十一月初十。","校记 是编轻度顺理字句：「穿羽翼」作「负羽翼」，「何不接度」作「又何憾焉」，「一圈又一圈」作「回环往复」，并统一篇名。警句、对话与自跋一仍其旧。"],"seed":true}]</script>
+<script>
+(function(){
+'use strict';
+var INDEX_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
+var INDEX_APP = 'mt4cd719';
+var AUTHOR_HASH = 'da7f03447b074be0bc226babb7ba52f557e9866e54d32c09f0926e8eccff5e53';
+var CHUNK = 126;
+var utf8 = new TextEncoder();
+var decoder = new TextDecoder();
+var $ = function(id){ return document.getElementById(id); };
+
+var role = 'guest';
+var articles = [];
+var reviews = {};
+var currentId = null;
+var pendingFileText = '';
+var seedArticles = [];
+
+function hex(buf){
+  return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+function sha256(str){ return crypto.subtle.digest('SHA-256', utf8.encode(str)).then(hex); }
+function b64uEncode(bytes){
+  var bin = '';
+  for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64uDecode(s){
+  var bin = atob(String(s).replace(/-/g, '+').replace(/_/g, '/'));
+  var out = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function fetchRetry(url, opts, tries){
+  tries = tries || 5;
+  return fetch(url, opts).then(function(r){
+    if(r.status >= 500 && tries > 1) throw new Error('__retry__');
+    return r;
+  }).catch(function(e){
+    if(tries > 1 && (e.message === '__retry__' || e instanceof TypeError)){
+      return new Promise(function(res){ setTimeout(res, (6 - tries) * 260); })
+        .then(function(){ return fetchRetry(url, opts, tries - 1); });
+    }
+    throw e;
+  });
+}
+function kvPut(key, val){
+  return fetchRetry(INDEX_BASE + '/UpdateValue/' + INDEX_APP + '/' + key + '/' + val, { method:'POST', body:'' })
+    .then(function(r){ if(!r.ok) throw new Error('存储写入失败（HTTP ' + r.status + '）'); });
+}
+function kvGet(key){
+  return fetchRetry(INDEX_BASE + '/GetValue/' + INDEX_APP + '/' + key)
+    .then(function(r){ if(!r.ok) throw new Error('存储读取失败（HTTP ' + r.status + '）'); return r.json(); })
+    .then(function(s){ return String(s == null ? '' : s); });
+}
+function writeChunks(prefix, text){
+  var bytes = utf8.encode(text);
+  var count = Math.max(1, Math.ceil(bytes.length / CHUNK));
+  var tasks = [];
+  for(var i = 0; i < count; i++){
+    var part = bytes.slice(i * CHUNK, (i + 1) * CHUNK);
+    tasks.push(kvPut(prefix + '_' + i, b64uEncode(part)));
+  }
+  return Promise.all(tasks).then(function(){ return count; });
+}
+function readChunks(prefix, count){
+  count = Number(count) || 0;
+  if(count <= 0) return Promise.resolve('');
+  var tasks = [];
+  for(var i = 0; i < count; i++) tasks.push(kvGet(prefix + '_' + i));
+  return Promise.all(tasks).then(function(vals){
+    var total = 0;
+    var parts = vals.map(function(v){ var b = b64uDecode(v); total += b.length; return b; });
+    var all = new Uint8Array(total), pos = 0;
+    parts.forEach(function(b){ all.set(b, pos); pos += b.length; });
+    return decoder.decode(all);
+  });
+}
+function safeId(id){ return String(id || '').replace(/[^a-z0-9]/gi, '').slice(0, 14); }
+function esc(s){ return String(s == null ? '' : s); }
+function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+function dateNow(){ return new Date().toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' }); }
+function fmtTime(ts){ var d = new Date(ts); return isNaN(d.getTime()) ? '' : d.toLocaleString('zh-CN', { hour12:false }); }
+function bodyText(a){ return (a.paragraphs || []).join('\n'); }
+function wordCount(a){ return bodyText(a).replace(/\s/g, '').length; }
+function excerpt(a){ return (a.paragraphs || []).join(' ').slice(0, 100); }
+
+/* ---------- 加载数据 ---------- */
+function loadOneReview(id){
+  var key = 'r_' + safeId(id);
+  return kvGet('rn_' + safeId(id)).then(function(c){
+    var n = Number(c) || 0;
+    if(!n) return [];
+    return readChunks(key, n).then(function(t){
+      try{ var arr = JSON.parse(t); return Array.isArray(arr) ? arr : []; }catch(e){ return []; }
+    }).catch(function(){ return []; });
+  }).catch(function(){ return []; });
+}
+function loadData(){
+  return kvGet('n').then(function(raw){
+    var n = Math.min(50, Number(raw) || 0), metas = [];
+    var tasks = [];
+    for(var i = 0; i < n; i++) tasks.push(kvGet('m_' + i));
+    return Promise.all(tasks).then(function(vals){
+      vals.forEach(function(v){
+        try{ var obj = JSON.parse(decoder.decode(b64uDecode(v))); if(obj && obj.id && obj.parts) metas.push(obj); }catch(e){}
+      });
+      return Promise.all(metas.map(function(m){
+        return readChunks('b_' + safeId(m.id), m.parts).then(function(t){
+          var paras = t.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+          return { id:m.id, title:m.title, tag:m.tag || '', date:m.date || '', author:m.author || '夏虫语冰', paragraphs:paras, seed:false };
+        }).catch(function(){ return null; });
+      }));
+    });
+  }).then(function(extra){
+    articles = seedArticles.concat(extra.filter(Boolean));
+    var rTasks = articles.map(function(a){ return loadOneReview(a.id).then(function(list){ reviews[a.id] = list; }); });
+    return Promise.all(rTasks);
+  });
+}
+function refreshStatus(){
+  $('statusText').textContent = '共 ' + articles.length + ' 篇作品 · ' +
+    (role === 'author' ? '作者模式：可上传 / 创作' : '访客模式：可阅读 / 评价');
+}
+function renderList(){
+  $('listView').classList.remove('hidden');
+  $('readView').classList.add('hidden');
+  $('backBtn').classList.add('hidden');
+  $('articleGrid').textContent = '';
+  articles.forEach(function(a){
+    var card = document.createElement('button');
+    card.type = 'button'; card.className = 'art';
+    if(a.tag){ var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = a.tag; card.appendChild(tag); }
+    var h = document.createElement('h3'); h.textContent = a.title; card.appendChild(h);
+    var d = document.createElement('div'); d.className = 'desc'; d.textContent = excerpt(a); card.appendChild(d);
+    var m = document.createElement('div'); m.className = 'meta';
+    m.textContent = (a.date ? a.date + ' · ' : '') + wordCount(a) + ' 字 · ' + (reviews[a.id] || []).length + ' 条评价';
+    card.appendChild(m);
+    card.addEventListener('click', function(){ openArticle(a.id); });
+    $('articleGrid').appendChild(card);
+  });
+  refreshStatus();
+}
+function renderReviews(){
+  var host = $('reviewList'); host.textContent = '';
+  var list = reviews[currentId] || [];
+  $('reviewCount').textContent = '（' + list.length + '）';
+  if(!list.length){
+    var em = document.createElement('div'); em.className = 'empty'; em.textContent = '还没有评价，来留第一句话吧。';
+    host.appendChild(em); return;
+  }
+  list.forEach(function(r){
+    var box = document.createElement('div'); box.className = 'review';
+    var meta = document.createElement('div'); meta.className = 'rmeta';
+    var n = document.createElement('span'); n.textContent = esc(r.name || '访客');
+    var t = document.createElement('span'); t.textContent = fmtTime(r.at);
+    meta.appendChild(n); meta.appendChild(t);
+    var txt = document.createElement('div'); txt.className = 'rtext'; txt.textContent = esc(r.text);
+    box.appendChild(meta); box.appendChild(txt); host.appendChild(box);
+  });
+}
+function openArticle(id){
+  currentId = id;
+  var a = articles.filter(function(x){ return x.id === id; })[0];
+  if(!a) return;
+  $('listView').classList.add('hidden');
+  $('readView').classList.remove('hidden');
+  $('backBtn').classList.remove('hidden');
+  $('authorPanel').classList.add('hidden');
+  $('readTag').textContent = a.tag || '随笔';
+  $('readTitle').textContent = a.title;
+  $('readMeta').textContent = (a.author || '夏虫语冰') + (a.date ? ' · ' + a.date : '') + ' · ' + wordCount(a) + ' 字';
+  var body = $('readBody'); body.textContent = '';
+  (a.paragraphs || []).forEach(function(p){
+    var el = document.createElement('p');
+    if(p.indexOf('校记') === 0) el.className = 'note';
+    else if(p.length <= 14 && !/[，。；：！？、]/.test(p)) el.className = 'subhead';
+    el.textContent = p;
+    body.appendChild(el);
+  });
+  $('rvText').value = '';
+  setMsg($('reviewMsg'), '');
+  renderReviews();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function enter(who){
+  role = who;
+  try{ sessionStorage.setItem('cafe_role', who); }catch(e){}
+  $('gate').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('roleBadge').textContent = who === 'author' ? '✍️ 作者模式' : '🧑‍💼 访客';
+  $('authorActions').classList.toggle('hidden', who !== 'author');
+  if(who !== 'author') $('authorPanel').classList.add('hidden');
+  refreshStatus();
+  if(!articles.length){
+    loadData().then(function(){
+      renderList();
+      if(currentId) openArticle(currentId);
+    }).catch(function(e){
+      setMsg($('listMsg'), '在线数据加载失败，已显示本地内置作品。' + e.message, 'error');
+      articles = seedArticles.slice(); renderList();
+    });
+  } else renderList();
+}
+
+/* ---------- 身份与作者操作 ---------- */
+$('enterGuest').addEventListener('click', function(){ enter('guest'); });
+$('enterAuthor').addEventListener('click', function(){
+  var pw = $('authInput').value;
+  if(!pw){ setMsg($('authMsg'), '请输入作者密码。', 'error'); return; }
+  if(!window.crypto || !crypto.subtle){ setMsg($('authMsg'), '当前环境不支持密码校验，请在 HTTPS 页面使用。', 'error'); return; }
+  setMsg($('authMsg'), '正在验证…');
+  sha256(pw).then(function(h){
+    if(h !== AUTHOR_HASH){ setMsg($('authMsg'), '密码不正确。', 'error'); return; }
+    $('authInput').value = '';
+    enter('author');
+  });
+});
+$('authInput').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('enterAuthor').click(); });
+$('exitAuthor').addEventListener('click', function(){ enter('guest'); });
+$('openAuthor').addEventListener('click', function(){
+  $('authorPanel').classList.toggle('hidden');
+  $('listView').classList.add('hidden');
+  $('readView').classList.add('hidden');
+  $('backBtn').classList.add('hidden');
+  setMsg($('authorMsg'), '');
+});
+$('backBtn').addEventListener('click', function(){ renderList(); });
+$('refreshBtn').addEventListener('click', function(){
+  setMsg($('listMsg'), '正在同步最新作品…');
+  loadData().then(function(){
+    renderList();
+    setMsg($('listMsg'), '已同步最新作品与评价。', 'ok');
+  }).catch(function(err){
+    setMsg($('listMsg'), '同步失败：' + err.message, 'error');
+  });
+});
+$('tab-compose').addEventListener('click', function(){
+  $('tab-compose').classList.add('active'); $('tab-upload').classList.remove('active');
+  $('composePane').classList.remove('hidden'); $('uploadPane').classList.add('hidden');
+});
+$('tab-upload').addEventListener('click', function(){
+  $('tab-upload').classList.add('active'); $('tab-compose').classList.remove('active');
+  $('uploadPane').classList.remove('hidden'); $('composePane').classList.add('hidden');
+});
+$('chooseFile').addEventListener('click', function(){ $('fileInput').click(); });
+$('fileInput').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if(!f) return;
+  $('fileName').textContent = f.name;
+  f.text().then(function(t){
+    pendingFileText = t;
+    $('uBody').value = t;
+    if(!$('uTitle').value) $('uTitle').value = f.name.replace(/\.(txt|md|markdown)$/i, '');
+  });
+  e.target.value = '';
+});
+function requireAuthor(){
+  if(role !== 'author'){ throw new Error('仅作者模式可发布文章'); }
+}
+function publishArticle(title, tag, text, msgEl, btn){
+  requireAuthor();
+  title = String(title || '').trim();
+  tag = String(tag || '').trim();
+  text = String(text || '').trim();
+  if(!title){ setMsg(msgEl, '请填写标题。', 'error'); return; }
+  if(!text){ setMsg(msgEl, '正文不能为空。', 'error'); return; }
+  if(title.length > 40 || tag.length > 20){ setMsg(msgEl, '标题或题记过长。', 'error'); return; }
+  btn.disabled = true;
+  setMsg(msgEl, '正在保存文章…');
+  var id = 'u' + Date.now().toString(36);
+  var date = dateNow();
+  var meta = { id:id, title:title, tag:tag, date:date, author:'夏虫语冰' };
+  var metaStr = JSON.stringify(meta);
+  if(utf8.encode(metaStr).length > CHUNK){ btn.disabled = false; setMsg(msgEl, '标题过长，请缩短后再试。', 'error'); return; }
+  kvGet('n').then(function(raw){
+    var idx = Number(raw) || 0;
+    return writeChunks('b_' + safeId(id), text).then(function(parts){
+      return kvPut('m_' + idx, b64uEncode(utf8.encode(JSON.stringify({ id:id, title:title, tag:tag, date:date, author:'夏虫语冰', parts:parts }))))
+        .then(function(){ return kvPut('n', String(idx + 1)); });
+    });
+  }).then(function(){
+    var paras = text.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    articles.push({ id:id, title:title, tag:tag, date:date, author:'夏虫语冰', paragraphs:paras, seed:false });
+    reviews[id] = [];
+    btn.disabled = false;
+    setMsg(msgEl, '已发布《' + title + '》，访客现在就能读到。', 'ok');
+    $('cTitle').value = ''; $('cTag').value = ''; $('cBody').value = '';
+    $('uTitle').value = ''; $('uTag').value = ''; $('uBody').value = ''; pendingFileText = '';
+    $('fileName').textContent = '未选择';
+    renderList();
+    openArticle(id);
+  }).catch(function(err){
+    btn.disabled = false;
+    setMsg(msgEl, err.message, 'error');
+  });
+}
+$('publishCompose').addEventListener('click', function(){
+  publishArticle($('cTitle').value, $('cTag').value, $('cBody').value, $('authorMsg'), this);
+});
+$('publishUpload').addEventListener('click', function(){
+  publishArticle($('uTitle').value, $('uTag').value, $('uBody').value, $('authorMsg'), this);
+});
+
+/* ---------- 访客评价 ---------- */
+$('submitReview').addEventListener('click', function(){
+  var text = $('rvText').value.trim();
+  var name = $('rvName').value.trim() || '访客';
+  if(!currentId) return;
+  if(!text){ setMsg($('reviewMsg'), '请写点评价内容。', 'error'); return; }
+  if(text.length > 300){ setMsg($('reviewMsg'), '评价请控制在 300 字以内。', 'error'); return; }
+  var btn = this; btn.disabled = true;
+  setMsg($('reviewMsg'), '正在提交评价…');
+  var key = 'r_' + safeId(currentId);
+  var curId = currentId;
+  kvGet('rn_' + safeId(curId)).then(function(c){
+    var n = Number(c) || 0;
+    return readChunks(key, n).then(function(t){
+      var arr = [];
+      try{ var parsed = JSON.parse(t); if(Array.isArray(parsed)) arr = parsed; }catch(e){}
+      arr.push({ name:name, text:text, at:Date.now() });
+      return writeChunks(key, JSON.stringify(arr)).then(function(parts){
+        return kvPut('rn_' + safeId(curId), String(parts));
+      });
+    });
+  }).then(function(){
+    reviews[curId] = reviews[curId] || [];
+    reviews[curId].push({ name:name, text:text, at:Date.now() });
+    btn.disabled = false;
+    $('rvText').value = '';
+    setMsg($('reviewMsg'), '评价已提交，谢谢！', 'ok');
+    renderReviews();
+  }).catch(function(err){
+    btn.disabled = false;
+    setMsg($('reviewMsg'), err.message, 'error');
+  });
+});
+
+/* ---------- 初始化 ---------- */
+try{
+  seedArticles = JSON.parse($('seedArticles').textContent);
+}catch(e){ seedArticles = []; }
+var savedRole = null;
+try{ savedRole = sessionStorage.getItem('cafe_role'); }catch(e){}
+if(savedRole === 'author' || savedRole === 'guest') enter(savedRole);
+})();
+</script>
+</body>
+</html>
