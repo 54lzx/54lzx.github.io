@@ -1,39 +1,1702 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="auto">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LCDS · 夏虫语冰</title>
-<meta name="description" content="LCDS 独立专题站点，与日常作品分开归档。">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="../favicon.ico">
-<link rel="canonical" href="https://54lzx.github.io/lcds/">
-<style>
-  :root{--bg:#fafaf9;--surface:#ffffff;--surface-2:#f4f4f2;--text:#18181b;--muted:#71717a;--border:#e4e4e7;--accent:#4f46e5;--accent-2:#0ea5e9;--radius:16px}
-  [data-theme="dark"]{--bg:#0c0c0f;--surface:#16161b;--surface-2:#1f1f26;--text:#f4f4f5;--muted:#a1a1aa;--border:#2c2c34;--accent:#818cf8;--accent-2:#38bdf8}
-  @media (prefers-color-scheme: dark){[data-theme="auto"]{--bg:#0c0c0f;--surface:#16161b;--surface-2:#1f1f26;--text:#f4f4f5;--muted:#a1a1aa;--border:#2c2c34;--accent:#818cf8;--accent-2:#38bdf8}}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:24px}
-  .box{max-width:580px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px 36px;box-shadow:0 10px 30px -12px rgba(24,24,27,.12)}
-  .badge{display:inline-block;font-size:11.5px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-bottom:14px}
-  h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.04em;line-height:1.15;margin-bottom:14px;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  p{color:var(--muted);font-size:15px;margin-bottom:28px}
-  .hint{font-size:13px;color:var(--muted);border:1px dashed var(--border);border-radius:12px;padding:14px 16px;margin-bottom:28px;background:var(--surface-2)}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+<html data-page-node-id="6JjrNOgU00jm6or7iLQJ0x" lang="zh-CN">
+<head data-page-node-id="1xiQePBoh3pHBxhzlVYQZo">
+<meta data-page-node-id="yTFqt1cNe0hvQRUrF7eDYR" charset="utf-8">
+<meta data-page-node-id="2lNwo7eTdRFZYBRdZl0upr" content="width=device-width, initial-scale=1" name="viewport">
+<meta data-page-node-id="yewPNdsczydAiBPzDUwHwK" content="light" name="color-scheme">
+<meta data-page-node-id="XKatI2N2R6AqRB3TyO2YMg" content="洛辰都市档案局——公开可读的设定档案馆：片区卷宗、人物卷宗、神圣故事线、起源碎片与会议纪要。" name="description">
+<meta data-page-node-id="0mKCp8lalE2Qc3WhsVs2CB" content="#F4EFE6" name="theme-color">
+<link data-page-node-id="IXKD0bZ54cPYeCSly0PA4Z" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4EFE6'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%239A6A33' stroke-width='2'/%3E%3Cpath d='M16 16V9M16 16h-5' stroke='%2324211C' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%239A6A33'/%3E%3C/svg%3E" rel="icon">
+<title data-page-node-id="ECBRX7nURCVRGNn2W7pJUs" data-pnid-children="fxu3TD4wrMVdNP2JQhudAA">洛辰都市档案局 · Luochen Archive</title>
+<!--pnid:9kLXppl35q4aGXV9gScxJA--><!--
+  洛辰都市档案局 / Luochen Archive — 独立静态栏目（单文件）
+  ------------------------------------------------------------
+  · 直接双击打开，或部署到任何静态托管（GitHub Pages / Vercel / Cloudflare Pages）。
+  · 所有内容数据在页面底部 id 为 archive-data 的 JSON 数据块中；
+    替换该 JSON 即可更新内容，无需改动页面代码。
+  · 无外部字体、无图片请求、无统计、无第三方脚本。
+  · 路由为 hash 路由：#/ 总览，#/districts，/characters，/storylines，/fragments，/minutes，
+    #/guide 凡例，#/charter 宪章，#/start 新人入口。
+  · 字段说明见《洛辰都市档案局_信息架构方案.md》；以下为演示数据。
+-->
+<style data-page-node-id="pBXmMjWLFy8zrBeOERK8aj" data-pnid-children="0qrIs7O2Pq2NWSCXW0qNyI">
+/* ============ tokens ============ */
+:root{
+  --paper:#F4EFE6;
+  --paper-2:#EBE4D5;
+  --paper-3:#E2DAC8;
+  --ink:#24211C;
+  --muted:#6F695D;
+  --line:#D5CCBA;
+  --line-strong:#BEB39D;
+  --brass:#9A6A33;
+  --brass-light:#D2AE7E;
+  --seal:#8C3B2E;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* 纸面颗粒：内联 SVG 噪点，无外部请求 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,h2,h3,p,dl,dt,dd,ol,ul,pre{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+svg{display:block;max-width:100%}
+code{font-family:var(--mono)}
+::selection{background:var(--brass);color:var(--paper)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:focus{outline:none}
+
+.skip-link{position:fixed;left:12px;top:-64px;z-index:10000;background:var(--ink);color:var(--paper);
+  padding:10px 14px;text-decoration:none;font-size:13px;letter-spacing:.06em;transition:top .15s ease}
+.skip-link:focus{top:12px}
+
+.wrap{width:min(100% - 48px,1040px);margin-inline:auto}
+.wrap.narrow{width:min(100% - 48px,820px)}
+@media(max-width:640px){.wrap,.wrap.narrow{width:calc(100% - 32px)}}
+
+/* ============ header ============ */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(244,239,230,.93);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:20px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand__mark{width:26px;height:26px;color:var(--brass);flex:none}
+.brand__text{display:flex;flex-direction:column;line-height:1.15}
+.brand__zh{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.08em}
+.brand__en{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--muted);margin-top:3px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;max-width:100%}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:13px;color:var(--muted);padding:7px 10px;
+  border-bottom:1px solid transparent;letter-spacing:.04em;white-space:nowrap;
+  transition:color .15s ease,border-color .15s ease}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--brass)}
+.nav .nav__cta{margin-left:8px;border:1px solid var(--brass);color:var(--brass);padding:6px 11px;letter-spacing:.08em}
+.nav .nav__cta:hover{background:var(--brass);color:var(--paper)}
+.nav .nav__cta[aria-current="page"]{background:var(--brass);color:var(--paper);border-bottom-color:var(--brass)}
+@media(max-width:820px){
+  .header-inner{gap:10px}
+  .brand__en{display:none}
+  .brand__zh{font-size:14px;letter-spacing:.04em}
+  .nav a{padding:7px 8px;font-size:12.5px}
+  .nav .nav__cta{margin-left:4px}
+}
+@media(max-width:680px){
+  .header-inner{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:10px}
+  .brand{padding-bottom:8px}
+  .nav{margin-left:0;border-top:1px solid var(--line);padding:2px 0}
+  .nav a{padding:8px 7px;font-size:12px}
+  .nav .nav__cta{margin-left:auto;padding:5px 8px}
+}
+
+/* ============ home / hero ============ */
+.hero{padding:60px 0 44px}
+.hero__grid{display:grid;grid-template-columns:1fr 240px;align-items:center;gap:24px;position:relative}
+.hero__title{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6.4vw,56px);
+  letter-spacing:.06em;line-height:1.22;margin-top:18px}
+.hero__en{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--muted);margin-top:14px}
+.lead{font-size:clamp(16px,2vw,18px);line-height:1.95;margin-top:28px;max-width:30em}
+.hero__origin{margin-top:14px;font-size:13.5px;line-height:1.85;color:var(--muted);max-width:34em}
+.hero__status{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;
+  letter-spacing:.12em;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--brass);display:inline-block;
+  box-shadow:0 0 0 3px rgba(154,106,51,.15)}
+.hero__dial{color:var(--line-strong);justify-self:end;width:240px;opacity:.9}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;color:var(--brass)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;display:inline-block}
+.eyebrow--light{color:var(--brass-light)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);margin-top:44px}
+.stat{display:flex;flex-direction:column-reverse;padding:16px 14px 15px}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat__num{font-family:var(--serif);font-size:26px;line-height:1.1;letter-spacing:.02em}
+.stat__label{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:7px}
+@media(max-width:820px){.hero__grid{grid-template-columns:1fr}.hero__dial{display:none}}
+@media(max-width:640px){
+  .hero{padding:42px 0 34px}
+  .lead{font-size:15px;line-height:1.9}
+  .lead br{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+  .stat{padding:12px 12px 11px}
+  .stat:nth-child(odd){border-left:none;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat:nth-child(5){grid-column:1 / -1}
+}
+.home > .section:first-of-type{border-top:none;padding-top:48px}
+.section{padding:56px 0;border-top:1px solid var(--line)}
+.section--tight{padding:44px 0 76px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.section-head__left{display:flex;align-items:baseline;gap:14px}
+.section-no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--brass)}
+.section-head h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:.06em}
+.section-link{font-size:12px;letter-spacing:.08em;text-decoration:none;color:var(--muted);
+  white-space:nowrap;border-bottom:1px solid transparent;padding-bottom:2px}
+.section-link:hover{color:var(--ink);border-bottom-color:var(--brass)}
+
+.feature-card{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:start;
+  padding:30px 32px;border:1px solid var(--line-strong);position:relative;text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));
+  transition:border-color .2s ease,background .2s ease;border-radius:2px}
+.feature-card:hover{border-color:var(--brass);background:rgba(255,255,255,.55)}
+.feature-card__no{font-family:var(--serif);font-size:56px;line-height:1;color:var(--line-strong);letter-spacing:-.02em}
+.feature-card__body{display:block;min-width:0}
+.feature-card__body .label{display:block;margin-bottom:10px}
+.feature-card__title{display:block;font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:700;
+  letter-spacing:.08em;line-height:1.35}
+.feature-card__summary{display:block;margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.85;max-width:36em}
+.feature-card__meta{display:block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--brass)}
+@media(max-width:640px){
+  .feature-card{grid-template-columns:1fr;gap:14px;padding:22px}
+  .feature-card__no{font-size:40px}
+  .feature-card__body{padding-right:50px}
+  .feature-card > .stamp{position:absolute;top:20px;right:18px}
+}
+
+.index-list{border-top:1px solid var(--line-strong)}
+.index-row{display:grid;grid-template-columns:36px 120px 120px 1fr auto 22px;align-items:center;gap:14px;
+  padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s ease}
+.index-row:hover{background:rgba(255,255,255,.35)}
+.index-row__no{font-family:var(--mono);font-size:11px;color:var(--brass)}
+.index-row__name{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.06em}
+.index-row__en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.index-row__desc{font-size:13px;color:var(--muted)}
+.index-row__count{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.index-row__arrow{color:var(--brass);font-size:14px;text-align:right}
+@media(max-width:820px){
+  .index-row{grid-template-columns:28px 1fr auto 18px;gap:10px}
+  .index-row__en,.index-row__desc{display:none}
+}
+
+.recent-list{border-top:1px solid var(--line-strong)}
+.recent-row a{display:grid;grid-template-columns:92px 1fr auto 92px;align-items:baseline;gap:14px;
+  padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.recent-row a:hover .recent__title{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
+.recent__id{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.recent__title{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+.recent__type{font-size:11px;letter-spacing:.1em;color:var(--brass);white-space:nowrap}
+.recent__date{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
+@media(max-width:560px){
+  .recent-row a{grid-template-columns:84px 1fr auto;gap:10px}
+  .recent__date{display:none}
+}
+
+.start-band{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--ink);
+  color:var(--paper);padding:36px 38px;border-radius:2px;position:relative;overflow:hidden}
+.start-band::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;
+  border:1px solid rgba(244,239,230,.12);border-radius:50%;pointer-events:none}
+.start-band h2{font-family:var(--serif);font-size:26px;letter-spacing:.08em;margin:8px 0}
+.start-band p{font-size:13.5px;color:rgba(244,239,230,.72);line-height:1.8}
+.start-band .btn{flex:none;position:relative;z-index:1}
+@media(max-width:680px){.start-band{flex-direction:column;align-items:flex-start;padding:28px 24px}}
+
+/* ============ buttons / chips / stamps ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:13.5px;
+  letter-spacing:.1em;text-decoration:none;border-radius:2px;cursor:pointer;line-height:1.4;
+  transition:background .18s ease,border-color .18s ease,color .18s ease}
+.btn:hover{background:var(--brass);border-color:var(--brass);color:var(--paper)}
+.btn--light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn--light:hover{background:#E6D2B4;border-color:#E6D2B4;color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn--ghost.is-done{background:var(--brass);border-color:var(--brass);color:var(--paper)}
+
+.id-code{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.stamp{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);
+  font-weight:600;font-size:11px;line-height:1;letter-spacing:.18em;padding:5px 7px 4px 9px;
+  border:1px solid currentColor;color:var(--brass);transform:rotate(-2deg);white-space:nowrap;
+  border-radius:1px;background:rgba(244,239,230,.5)}
+.stamp--trial{border-style:dashed}
+.stamp--sealed{color:var(--seal);border-style:double;border-width:3px;padding:4px 6px 3px 8px}
+.stamp--draft{color:var(--muted);border-style:dotted}
+.stamp--lg{font-size:12px;letter-spacing:.22em;padding:7px 9px 6px 11px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;line-height:1.4;
+  padding:3px 8px;border:1px solid var(--line);color:var(--muted);border-radius:1px;white-space:nowrap}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+/* ============ list pages ============ */
+.page{padding:38px 0 84px}
+.page-head{margin-bottom:26px;max-width:48em}
+.page-head .eyebrow{margin-bottom:12px}
+.page-title{font-family:var(--serif);font-size:clamp(30px,5vw,42px);font-weight:700;letter-spacing:.08em;line-height:1.3}
+.page-desc{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.9}
+.page-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+.filter-bar{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);
+  padding:8px 0;margin-bottom:16px;display:flex;flex-direction:column;gap:2px}
+.filter-row{display:flex;align-items:center;gap:12px;min-height:38px}
+.filter-label{flex:none;width:58px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:4px 0;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12.5px;line-height:1.4;padding:5px 10px;border:1px solid transparent;
+  color:var(--muted);border-radius:1px;white-space:nowrap;
+  transition:color .15s ease,border-color .15s ease,background .15s ease}
+.chip:hover{color:var(--ink);border-color:var(--line)}
+.chip[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.result-count{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:18px}
+.empty{padding:36px 20px;border:1px dashed var(--line-strong);text-align:center;color:var(--muted);font-size:13.5px}
+.empty .chip{border-color:var(--line);color:var(--brass);margin-left:8px}
+
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.card-grid{grid-template-columns:1fr;gap:14px}}
+.case-card{display:flex;flex-direction:column;gap:12px;padding:22px 22px 18px;border:1px solid var(--line);
+  background:rgba(255,255,255,.22);text-decoration:none;color:inherit;border-radius:2px;position:relative;
+  transition:border-color .18s ease,background .18s ease}
+.case-card::before{content:"";position:absolute;left:-1px;top:-1px;width:34px;height:2px;background:var(--brass);opacity:.65}
+.case-card:hover{border-color:var(--line-strong);background:rgba(255,255,255,.45)}
+.case-card:hover .case-card__title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--brass)}
+.case-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.case-card__title{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+.case-card__sub{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+.case-card__identity{font-size:13px;line-height:1.7}
+.case-card__summary{font-size:13.5px;color:var(--muted);line-height:1.8;flex:1}
+.case-card__gauges{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:4px}
+.gauge-inline{display:inline-flex;align-items:center;gap:6px}
+.gauge-label{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.gauge-val{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.case-card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.case-card__more{font-size:11.5px;letter-spacing:.08em;color:var(--brass)}
+.retire{font-size:10.5px;letter-spacing:.04em;color:var(--muted);border-bottom:1px dashed var(--line-strong);padding-bottom:1px}
+
+.ticks{display:inline-flex;gap:3px;vertical-align:middle}
+.ticks i{display:block;width:5px;height:11px;border:1px solid var(--line-strong);background:transparent}
+.ticks i.on{background:var(--brass);border-color:var(--brass)}
+.ticks--alert i.on{background:var(--seal);border-color:var(--seal)}
+.ticks--lg{gap:4px}
+.ticks--lg i{width:7px;height:15px}
+.bar{display:inline-block;width:72px;height:5px;background:var(--paper-3);position:relative;vertical-align:middle;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--brass)}
+.bar.is-low i{background:var(--seal)}
+.bar--lg{width:100%;height:8px}
+
+.story-list{display:flex;flex-direction:column;gap:14px}
+.story-card{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:start;padding:26px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.25);text-decoration:none;border-radius:2px;
+  position:relative;transition:border-color .18s ease,background .18s ease}
+.story-card:hover{border-color:var(--brass);background:rgba(255,255,255,.5)}
+.story-card__no{font-family:var(--serif);font-size:40px;line-height:1;color:var(--line-strong)}
+.story-card__main{display:flex;flex-direction:column;gap:6px}
+.story-card__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.story-card__title{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.08em;line-height:1.4}
+.story-card__summary{font-size:13.5px;color:var(--muted);line-height:1.8}
+.sealed-row{display:flex;align-items:center;gap:14px;margin-top:14px;padding:18px 26px;
+  border:1px dashed var(--line-strong);color:var(--muted);font-size:13px;background:rgba(255,255,255,.08)}
+.sealed-row__meta{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+@media(max-width:640px){
+  .story-card{grid-template-columns:1fr;gap:10px;padding:20px}
+  .story-card__no{font-size:28px}
+  .story-card > .stamp{position:absolute;top:18px;right:16px}
+  .story-card__main{padding-right:52px}
+  .sealed-row{padding:14px 18px}
+  .sealed-row__meta{display:none}
+}
+
+.minute-list{display:flex;flex-direction:column;gap:14px}
+.minute-card{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:start;padding:24px 26px;
+  border:1px solid var(--line);background:rgba(255,255,255,.22);text-decoration:none;border-radius:2px;
+  position:relative;transition:border-color .18s ease,background .18s ease}
+.minute-card:hover{border-color:var(--line-strong);background:rgba(255,255,255,.45)}
+.minute-card:hover .minute-card__title{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--brass)}
+.minute-card__date{display:flex;flex-direction:column;gap:4px}
+.minute-card__date strong{font-family:var(--serif);font-size:24px;letter-spacing:.04em;line-height:1}
+.minute-card__date span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.minute-card__body{display:flex;flex-direction:column;gap:8px}
+.minute-card__title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+.decision-list{display:flex;flex-direction:column;gap:2px}
+.decision-item{font-size:13px;color:var(--muted);line-height:1.75;padding-left:14px;position:relative}
+.decision-item::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;background:var(--brass);border-radius:50%}
+.minute-card__foot{font-size:11px;color:var(--muted);letter-spacing:.04em}
+@media(max-width:680px){
+  .minute-card{grid-template-columns:1fr;gap:12px;padding:20px}
+  .minute-card > .stamp{position:absolute;top:18px;right:16px}
+  .minute-card__date{flex-direction:row;align-items:baseline;gap:10px}
+  .minute-card__date strong{font-size:20px}
+  .minute-card__title{padding-right:52px}
+}
+
+/* ============ detail pages ============ */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  color:var(--muted);letter-spacing:.04em;margin-bottom:26px}
+.crumbs a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--brass)}
+.crumbs__sep{color:var(--line-strong)}
+.entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.entry-kicker{font-size:11.5px;letter-spacing:.16em;color:var(--brass);margin-bottom:10px}
+.entry-title{font-family:var(--serif);font-size:clamp(30px,5.6vw,44px);font-weight:700;letter-spacing:.08em;line-height:1.25}
+.entry-summary{margin-top:14px;font-size:15.5px;line-height:1.9;max-width:36em}
+.entry-head__side{flex:none;padding-top:6px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 0;
+  border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.meta-grid--five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.meta-item{padding:12px 14px 11px;border-left:1px solid var(--line)}
+.meta-item:first-child{border-left:none;padding-left:0}
+.meta-item dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.meta-item dd{font-size:13px;line-height:1.6;letter-spacing:.02em;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .meta-grid,.meta-grid--five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-item{padding:10px 10px 9px;border-top:1px solid var(--line)}
+  .meta-item:nth-child(odd){border-left:none;padding-left:0}
+  .meta-item:nth-child(-n+2){border-top:none}
+  .meta-grid--five .meta-item:nth-child(5){grid-column:1 / -1}
+}
+
+.note-bar{margin-top:20px;padding:10px 14px;border:1px solid var(--line);border-left:2px solid var(--brass);
+  background:rgba(255,255,255,.3);font-size:12.5px;color:var(--muted);line-height:1.75}
+.note-bar--draft{border-left-color:var(--muted)}
+.note-bar--warn{border-left-color:var(--seal)}
+.entry-section{margin-top:40px}
+.section-label{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:19px;
+  font-weight:700;letter-spacing:.14em;margin-bottom:16px}
+.section-label::after{content:"";height:1px;flex:1;background:var(--line)}
+
+.law-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.law-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.law-cell{padding:18px 18px 17px;border:1px solid var(--line);border-top:1px solid var(--line-strong);
+  background:rgba(255,255,255,.25)}
+.law-cell--core{background:var(--paper-2);border-top:2px solid var(--brass)}
+.law-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--brass);margin-bottom:8px}
+.law-cell p{font-size:14.5px;line-height:1.9}
+@media(max-width:760px){.law-grid--three{grid-template-columns:1fr}}
+@media(max-width:640px){.law-grid{grid-template-columns:1fr}}
+
+.gauge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gauge-card{padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.25)}
+.gauge-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.gauge-card__head strong{font-family:var(--serif);font-size:16px;letter-spacing:.06em;font-weight:700}
+.gauge-scale{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em}
+.warn{font-style:normal;font-size:10px;letter-spacing:.08em;color:var(--seal);border:1px solid var(--seal);
+  padding:2px 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+@media(max-width:640px){.gauge-grid{grid-template-columns:1fr}}
+
+.prose{max-width:40em}
+.prose p{font-size:15.5px;line-height:2;margin-bottom:1.05em;letter-spacing:.02em}
+.prose p:last-child{margin-bottom:0}
+
+.precedents{display:flex;flex-direction:column;gap:10px}
+.precedent{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:baseline;padding:14px 16px;
+  border-left:2px solid var(--brass);background:var(--paper-2)}
+.precedent__no{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--brass)}
+.precedent p{font-family:var(--serif);font-size:15.5px;line-height:1.9}
+@media(max-width:520px){.precedent{grid-template-columns:1fr;gap:4px}}
+
+.rel-list{border-top:1px solid var(--line)}
+.rel-item{display:grid;grid-template-columns:52px 92px 1fr 18px;align-items:center;gap:12px;
+  padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.rel-item:hover .rel-title{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--brass)}
+.rel-type{font-size:10.5px;letter-spacing:.06em;color:var(--brass);border:1px solid var(--line);
+  padding:2px 6px;text-align:center;white-space:nowrap;line-height:1.5}
+.rel-id{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.rel-title{font-family:var(--serif);font-size:16px;letter-spacing:.04em}
+.rel-arrow{color:var(--brass);font-size:13px;text-align:right}
+@media(max-width:520px){.rel-item{grid-template-columns:46px 1fr 16px;gap:8px}.rel-id{display:none}}
+
+.cite-box{margin-top:36px;padding:14px 16px;border:1px dashed var(--line-strong);
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px}
+.cite-box .label{color:var(--muted)}
+.cite-box code{font-size:12px;letter-spacing:.02em;color:var(--ink)}
+.back-row{margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.link-back{font-size:12px;letter-spacing:.06em;color:var(--muted);text-decoration:none}
+.link-back:hover{color:var(--ink)}
+.locked{margin-top:40px;padding:40px 24px;border:1px dashed var(--line-strong);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
+.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.attendees{font-family:var(--serif);font-size:16px;letter-spacing:.08em;line-height:1.9}
+.resolution-list{border-top:1px solid var(--line)}
+.resolution-list li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.85}
+.resolution-list li::before{counter-increment:res;content:counter(res,decimal-leading-zero);font-family:var(--mono);
+  font-size:10.5px;color:var(--brass);padding-top:5px;flex:none}
+.resolution-list{counter-reset:res}
+
+/* ============ guide ============ */
+.guide-block{margin-top:38px}
+.guide-note{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.table-wrap{border-top:1px solid var(--line-strong);overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.data-table th{text-align:left;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.1em;
+  color:var(--muted);padding:10px 12px 9px 0;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.data-table td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
+.data-table td:first-child{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;white-space:nowrap}
+.data-table td code{font-size:12px}
+.code-list{border-top:1px solid var(--line)}
+.code-row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.code-row code{font-size:12px;letter-spacing:.04em;color:var(--brass)}
+.code-row span{font-size:13.5px}
+@media(max-width:640px){
+  .data-table{display:block}
+  .data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .data-table tbody,.data-table tr,.data-table td{display:block;width:100%}
+  .data-table tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .data-table td{border:none;padding:3px 0;display:grid;grid-template-columns:84px 1fr;gap:8px}
+  .data-table td::before{content:attr(data-label);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);line-height:1.9}
+  .data-table td:first-child{font-size:15px}
+  .code-row{grid-template-columns:104px 1fr;gap:10px}
+}
+
+/* ============ start ============ */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.step{display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:start;padding:24px;
+  border:1px solid var(--line);background:rgba(255,255,255,.25)}
+.step__no{font-family:var(--serif);font-size:42px;line-height:1;color:var(--brass);letter-spacing:-.02em}
+.step__body h2{font-family:var(--serif);font-size:21px;letter-spacing:.08em;margin-bottom:6px}
+.step__body p{font-size:13.5px;color:var(--muted);line-height:1.85;margin-bottom:12px}
+.template-box{margin-top:14px;border:1px solid var(--line-strong);background:var(--paper-2);padding:18px 20px}
+.template-box .label{display:block;margin-bottom:10px;color:var(--muted)}
+.template-box--demo{background:rgba(255,255,255,.3);margin-top:12px}
+.template-pre{font-family:var(--mono);font-size:12.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.template-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.template-actions .btn{padding:8px 14px;font-size:12.5px}
+@media(max-width:560px){.step{grid-template-columns:1fr;gap:8px;padding:20px}.step__no{font-size:30px}}
+
+/* ============ charter ============ */
+.charter-list{margin-top:26px;border-top:1px solid var(--line-strong)}
+.charter-item{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.charter-no{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--brass);padding-top:5px}
+.charter-item p{font-size:15px;line-height:1.95}
+@media(max-width:560px){.charter-item{grid-template-columns:1fr;gap:2px}}
+
+/* ============ 404 / footer ============ */
+.notfound{padding:80px 0;text-align:center;max-width:560px;margin-inline:auto}
+.notfound__code{font-family:var(--serif);font-size:72px;line-height:1;color:var(--line-strong)}
+.notfound h1{font-family:var(--serif);font-size:28px;letter-spacing:.1em;margin-top:14px}
+.notfound p{margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.85}
+.notfound code{font-size:12px;color:var(--ink)}
+.notfound__actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.site-footer{border-top:1px solid var(--line-strong);margin-top:20px;padding:36px 0 28px;background:rgba(235,228,213,.4)}
+.footer-grid{display:grid;grid-template-columns:1fr 1.4fr auto;gap:32px;align-items:start}
+.footer-title{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.1em}
+.footer-en{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
+.footer-note{font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.06em}
+.footer-meta p{font-size:11.5px;color:var(--muted);line-height:1.9}
+.footer-nav{display:flex;gap:16px;flex-wrap:wrap}
+.footer-nav a{font-size:11.5px;color:var(--muted);text-decoration:none;letter-spacing:.06em}
+.footer-nav a:hover{color:var(--ink)}
+.footer-base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:14px;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:18px}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
+}
 </style>
 </head>
-<body>
-  <div class="box">
-    <div class="badge">DEDICATED PROJECT · 独立专题</div>
-    <h1>LCDS</h1>
-    <p>这是 LCDS 的独立站点入口，单独占用 <code>lcds/</code> 目录与直达网址，与主页的日常作品、研究栏目分开。</p>
-    <div class="hint">专题内容正在整理中；正式站点文件到位后，直接替换本目录下的 <code>index.html</code> 及配套资源即可，网址不变。</div>
-    <a class="btn" href="../">← 返回主页</a>
+<body data-page-node-id="cW6qgxRaPvC4MOyLCdswsB">
+
+<a data-page-node-id="SHa7RB0snx8EnDJFd7l9R1" class="skip-link" href="#main" id="skipLink"><!--pnid:kdiZ4OXoULK4R75uifBH2R-->跳到正文</a>
+
+<header data-page-node-id="lazyvgmnNPGbltsnW4RI4a" class="site-header">
+  <div data-page-node-id="nBxtvW931I2KYvXYPkwgp2" class="header-inner wrap">
+    <a data-page-node-id="GPFPQ12d86R2OirIUXGJIR" aria-label="洛辰都市档案局 · 返回总览" class="brand" href="#/">
+      <svg data-page-node-id="sn3pWTVfcSEhVNo42bkJ6J" aria-hidden="true" class="brand__mark" focusable="false" viewBox="0 0 32 32">
+        <circle data-page-node-id="6IBCqjQQt6sjihza0ExWHp" cx="16" cy="16" fill="none" r="13.5" stroke="currentColor" stroke-width="1.2"/>
+        <line data-page-node-id="kPS6kQnvsrEpHDS7sAFOrj" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" x1="16" x2="16" y1="16" y2="7"/>
+        <line data-page-node-id="C1p69v2atOA3LTjSVZ5J2Y" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" x1="16" x2="10.5" y1="16" y2="16"/>
+        <circle data-page-node-id="KetvDNjrnsATH7xslaJspO" cx="16" cy="16" fill="currentColor" r="1.6"/>
+        <line data-page-node-id="fvKoeCBt4tHddPK5Y43ziQ" stroke="currentColor" stroke-width="1.2" x1="16" x2="16" y1="3.4" y2="5.8"/>
+        <line data-page-node-id="F3EHaLIrJLMZvr2nWQ9YGl" stroke="currentColor" stroke-width="1.2" x1="28.6" x2="26.2" y1="16" y2="16"/>
+        <line data-page-node-id="9bkrScsScJjRqZBM89XdX6" stroke="currentColor" stroke-width="1.2" x1="3.4" x2="5.8" y1="16" y2="16"/>
+      </svg>
+      <span data-page-node-id="E9qzFgTtG3aR03LB3ZQgz8" class="brand__text">
+        <span data-page-node-id="O2GWEitrdLJ6IvWSfchJER" class="brand__zh"><!--pnid:UkYhRiF4AMb00AO9JDxF1H-->洛辰都市档案局</span>
+        <span data-page-node-id="NceFRugPCZ2FrZqmFMOCZ2" class="brand__en"><!--pnid:oXxxNbNPEcbeXv5YWPJP0a-->LUOCHEN ARCHIVE</span>
+      </span>
+    </a>
+    <nav data-page-node-id="pepbNuYxjyjF33wIE0f6eP" aria-label="栏目导航" class="nav">
+      <a data-page-node-id="6IWNQYHskjkmAOvRSHOgQ4" data-nav="home" href="#/"><!--pnid:thTrFvuUgp6Soy7akFIuCs-->总览</a>
+      <a data-page-node-id="XXF7VQH5w914lMPh5AhgSd" data-nav="districts" href="#/districts"><!--pnid:VprNxZZW03DK0AViQIz4sQ-->片区</a>
+      <a data-page-node-id="9yeXPGjLGAeZ0wrvKzPD4s" data-nav="characters" href="#/characters"><!--pnid:CBhENgvTVhdjACoJm1gQgl-->人物</a>
+      <a data-page-node-id="2Y2rMzzq0ddBxQq12oNJC1" data-nav="storylines" href="#/storylines"><!--pnid:k9F7QC1LPpJdYfCGK59vOI-->故事线</a>
+      <a data-page-node-id="QKiRlNZteTJ6o8hpU2y1kl" data-nav="fragments" href="#/fragments"><!--pnid:jD6LhJQcaGCYHwNiuihTVb-->碎片</a>
+      <a data-page-node-id="U8d2ei7JfWU60N9jXis6PA" data-nav="minutes" href="#/minutes"><!--pnid:JbkCZ4o1NT3KJfAXVbY2Em-->纪要</a>
+      <a data-page-node-id="u9OPZXtSH2vDbgZtChbWi3" data-nav="guide" href="#/guide"><!--pnid:573K8wJ4HjZt6yjgrbAjKI-->凡例</a>
+      <a data-page-node-id="FkLIHRYiQ7ErctNzTuNjNC" class="nav__cta" data-nav="start" href="#/start"><!--pnid:zKaPQ33gLGElQraU1QMOMe-->新人入口</a>
+    </nav>
   </div>
-<script>
-(function(){var s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s;})();
+</header>
+
+<main data-page-node-id="mbj2d75Yizmckm8saKJFxK" id="main" tabindex="-1">
+  <div data-page-node-id="EMYQJ4vYpwj7aRqMjGD1WL" id="app"></div>
+</main>
+
+<footer data-page-node-id="ta0PHM9MsvQeCfRikP6MiZ" class="site-footer">
+  <div data-page-node-id="5RA4x3oOvPan0Df6iW5iiV" class="wrap footer-grid">
+    <div data-page-node-id="fLbWD5LgKdnCWXpuyrFVlK">
+      <p data-page-node-id="619L3hPUcdyqCMUfr7wS2I" class="footer-title"><!--pnid:cdXAxTyPZZzP9emVAiSJ5l-->洛辰都市档案局</p>
+      <p data-page-node-id="wgJTqOru4co1yUB66kGEo3" class="footer-en"><!--pnid:ZDSR4e3UC81siHxeJ4rov6-->LUOCHEN MUNICIPAL ARCHIVE</p>
+      <p data-page-node-id="O867JqGHPIrY1zNHkpjXuK" class="footer-note"><!--pnid:SWJ5xEE1NXk403Dlq6lGS1-->公开档案 · 第 1 辑</p>
+    </div>
+    <div data-page-node-id="yHNfdbnmouBz1JCH3Xae9f" class="footer-meta">
+      <p data-page-node-id="sVgvTakz2lPaVdMHShIzFs"><!--pnid:67tJoOYb4u3iVH3J5yZYI2-->洛辰都市为原创虚构企划，人物、机构与事件均属虚构，与任何现实机构、事件无关。</p>
+      <p data-page-node-id="KTgowvQj6iZtojvG4gH3wl"><!--pnid:YLwt9KOx8vix5sedkUtele-->本档案只记录可观测事实与公开决议；未解封内容不在本站展示。</p>
+      <p data-page-node-id="iU9oGr44vJX78cdX5JHW1r"><!--pnid:XuyK6HtoKEHKSmijsWefgq-->本站无统计脚本、无广告、不加载第三方资源。</p>
+    </div>
+    <nav data-page-node-id="PAZaJ9LlUaNKiPg5vPaFa4" aria-label="页脚导航" class="footer-nav">
+      <a data-page-node-id="PQh3FslfDC7EOurkX0jnVJ" href="#/guide"><!--pnid:o7vQndft1J9CbD0AtFI9aD-->凡例</a>
+      <a data-page-node-id="6pnIyyQ1HABGGOkvhBjqae" href="#/charter"><!--pnid:pkMBGlBNLtesoAoSm7qh7J-->宪章</a>
+      <a data-page-node-id="i5WVfD0hNzQsglOaOPLzQZ" href="#/start"><!--pnid:IHjQzXn3hzTuNxrksIRveV-->新人入口</a>
+    </nav>
+  </div>
+  <div data-page-node-id="3SRcE8XTqJkGul9IeeoizN" class="wrap footer-base">
+    <span data-page-node-id="DteikyxqgVAoKclHx6u7vZ"><!--pnid:G0TcxSjYDKWPetjLgUViEr-->最后整理：2026-12-27</span>
+    <span data-page-node-id="1tJcVeBjRx6ItXntMmtZBY"><!--pnid:lnvqLY5kKSCYMg26Jq5cpB-->编号规则：D / C / SL / FR / MIN</span>
+  </div>
+</footer>
+
+<!--pnid:iEzMnWNC0ZggObB1lVo52y--><!-- ============ 数据区：替换这份 JSON 即可更新全站 ============ -->
+<script data-page-node-id="vlLjpRNHwXBaA433ZVr55I" data-pnid-children="xhWN7DuVMdCGmbjvUIdTgR" id="archive-data" type="application/json">
+{
+  "site": {
+    "title": "洛辰都市档案局",
+    "en": "LUOCHEN ARCHIVE",
+    "origin": "起源未决。档案只记录可观测的事实：城市在被注销、废弃、遗忘的地方重新登记。至于为什么，没有记载。",
+    "edition": "第 1 辑",
+    "updatedAt": "2026-12-27"
+  },
+  "districts": [
+    {
+      "id": "D-001",
+      "title": "老北站",
+      "kind": "枢纽",
+      "status": "official",
+      "version": "1.1",
+      "effectiveAt": "2026-10-12",
+      "updatedAt": "2026-12-18",
+      "visibility": "full",
+      "tags": ["末班车", "站台", "流动人口"],
+      "summary": "末班车永远还有一班。上车后三站内必须报出去处，报错的人会被送到「尚未建成」的站台。",
+      "law": {
+        "core": "末班车永远还有一班；上车后三站内必须报出去处，报错的人会被送到「尚未建成」的站台。",
+        "cost": "报错站名的人，会在下一站忘记自己原本要去哪里。",
+        "loophole": "三站之内保持沉默，车会在第四站自行停下——但没人知道那是哪。",
+        "boundary": "只对持有效车票、且已上车的人生效；站厅内不适用。"
+      },
+      "danger": 3,
+      "stability": 64,
+      "relatedIds": ["SL-001", "C-002"]
+    },
+    {
+      "id": "D-002",
+      "title": "第九中学",
+      "kind": "学区",
+      "status": "trial",
+      "version": "0.9",
+      "effectiveAt": "2026-11-10",
+      "updatedAt": "2026-12-15",
+      "visibility": "full",
+      "tags": ["月考", "座次", "试行"],
+      "summary": "每次排名都会实体化成座位；年级第一的位子，昨天坐的是另一个人。",
+      "law": {
+        "core": "每次月考后，排名会实体化成座位。坐在第一的人，下一次月考后会被换到「昨天那个人」的位子上。",
+        "cost": "连续两次第一的人，会忘记自己原本的名字，只记得名次。",
+        "loophole": "交白卷的人不参与排名，也不会有座位——但要站在走廊上。",
+        "boundary": "仅限教学楼主楼；操场与食堂不承认这张排名表。"
+      },
+      "danger": 2,
+      "stability": 81,
+      "relatedIds": ["C-003"]
+    },
+    {
+      "id": "D-003",
+      "title": "梧桐里",
+      "kind": "里弄",
+      "status": "official",
+      "version": "1.2",
+      "effectiveAt": "2026-11-08",
+      "updatedAt": "2026-12-20",
+      "visibility": "full",
+      "tags": ["老小区", "夜禁", "高稳定"],
+      "summary": "每栋楼没有 4 单元。无人认领的包裹，次日归拾得人所有。",
+      "law": {
+        "core": "每栋楼没有 4 单元；无人认领的包裹，次日归拾得人所有。",
+        "cost": "认领他人包裹者，会忘掉一件与自己有关的小事。",
+        "loophole": "原样放回门口可免代价，但次日它会出现在别的单元门口。",
+        "boundary": "围墙以内；跨出小区正门即失效。"
+      },
+      "danger": 2,
+      "stability": 78,
+      "relatedIds": ["SL-001", "C-001"]
+    },
+    {
+      "id": "D-004",
+      "title": "望川渡",
+      "kind": "水域",
+      "status": "sealed",
+      "version": "1.0",
+      "effectiveAt": "2026-09-01",
+      "updatedAt": "2026-11-08",
+      "visibility": "excerpt",
+      "tags": ["旧条例", "渡船", "封存"],
+      "summary": "河里漂着被废止的旧条例，捞起哪一条，哪一条就在别处重新生效。",
+      "law": {
+        "core": "河面漂浮着被废止的旧条例。捞起一条，它会在最近的水域重新生效。",
+        "cost": "捞条例的人，会有一位户籍上的人被划去名字——被划去的是谁，捞的人不会记得。",
+        "loophole": "不捞，只念。念出条文的人可以临时使用一次，代价是忘了自己念过。",
+        "boundary": "渡口下游三公里至对岸灯塔之间；上岸即止。"
+      },
+      "danger": 4,
+      "stability": 37,
+      "relatedIds": ["C-004", "FR-003"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "C-001",
+      "name": "陈默",
+      "author": "山雀",
+      "identity": "梧桐里 4 单元承租人（该单元不存在）",
+      "districtId": "D-003",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-01",
+      "updatedAt": "2026-12-19",
+      "visibility": "full",
+      "tags": ["居民", "可互动"],
+      "summary": "把话寄存在别人影子里的人，每寄存一次，忘掉一个字。",
+      "ability": {
+        "name": "寄存",
+        "effect": "可以把一句话寄存在别人的影子里，最多三天。",
+        "cost": "每寄存一次，自己忘掉这句话的第一个字。",
+        "weakness": "正午影子最短时失效；没有影子的人无法寄存。"
+      },
+      "retirement": "open",
+      "relatedIds": ["D-003", "SL-001"]
+    },
+    {
+      "id": "C-002",
+      "name": "许知更",
+      "author": "松间",
+      "identity": "老北站夜班值班员，工号 0317",
+      "districtId": "D-001",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-10-15",
+      "updatedAt": "2026-12-18",
+      "visibility": "full",
+      "tags": ["职工", "夜班"],
+      "summary": "报站的人，自己先忘了来处。",
+      "ability": {
+        "name": "报站",
+        "effect": "只要他报出一个站名，下一班车就会在那里停一次。",
+        "cost": "每报一个不存在的站名，他忘掉一个真实站名。",
+        "weakness": "同一个站名一天只能报一次；无人应答时报站失效。"
+      },
+      "retirement": "plot",
+      "relatedIds": ["D-001", "SL-001"]
+    },
+    {
+      "id": "C-003",
+      "name": "江小满",
+      "author": "松间",
+      "identity": "第九中学高二（3）班学生，现年级第一",
+      "districtId": "D-002",
+      "status": "official",
+      "version": "0.9",
+      "effectiveAt": "2026-11-20",
+      "updatedAt": "2026-12-16",
+      "visibility": "full",
+      "tags": ["学生", "排名"],
+      "summary": "可以借坐别人的位子，用一次对方已公布的排名。",
+      "ability": {
+        "name": "借位",
+        "effect": "可以坐到别人的座位上，借用对方一次已公布的排名。",
+        "cost": "归还座位时，对方拿回属于你的那个名次。",
+        "weakness": "只能借靠窗的座位；空座位无法借用。"
+      },
+      "retirement": "open",
+      "relatedIds": ["D-002"]
+    },
+    {
+      "id": "C-004",
+      "name": "阿渡",
+      "author": "迟野",
+      "identity": "望川渡摆渡人，摆龄不详",
+      "districtId": "D-004",
+      "status": "sealed",
+      "version": "1.0",
+      "effectiveAt": "2026-09-05",
+      "updatedAt": "2026-11-02",
+      "visibility": "full",
+      "tags": ["摆渡", "封存区"],
+      "summary": "捞起旧条例的人，名字会淡一分。",
+      "ability": {
+        "name": "捞条",
+        "effect": "能从河里捞起一条已废止的旧条例，让它生效一次。",
+        "cost": "每捞一次，户籍上自己的名字淡一分。",
+        "weakness": "不能捞自己参与制定的条例；河面起雾时失效。"
+      },
+      "retirement": "closed",
+      "relatedIds": ["D-004", "FR-003"]
+    }
+  ],
+  "storylines": [
+    {
+      "id": "SL-001",
+      "title": "钟表齐鸣之时",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "visibility": "full",
+      "order": 1,
+      "era": "第一判例",
+      "tags": ["建城", "钟表", "全城事件"],
+      "relatedIds": ["D-001", "D-003", "C-001", "C-002"],
+      "summary": "全城钟表在整点齐鸣，随后同时停摆；没有人能证明哪一只钟先响。",
+      "precedents": [
+        "全市钟表同时停摆期间达成的约定，视为已履行。",
+        "钟表停摆的时段，不计入任何期限。"
+      ],
+      "body": [
+        "某日整点，城中所有钟表同时鸣响。九下之后，它们停在同一个时刻，再未走动。",
+        "鸣响开始时，老北站的末班车正驶出站台；梧桐里 4 单元门口的包裹，在那一分钟里无人认领。",
+        "市政厅当日发布第一号判例：停摆期间达成的约定，一律视为已履行；停摆的时段，不计入任何期限。",
+        "钟是谁拨停的，档案没有记载。"
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "id": "FR-001",
+      "title": "停在九点的三只钟",
+      "kind": "观测",
+      "source": "档案馆·丙库·第 12 架",
+      "reliability": "B",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-20",
+      "updatedAt": "2026-12-18",
+      "visibility": "full",
+      "tags": ["SL-001", "钟表"],
+      "summary": "城南三处钟面同时停在九点，走时机构均无损坏。",
+      "relatedIds": ["SL-001"],
+      "body": [
+        "城南三处钟面——老北站站厅、第九中学钟楼、望川渡候船亭——均停在九点整。",
+        "拆检记录：齿轮完好，发条有余量，无外力痕迹。",
+        "三只钟的出厂编号相连，档案中查不到采购记录。"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "title": "「总规」的抄本",
+      "kind": "假说",
+      "source": "民间口述，未核实",
+      "reliability": "C",
+      "status": "trial",
+      "version": "0.3",
+      "effectiveAt": "2026-12-05",
+      "updatedAt": "2026-12-02",
+      "visibility": "full",
+      "tags": ["SL-001", "总规"],
+      "summary": "有居民称，各片区的条例都抄自同一份从未示人的文件。",
+      "relatedIds": ["SL-001"],
+      "body": [
+        "多名居民独立提及「洛辰市城市总体规划」一名，但无人能出示原本或抄本。",
+        "一位片区长称，其条例末尾的编号格式，与「抄本第几页」的写法一致。",
+        "本条目仅为假说，不作解释。"
+      ]
+    },
+    {
+      "id": "FR-003",
+      "title": "第〇条残页",
+      "kind": "残页",
+      "source": "市政厅地下·残卷 0",
+      "reliability": "C",
+      "status": "sealed",
+      "version": "1.0",
+      "effectiveAt": "2026-10-01",
+      "updatedAt": "2026-12-10",
+      "visibility": "full",
+      "tags": ["总规", "残页"],
+      "summary": "残页仅存半行，落款日期被撕去，纸背盖着半枚印。",
+      "relatedIds": ["D-004"],
+      "body": [
+        "残页仅存半行：「……经研究，决定……」",
+        "落款日期被撕去；纸背盖着半枚印章，字迹不可辨。",
+        "残页的编号位置为空。"
+      ]
+    },
+    {
+      "id": "FR-004",
+      "title": "多出来的一栏时刻表",
+      "kind": "观测",
+      "source": "老北站站厅·告示板",
+      "reliability": "A",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-10",
+      "updatedAt": "2026-12-19",
+      "visibility": "full",
+      "tags": ["老北站", "时刻表"],
+      "summary": "末班时刻表最下方多出一栏，站名一栏为空白。",
+      "relatedIds": ["D-001", "SL-001"],
+      "body": [
+        "张贴于老北站站厅的末班时刻表，最下方多出一栏。",
+        "该栏的站名位置为空白，发车时间写着 23:59。",
+        "值班员称，每天清晨这一栏都会被重新写上一次。"
+      ]
+    }
+  ],
+  "minutes": [
+    {
+      "id": "MIN-2026-12",
+      "title": "第三次叙事者会议",
+      "session": 3,
+      "date": "2026-12-20",
+      "attendees": ["山雀", "松间", "迟野"],
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "visibility": "full",
+      "tags": ["入志", "试行"],
+      "summary": "SL-001 入志；梧桐里 4 单元暂列无主区域，试行七日。",
+      "decisions": [
+        "通过 SL-001《钟表齐鸣之时》入《市志》，列为第一判例。",
+        "梧桐里 4 单元暂列「无主区域」，由梧桐里代管，试行七日。",
+        "FR-002 以「假说」级别公开，不作解释。"
+      ],
+      "relatedIds": ["SL-001", "D-003", "FR-002"],
+      "body": [
+        "会议确认：SL-001 经全体当事人同意，叙事者会议 2/3 通过，准予入《市志》。",
+        "关于梧桐里 4 单元：试行期内不得改建、不得出租；期满由片区长提交续议。",
+        "关于起源碎片：只登记来源与可信度，不附任何解释性文字。"
+      ]
+    },
+    {
+      "id": "MIN-2026-11",
+      "title": "第二次叙事者会议",
+      "session": 2,
+      "date": "2026-11-08",
+      "attendees": ["山雀", "松间", "迟野"],
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-11-08",
+      "updatedAt": "2026-11-08",
+      "visibility": "full",
+      "tags": ["试行", "封存"],
+      "summary": "梧桐里转正式；望川渡转入封存；第九中学试行十四日。",
+      "decisions": [
+        "梧桐里条例由草案转为正式施行。",
+        "望川渡稳定度跌破 40，转入封存。",
+        "同意第九中学条例以 N1 级试行十四日。"
+      ],
+      "relatedIds": ["D-002", "D-003", "D-004"],
+      "body": [
+        "会议确认：梧桐里条例自即日起正式施行，版本号记为 1.2。",
+        "望川渡封存后，卷宗保留，不再修订，不作为现存依据。",
+        "第九中学试行期内，跨片区引用该条例须向叙事者会议备案。"
+      ]
+    }
+  ]
+}
+</script>
+
+<script data-page-node-id="qK1Lst8ScvN34ADfR9JK7y" data-pnid-children="poUMB1Y0g0xRBhoKiyNVpn">
+(function () {
+  'use strict';
+
+  /* ---------- 数据 ---------- */
+  var DATA = JSON.parse(document.getElementById('archive-data').textContent);
+  DATA.site = DATA.site || {};
+  ['districts', 'characters', 'storylines', 'fragments', 'minutes'].forEach(function (k) {
+    DATA[k] = DATA[k] || [];
+  });
+
+  var app = document.getElementById('app');
+
+  var STATUS_ORDER = ['draft', 'trial', 'official', 'sealed'];
+  var STATUS = {
+    draft: { label: '草案' }, trial: { label: '试行' },
+    official: { label: '正式' }, sealed: { label: '封存' }
+  };
+  var VIS = { full: '全文', excerpt: '节录', sealed: '未解封' };
+  var DANGER = { 1: '平静', 2: '留意', 3: '危险', 4: '高危', 5: '禁入' };
+  var ROMAN = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
+  var RETIRE = { open: '可随时退场', plot: '需剧情退场', closed: '仅本人可注销' };
+  var RELIABILITY = { A: '可复现观测', B: '单一来源', C: '孤证或来源不明' };
+  var CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  var TYPES = {
+    districts: { label: '片区卷宗', short: '片区', en: 'DISTRICTS', route: 'districts', unit: '份', desc: '法则 · 代价 · 漏洞 · 边界' },
+    characters: { label: '人物卷宗', short: '人物', en: 'CHARACTERS', route: 'characters', unit: '份', desc: '身份 · 特许 · 代价 · 弱点' },
+    storylines: { label: '故事线', short: '故事线', en: 'STORYLINES', route: 'storylines', unit: '条', desc: '神圣故事线 · 入志 · 判例' },
+    fragments: { label: '起源碎片', short: '碎片', en: 'FRAGMENTS', route: 'fragments', unit: '件', desc: '只记观测，不作解释' },
+    minutes: { label: '会议纪要', short: '纪要', en: 'MINUTES', route: 'minutes', unit: '篇', desc: '叙事者会议的公开决议' }
+  };
+  var TYPE_ORDER = ['districts', 'characters', 'storylines', 'fragments', 'minutes'];
+
+  var ALL = [];
+  TYPE_ORDER.forEach(function (type) {
+    DATA[type].forEach(function (e) { ALL.push({ type: type, e: e }); });
+  });
+  var BY_ID = {};
+  ALL.forEach(function (x) { BY_ID[String(x.e.id).toUpperCase()] = x; });
+  function byId(id) { return BY_ID[String(id || '').toUpperCase()] || null; }
+  function href(type, id) { return '#/' + TYPES[type].route + '/' + String(id).toLowerCase(); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- 筛选配置 ---------- */
+  var FILTERS = {
+    districts: [
+      { param: 'kind', label: '类型', get: function (x) { return x.kind; }, labelify: function (v) { return v; } },
+      { param: 'danger', label: '危险度', get: function (x) { return String(x.danger); }, labelify: function (v) { return (ROMAN[Number(v)] || v) + ' · ' + (DANGER[v] || ''); } },
+      { param: 'status', label: '状态', get: function (x) { return x.status; }, labelify: function (v) { return STATUS[v] ? STATUS[v].label : v; } }
+    ],
+    characters: [
+      { param: 'district', label: '所属片区', get: function (x) { return x.districtId; }, labelify: function (v) { var d = byId(v); return d ? d.e.title : v; } },
+      { param: 'retirement', label: '退场', get: function (x) { return x.retirement; }, labelify: function (v) { return RETIRE[v] || v; } },
+      { param: 'status', label: '状态', get: function (x) { return x.status; }, labelify: function (v) { return STATUS[v] ? STATUS[v].label : v; } }
+    ],
+    fragments: [
+      { param: 'kind', label: '类别', get: function (x) { return x.kind; }, labelify: function (v) { return v; } },
+      { param: 'reliability', label: '可信度', get: function (x) { return x.reliability; }, labelify: function (v) { return v + ' · ' + (RELIABILITY[v] || ''); } }
+    ]
+  };
+
+  function sortVals(param, vals) {
+    if (param === 'status') return vals.sort(function (a, b) { return STATUS_ORDER.indexOf(a) - STATUS_ORDER.indexOf(b); });
+    if (param === 'danger') return vals.sort(function (a, b) { return Number(a) - Number(b); });
+    return vals.sort(function (a, b) { return String(a).localeCompare(String(b), 'zh-Hans-CN'); });
+  }
+
+  function filterItems(type, params) {
+    params = params || new URLSearchParams();
+    var items = DATA[type].slice();
+    (FILTERS[type] || []).forEach(function (conf) {
+      var val = params.get(conf.param);
+      if (val !== null && val !== '') {
+        items = items.filter(function (x) { return String(conf.get(x)) === val; });
+      }
+    });
+    if (!params.get('status')) items = items.filter(function (x) { return x.status !== 'draft'; });
+    if (type === 'storylines') {
+      items.sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.id).localeCompare(String(b.id)); });
+    } else if (type === 'minutes') {
+      items.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    } else {
+      items.sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+    }
+    return items;
+  }
+
+  function filterBar(type, params) {
+    var rows = [];
+    (FILTERS[type] || []).forEach(function (conf) {
+      var cur = params.get(conf.param) || '';
+      var vals = sortVals(conf.param, Array.from(new Set(DATA[type].map(conf.get).filter(function (v) {
+        return v !== undefined && v !== null && v !== '';
+      }))));
+      if (vals.length < 2 && !cur) return;
+      var chips = ['<button class="chip" type="button" data-fkey="' + conf.param + '" data-fval="" aria-pressed="' + (cur === '') + '">全部</button>'];
+      vals.forEach(function (v) {
+        var sv = String(v);
+        chips.push('<button class="chip" type="button" data-fkey="' + conf.param + '" data-fval="' + esc(sv) + '" aria-pressed="' + (cur === sv) + '">' + esc(conf.labelify(sv)) + '</button>');
+      });
+      rows.push('<div class="filter-row" role="group" aria-label="' + esc(conf.label) + '"><span class="filter-label">' + esc(conf.label) + '</span><div class="chips">' + chips.join('') + '</div></div>');
+    });
+    return rows.length ? '<div class="filter-bar">' + rows.join('') + '</div>' : '';
+  }
+
+  /* ---------- 通用组件 ---------- */
+  function statusStamp(status, size) {
+    var s = STATUS[status] || { label: status || '' };
+    return '<span class="stamp stamp--' + esc(status || 'draft') + (size ? ' stamp--' + size : '') + '">' + esc(s.label) + '</span>';
+  }
+  function ticks(n, size) {
+    n = Number(n) || 0;
+    var cls = 'ticks' + (size ? ' ticks--' + size : '') + (n >= 4 ? ' ticks--alert' : '');
+    var out = '<span class="' + cls + '" role="img" aria-label="危险度 ' + n + '，共 5 级">';
+    for (var i = 1; i <= 5; i++) out += '<i' + (i <= n ? ' class="on"' : '') + '></i>';
+    return out + '</span>';
+  }
+  function bar(v, size) {
+    v = Math.max(0, Math.min(100, Number(v) || 0));
+    return '<span class="bar' + (size ? ' bar--' + size : '') + (v < 40 ? ' is-low' : '') + '" role="img" aria-label="稳定度 ' + v + '，满分 100"><i style="width:' + v + '%"></i></span>';
+  }
+  function metaHtml(pairs) {
+    var cls = pairs.length === 5 ? ' meta-grid--five' : '';
+    return '<dl class="meta-grid' + cls + '">' + pairs.map(function (p) {
+      return '<div class="meta-item"><dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function visibilityNote(e) {
+    var out = '';
+    if (e.status === 'draft') out += '<div class="note-bar note-bar--draft">本卷为草案，尚未生效；内容可能变更。</div>';
+    if (e.visibility === 'excerpt') out += '<div class="note-bar">本卷为公开节录，完整内容未公开。</div>';
+    if (e.visibility === 'sealed') out += '<div class="note-bar note-bar--warn">本卷尚未解封，仅目录信息可见。</div>';
+    return out;
+  }
+  function citeBox(text) {
+    return '<div class="cite-box"><span class="label">引用格式</span><code>' + esc(text) + '</code></div>';
+  }
+  function lockedBlock() {
+    return '<div class="locked"><span class="stamp stamp--sealed stamp--lg">未解封</span><p>本卷尚未解封，仅目录信息可见。</p></div>';
+  }
+  function crumbs(items) {
+    return '<nav class="crumbs" aria-label="面包屑">' + items.map(function (it, i) {
+      if (i === items.length - 1) return '<span aria-current="page">' + esc(it.label) + '</span>';
+      return '<a href="' + it.href + '">' + esc(it.label) + '</a><span class="crumbs__sep" aria-hidden="true">/</span>';
+    }).join('') + '</nav>';
+  }
+  function relListFrom(list) {
+    return '<ul class="rel-list">' + list.map(function (x) {
+      var t = TYPES[x.type];
+      var title = x.e.title || x.e.name || x.e.id;
+      return '<li><a class="rel-item" href="' + href(x.type, x.e.id) + '"><span class="rel-type">' + esc(t.short) + '</span><span class="rel-id">' + esc(x.e.id) + '</span><span class="rel-title">' + esc(title) + '</span><span class="rel-arrow" aria-hidden="true">→</span></a></li>';
+    }).join('') + '</ul>';
+  }
+  function allRelations(entry) {
+    var list = [];
+    var seen = {};
+    function add(x) {
+      if (!x || x.e.id === entry.id) return;
+      if (seen[x.e.id]) return;
+      seen[x.e.id] = true;
+      list.push(x);
+    }
+    (entry.relatedIds || []).forEach(function (id) { add(byId(id)); });
+    ALL.forEach(function (x) {
+      if (x.e.id === entry.id) return;
+      var linked = (x.e.relatedIds || []).some(function (r) { return String(r).toUpperCase() === String(entry.id).toUpperCase(); });
+      var resident = x.type === 'characters' && String(x.e.districtId || '').toUpperCase() === String(entry.id).toUpperCase();
+      if (linked || resident) add(x);
+    });
+    return list;
+  }
+  function relationsSection(entry) {
+    var list = allRelations(entry);
+    if (!list.length) return '';
+    return '<section class="entry-section"><h2 class="section-label">关联档案</h2>' + relListFrom(list) + '</section>';
+  }
+  function entryHead(e, kicker, title) {
+    var t = title || e.title || e.name || '';
+    var tags = (e.tags || []).length ? '<div class="tag-row">' + e.tags.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' : '';
+    return '<header class="entry-head"><div class="entry-head__main"><p class="entry-kicker">' + esc(kicker) + '</p><h1 class="entry-title">' + esc(t) + '</h1>' +
+      (e.summary ? '<p class="entry-summary">' + esc(e.summary) + '</p>' : '') + tags +
+      '</div><div class="entry-head__side">' + statusStamp(e.status, 'lg') + '</div></header>';
+  }
+  function listHead(eyebrow, title, desc) {
+    return '<header class="page-head"><p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="page-title">' + esc(title) + '</h1><p class="page-desc">' + esc(desc) + '</p></header>';
+  }
+  function emptyState(msg) {
+    return '<div class="empty">' + esc(msg) + ' <button class="chip" type="button" data-fkey="__reset" data-fval="">清除全部筛选</button></div>';
+  }
+
+  /* ---------- 首页 ---------- */
+  function heroDial() {
+    var ticksSvg = '';
+    for (var i = 0; i < 60; i++) {
+      var major = i % 5 === 0;
+      var ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      var r1 = major ? 84 : 91, r2 = 98;
+      var x1 = (120 + Math.cos(ang) * r1).toFixed(1), y1 = (120 + Math.sin(ang) * r1).toFixed(1);
+      var x2 = (120 + Math.cos(ang) * r2).toFixed(1), y2 = (120 + Math.sin(ang) * r2).toFixed(1);
+      ticksSvg += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="currentColor" stroke-width="' + (major ? 1.4 : 0.8) + '" opacity="' + (major ? 0.9 : 0.55) + '"/>';
+    }
+    return '<svg viewBox="0 0 240 240" width="240" height="240" fill="none" aria-hidden="true" focusable="false">' +
+      '<circle cx="120" cy="120" r="112" stroke="currentColor" stroke-width="1" opacity=".45"/>' +
+      '<circle cx="120" cy="120" r="107" stroke="currentColor" stroke-width=".6" opacity=".35" stroke-dasharray="1 5"/>' +
+      ticksSvg +
+      '<circle cx="120" cy="120" r="66" stroke="currentColor" stroke-width=".6" opacity=".35"/>' +
+      '<line x1="120" y1="120" x2="120" y2="46" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>' +
+      '<line x1="120" y1="120" x2="74" y2="120" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="120" cy="120" r="4" fill="var(--brass)"/>' +
+      '<text x="120" y="178" text-anchor="middle" font-size="9" fill="currentColor" letter-spacing="3" opacity=".65" font-family="ui-monospace, monospace">09:00</text>' +
+      '</svg>';
+  }
+
+  function viewHome() {
+    var site = DATA.site;
+    var year = String(site.updatedAt || '').slice(0, 4) || '2026';
+    var storylineSorted = DATA.storylines.slice().sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
+    var featured = storylineSorted[0];
+    var counts = {
+      districts: DATA.districts.length, characters: DATA.characters.length,
+      storylines: DATA.storylines.length, fragments: DATA.fragments.length, minutes: DATA.minutes.length
+    };
+    var stats = TYPE_ORDER.map(function (k) {
+      return '<div class="stat"><dt class="stat__label">' + TYPES[k].label + '</dt><dd class="stat__num">' + pad2(counts[k]) + '</dd></div>';
+    }).join('');
+    var indexRows = TYPE_ORDER.map(function (k, i) {
+      return '<a class="index-row" href="#/' + TYPES[k].route + '"><span class="index-row__no">' + pad2(i + 1) + '</span><span class="index-row__name">' + TYPES[k].label + '</span><span class="index-row__en">' + TYPES[k].en + '</span><span class="index-row__desc">' + TYPES[k].desc + '</span><span class="index-row__count">' + pad2(counts[k]) + ' ' + TYPES[k].unit + '</span><span class="index-row__arrow" aria-hidden="true">→</span></a>';
+    }).join('');
+    var feature = '';
+    if (featured) {
+      feature = '<a class="feature-card" href="' + href('storylines', featured.id) + '">' +
+        '<span class="feature-card__no" aria-hidden="true">' + pad2(Number(featured.order) || Number(String(featured.id).split('-').pop()) || 1) + '</span>' +
+        '<span class="feature-card__body"><span class="label">神圣故事线 · ' + esc(featured.era || '已入志') + '</span>' +
+        '<span class="feature-card__title">' + esc(featured.title) + '</span>' +
+        '<span class="feature-card__summary">' + esc(featured.summary) + '</span>' +
+        '<span class="feature-card__meta">生效 ' + esc(featured.effectiveAt) + ' · 关联 ' + (featured.relatedIds || []).length + ' 份卷宗</span></span>' +
+        statusStamp(featured.status, 'lg') + '</a>';
+    }
+    var recent = ALL.slice().sort(function (a, b) {
+      return String(b.e.updatedAt || '').localeCompare(String(a.e.updatedAt || '')) || String(a.e.id).localeCompare(String(b.e.id));
+    }).slice(0, 5);
+    var recentRows = recent.map(function (x) {
+      var t = TYPES[x.type];
+      return '<li class="recent-row"><a href="' + href(x.type, x.e.id) + '"><span class="recent__id">' + esc(x.e.id) + '</span><span class="recent__title">' + esc(x.e.title || x.e.name) + '</span><span class="recent__type">' + esc(t.short) + '</span><span class="recent__date">' + esc(x.e.updatedAt || '') + '</span></a></li>';
+    }).join('');
+
+    return '<div class="home">' +
+      '<section class="hero"><div class="wrap hero__grid">' +
+      '<div class="hero__main"><p class="eyebrow">公开档案 · ' + esc(site.edition || '第 1 辑') + ' · ' + esc(year) + '</p>' +
+      '<h1 class="hero__title">' + esc(site.title || '洛辰都市档案局') + '</h1>' +
+      '<p class="hero__en">' + esc(site.en || 'LUOCHEN ARCHIVE') + '</p>' +
+      '<p class="lead">一座被「收回」的城市，每个片区都有自己的条例。<br>条例有代价，也有漏洞。</p>' +
+      '<p class="hero__origin">' + esc(site.origin || '') + '</p>' +
+      '<p class="hero__status"><span class="dot" aria-hidden="true"></span>起源未决 · 档案持续解封中</p></div>' +
+      '<div class="hero__dial" aria-hidden="true">' + heroDial() + '</div>' +
+      '</div><div class="wrap"><dl class="stats" aria-label="馆藏统计">' + stats + '</dl></div></section>' +
+      (feature ? '<section class="section"><div class="wrap"><div class="section-head"><div class="section-head__left"><span class="section-no">01</span><h2>神圣故事线</h2></div><a class="section-link" href="#/storylines">全部故事线 →</a></div>' + feature + '</div></section>' : '') +
+      '<section class="section"><div class="wrap"><div class="section-head"><div class="section-head__left"><span class="section-no">02</span><h2>馆藏索引</h2></div></div><div class="index-list">' + indexRows + '</div></div></section>' +
+      '<section class="section"><div class="wrap"><div class="section-head"><div class="section-head__left"><span class="section-no">03</span><h2>最新入档</h2></div></div><ul class="recent-list">' + recentRows + '</ul></div></section>' +
+      '<section class="section section--tight"><div class="wrap"><div class="start-band"><div><p class="eyebrow eyebrow--light">NEW RESIDENT</p><h2>新人入口</h2><p>读宪章 → 选片区 → 填角色卡。三步，拿到你的第一行户籍。</p></div><a class="btn btn--light" href="#/start">进入档案局 →</a></div></div></section>' +
+      '</div>';
+  }
+
+  /* ---------- 列表页 ---------- */
+  function districtCard(d) {
+    return '<a class="case-card" href="' + href('districts', d.id) + '">' +
+      '<div class="case-card__top"><span class="id-code">' + esc(d.id) + '</span>' + statusStamp(d.status) + '</div>' +
+      '<h3 class="case-card__title">' + esc(d.title) + '</h3>' +
+      '<p class="case-card__summary">' + esc(d.summary) + '</p>' +
+      '<div class="case-card__gauges"><span class="gauge-inline"><span class="gauge-label">危险</span>' + ticks(d.danger) + '<span class="gauge-val">' + esc(DANGER[d.danger] || '') + '</span></span>' +
+      '<span class="gauge-inline"><span class="gauge-label">稳定</span>' + bar(d.stability) + '<span class="gauge-val">' + esc(d.stability) + '</span></span></div>' +
+      '<div class="case-card__foot"><span class="tag">' + esc(d.kind) + '</span><span class="case-card__more">查看卷宗 →</span></div></a>';
+  }
+  function characterCard(c) {
+    var d = byId(c.districtId);
+    var place = d ? d.e.title : c.districtId;
+    return '<a class="case-card" href="' + href('characters', c.id) + '">' +
+      '<div class="case-card__top"><span class="id-code">' + esc(c.id) + '</span>' + statusStamp(c.status) + '</div>' +
+      '<h3 class="case-card__title">' + esc(c.name) + '<span class="case-card__sub">' + esc(place) + '</span></h3>' +
+      '<p class="case-card__identity">' + esc(c.identity) + '</p>' +
+      '<p class="case-card__summary">' + esc(c.summary) + '</p>' +
+      '<div class="case-card__foot"><span class="tag">特许 · ' + esc(c.ability ? c.ability.name : '') + '</span><span class="retire">' + esc(RETIRE[c.retirement] || '') + '</span></div></a>';
+  }
+  function fragmentCard(f) {
+    return '<a class="case-card" href="' + href('fragments', f.id) + '">' +
+      '<div class="case-card__top"><span class="id-code">' + esc(f.id) + '</span>' + statusStamp(f.status) + '</div>' +
+      '<h3 class="case-card__title">' + esc(f.title) + '</h3>' +
+      '<p class="case-card__summary">' + esc(f.summary) + '</p>' +
+      '<div class="case-card__foot"><span class="tag">' + esc(f.kind) + '</span><span class="gauge-val">可信度 ' + esc(f.reliability) + '</span></div></a>';
+  }
+  function storyCard(s, i) {
+    return '<li><a class="story-card" href="' + href('storylines', s.id) + '">' +
+      '<span class="story-card__no" aria-hidden="true">' + esc(String(s.order || (i + 1)).padStart(2, '0')) + '</span>' +
+      '<span class="story-card__main"><span class="story-card__meta">' + esc(s.id) + ' · ' + esc(s.era || '') + ' · 生效 ' + esc(s.effectiveAt) + '</span>' +
+      '<span class="story-card__title">' + esc(s.title) + '</span>' +
+      '<span class="story-card__summary">' + esc(s.summary) + '</span></span>' + statusStamp(s.status) + '</a></li>';
+  }
+  function minutesCard(m) {
+    var ym = String(m.date || '').slice(0, 7).replace('-', '.');
+    return '<a class="minute-card" href="' + href('minutes', m.id) + '">' +
+      '<span class="minute-card__date"><strong>' + esc(ym) + '</strong><span>第 ' + esc(m.session || '—') + ' 次</span></span>' +
+      '<span class="minute-card__body"><span class="minute-card__title">' + esc(m.title) + '</span>' +
+      '<span class="decision-list">' + (m.decisions || []).map(function (d) { return '<span class="decision-item">' + esc(d) + '</span>'; }).join('') + '</span>' +
+      '<span class="minute-card__foot">出席：' + esc((m.attendees || []).join('、')) + '</span></span>' + statusStamp(m.status) + '</a>';
+  }
+
+  function viewDistrictList(params) {
+    var items = filterItems('districts', params);
+    return '<div class="wrap page">' +
+      listHead('ARCHIVE 01 · DISTRICTS', '片区卷宗', '每份卷宗记载一条法则、它的代价与漏洞，以及法则管到哪为止。') +
+      filterBar('districts', params) +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 份卷宗</p>' +
+      (items.length ? '<div class="card-grid">' + items.map(districtCard).join('') + '</div>' : emptyState('没有符合条件的卷宗。')) +
+      '</div>';
+  }
+  function viewCharacterList(params) {
+    var items = filterItems('characters', params);
+    return '<div class="wrap page">' +
+      listHead('ARCHIVE 02 · CHARACTERS', '人物卷宗', '每个人的「特许」都有代价与弱点。退场授权由作者本人决定。') +
+      filterBar('characters', params) +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 份人物卷宗</p>' +
+      (items.length ? '<div class="card-grid">' + items.map(characterCard).join('') + '</div>' : emptyState('没有符合条件的人物卷宗。')) +
+      '</div>';
+  }
+  function viewStorylineList() {
+    var items = filterItems('storylines', null);
+    var maxNo = 0;
+    DATA.storylines.forEach(function (s) { var m = String(s.id).match(/(\d+)/); if (m) maxNo = Math.max(maxNo, Number(m[1])); });
+    var nextId = 'SL-' + String(maxNo + 1).padStart(3, '0');
+    return '<div class="wrap page">' +
+      listHead('ARCHIVE 03 · STORYLINES', '故事线', '经叙事者会议确认、全体当事人同意并写入《市志》的故事，称为神圣故事线。它们留下的规则叫判例。') +
+      '<p class="result-count" aria-live="polite">已入志 ' + items.length + ' 条 · 其余卷宗尚未解封</p>' +
+      '<ol class="story-list">' + items.map(storyCard).join('') + '</ol>' +
+      '<div class="sealed-row" aria-label="尚未解封"><span class="id-code">' + esc(nextId) + '</span><span>下一卷 · 尚未解封</span><span class="sealed-row__meta">解封时间未定</span></div>' +
+      '</div>';
+  }
+  function viewFragmentList(params) {
+    var items = filterItems('fragments', params);
+    return '<div class="wrap page">' +
+      listHead('ARCHIVE 04 · FRAGMENTS', '起源碎片', '只记录可观测的事实、来源与可信度，不写解释。碎片永远不会回答「为什么」。') +
+      filterBar('fragments', params) +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 件碎片</p>' +
+      (items.length ? '<div class="card-grid">' + items.map(fragmentCard).join('') + '</div>' : emptyState('没有符合条件的碎片。')) +
+      '</div>';
+  }
+  function viewMinutesList(params) {
+    var items = filterItems('minutes', params);
+    return '<div class="wrap page">' +
+      listHead('ARCHIVE 05 · MINUTES', '会议纪要', '叙事者会议的公开决议。只记结论与生效时间；未公开的讨论过程不在本站展示。') +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 篇纪要 · 按时间倒序</p>' +
+      '<div class="minute-list">' + items.map(minutesCard).join('') + '</div>' +
+      '</div>';
+  }
+
+  /* ---------- 详情页 ---------- */
+  function viewDistrictDetail(d) {
+    var locked = d.visibility === 'sealed';
+    var content = locked ? lockedBlock() : (
+      '<section class="entry-section"><h2 class="section-label">法则</h2><div class="law-grid">' +
+      '<div class="law-cell law-cell--core"><span class="law-label">核心</span><p>' + esc(d.law.core) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(d.law.cost) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">漏洞</span><p>' + esc(d.law.loophole) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">边界</span><p>' + esc(d.law.boundary) + '</p></div>' +
+      '</div></section>' +
+      '<section class="entry-section"><h2 class="section-label">刻度</h2><div class="gauge-grid">' +
+      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">危险度</span><strong>' + esc(ROMAN[Number(d.danger)] || '') + ' · ' + esc(DANGER[d.danger] || '') + '</strong></div>' + ticks(d.danger, 'lg') + '<div class="gauge-scale"><span>Ⅰ 平静</span><span>Ⅴ 禁入</span></div></div>' +
+      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">稳定度</span><strong>' + esc(d.stability) + ' / 100' + (Number(d.stability) < 40 ? ' <em class="warn">失稳预警</em>' : '') + '</strong></div>' + bar(d.stability, 'lg') + '<div class="gauge-scale"><span>0 失稳</span><span>100 稳定</span></div></div>' +
+      '</div></section>'
+    );
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: '片区卷宗', href: '#/districts' }, { label: d.id }]) +
+      '<article class="entry">' +
+      entryHead(d, '片区卷宗 · ' + d.kind) +
+      metaHtml([
+        ['档案编号', esc(d.id)],
+        ['版本', 'v' + esc(d.version)],
+        ['生效时间', esc(d.effectiveAt)],
+        ['最后更新', esc(d.updatedAt)],
+        ['公开度', esc(VIS[d.visibility] || d.visibility || '')]
+      ]) +
+      visibilityNote(d) + content + relationsSection(d) +
+      citeBox('《洛辰都市档案 · 片区卷宗 ' + d.id + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/districts">← 返回片区卷宗</a></div></div>';
+  }
+
+  function viewCharacterDetail(c) {
+    var d = byId(c.districtId);
+    var ab = c.ability || {};
+    var locked = c.visibility === 'sealed';
+    var content = locked ? lockedBlock() : (
+      '<section class="entry-section"><h2 class="section-label">特许 · ' + esc(ab.name || '') + '</h2><div class="law-grid law-grid--three">' +
+      '<div class="law-cell law-cell--core"><span class="law-label">效果</span><p>' + esc(ab.effect) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(ab.cost) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">弱点</span><p>' + esc(ab.weakness) + '</p></div>' +
+      '</div></section>'
+    );
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: '人物卷宗', href: '#/characters' }, { label: c.id }]) +
+      '<article class="entry">' +
+      entryHead(c, '人物卷宗' + (d ? ' · ' + d.e.title : ''), c.name) +
+      metaHtml([
+        ['档案编号', esc(c.id)],
+        ['所属片区', d ? '<a class="inline-link" href="' + href('districts', d.e.id) + '">' + esc(d.e.id) + ' ' + esc(d.e.title) + '</a>' : '—'],
+        ['作者', esc(c.author || '未署名')],
+        ['退场授权', esc(RETIRE[c.retirement] || '—')],
+        ['版本', 'v' + esc(c.version)],
+        ['生效时间', esc(c.effectiveAt)],
+        ['最后更新', esc(c.updatedAt)],
+        ['公开度', esc(VIS[c.visibility] || '')]
+      ]) +
+      visibilityNote(c) + content + relationsSection(c) +
+      citeBox('《洛辰都市档案 · 人物卷宗 ' + c.id + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/characters">← 返回人物卷宗</a></div></div>';
+  }
+
+  function viewStorylineDetail(s) {
+    var locked = s.visibility === 'sealed';
+    var prec = s.precedents || [];
+    var bodyHtml = (s.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var content = locked ? lockedBlock() : (
+      '<section class="entry-section"><h2 class="section-label">节录</h2><div class="prose">' + bodyHtml + '</div></section>' +
+      (prec.length ? '<section class="entry-section"><h2 class="section-label">判例</h2><ol class="precedents">' + prec.map(function (p, i) {
+        return '<li class="precedent"><span class="precedent__no">判例' + esc(CN_NUM[i] || (i + 1)) + '</span><p>' + esc(p) + '</p></li>';
+      }).join('') + '</ol></section>' : '')
+    );
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: '故事线', href: '#/storylines' }, { label: s.id }]) +
+      '<article class="entry">' +
+      entryHead(s, '神圣故事线' + (s.era ? ' · ' + s.era : '')) +
+      metaHtml([
+        ['档案编号', esc(s.id)],
+        ['序次', '第 ' + esc(s.order || 1) + ' 号'],
+        ['版本', 'v' + esc(s.version)],
+        ['生效时间', esc(s.effectiveAt)],
+        ['公开度', esc(VIS[s.visibility] || '')]
+      ]) +
+      visibilityNote(s) + content + relationsSection(s) +
+      citeBox('《洛辰市志 · ' + s.id + ' ' + s.title + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/storylines">← 返回故事线</a></div></div>';
+  }
+
+  function viewFragmentDetail(f) {
+    var locked = f.visibility === 'sealed';
+    var bodyHtml = (f.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var content = locked ? lockedBlock() : (
+      '<div class="note-bar">碎片只记录可观测事实与来源，不提供解释。</div>' +
+      '<section class="entry-section"><h2 class="section-label">记录</h2><div class="prose">' + bodyHtml + '</div></section>'
+    );
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: '起源碎片', href: '#/fragments' }, { label: f.id }]) +
+      '<article class="entry">' +
+      entryHead(f, '起源碎片 · ' + f.kind) +
+      metaHtml([
+        ['档案编号', esc(f.id)],
+        ['类别', esc(f.kind)],
+        ['来源', esc(f.source)],
+        ['可信度', esc((f.reliability || '') + ' · ' + (RELIABILITY[f.reliability] || ''))],
+        ['版本', 'v' + esc(f.version)],
+        ['生效时间', esc(f.effectiveAt)],
+        ['最后更新', esc(f.updatedAt)],
+        ['公开度', esc(VIS[f.visibility] || '')]
+      ]) +
+      visibilityNote(f) + content + relationsSection(f) +
+      citeBox('《洛辰都市档案 · 起源碎片 ' + f.id + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/fragments">← 返回起源碎片</a></div></div>';
+  }
+
+  function viewMinuteDetail(m) {
+    var bodyHtml = (m.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var decisions = (m.decisions || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: '会议纪要', href: '#/minutes' }, { label: m.id }]) +
+      '<article class="entry">' +
+      entryHead(m, '叙事者会议 · 第 ' + (m.session || '—') + ' 次') +
+      metaHtml([
+        ['档案编号', esc(m.id)],
+        ['日期', esc(m.date)],
+        ['届次', '第 ' + esc(m.session || '—') + ' 次'],
+        ['版本', 'v' + esc(m.version)],
+        ['公开度', esc(VIS[m.visibility] || '')]
+      ]) +
+      visibilityNote(m) +
+      '<section class="entry-section"><h2 class="section-label">出席</h2><p class="attendees">' + esc((m.attendees || []).join(' · ')) + '</p></section>' +
+      (decisions ? '<section class="entry-section"><h2 class="section-label">决议</h2><ol class="resolution-list">' + decisions + '</ol></section>' : '') +
+      '<section class="entry-section"><h2 class="section-label">纪要</h2><div class="prose">' + bodyHtml + '</div></section>' +
+      relationsSection(m) +
+      citeBox('《洛辰都市档案 · 会议纪要 ' + m.id + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/minutes">← 返回会议纪要</a></div></div>';
+  }
+
+  /* ---------- 凡例 / 宪章 / 新人入口 / 404 ---------- */
+  function dataTable(headers, rows) {
+    return '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+      headers.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return '<td data-label="' + esc(headers[i]) + '">' + c + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function viewGuide() {
+    var tiers = [
+      ['N0', '个人剧情', '单个角色', '作者本人', '否'],
+      ['N1', '区内剧情', '单个片区', '片长认可 + 参与者同意', '否，可被追认'],
+      ['N2', '跨区剧情', '两个及以上片区', '叙事者会议备案', '否，可被追认'],
+      ['SL', '神圣故事线', '全城 / 跨区以上', '全体当事人同意 + 会议 2/3', '是，有判例效力']
+    ];
+    var tierRows = tiers.map(function (r) {
+      return ['<code>' + esc(r[0]) + '</code>'].concat(r.slice(1).map(esc));
+    });
+    var statuses = [
+      ['草案', '<code>draft</code>', '未生效。不进入总览与默认列表；仅在选择「草案」筛选时显示。'],
+      ['试行', '<code>trial</code>', '可在本片区引用；跨片区引用需在叙事者会议备案。'],
+      ['正式', '<code>official</code>', '可被任意档案引用，可作为判例依据，可入《市志》。'],
+      ['封存', '<code>sealed</code>', '档案保留，不再修订；不作为现存依据，仅作考据用。']
+    ];
+    var scales = [
+      ['危险度', '<code>Ⅰ–Ⅴ</code>', 'Ⅰ 平静 · Ⅱ 留意 · Ⅲ 危险 · Ⅳ 高危 · Ⅴ 禁入'],
+      ['稳定度', '<code>0–100</code>', '0–39 失稳预警 · 40–69 波动 · 70–100 稳定'],
+      ['可信度', '<code>A / B / C</code>', 'A 可复现观测 · B 单一来源 · C 孤证或来源不明'],
+      ['退场授权', '<code>三态</code>', '可随时退场 · 需剧情退场 · 仅本人可注销']
+    ];
+    return '<div class="wrap narrow page">' +
+      listHead('READING GUIDE', '凡例', '本页说明档案的读法：叙事如何分级、状态如何生效、刻度如何解读、编号如何引用。') +
+      '<section class="guide-block"><h2 class="section-label">叙事四层</h2>' + dataTable(['层级', '名称', '影响范围', '生效条件', '入《市志》'], tierRows) +
+      '<p class="guide-note">层级决定「谁能改世界」，状态决定「这条档案现在算不算数」。一条笔记可以是正式的，也可以只属于个人层级。</p></section>' +
+      '<section class="guide-block"><h2 class="section-label">状态</h2>' + dataTable(['状态', '字段值', '含义'], statuses) + '</section>' +
+      '<section class="guide-block"><h2 class="section-label">刻度</h2>' + dataTable(['刻度', '取值', '含义'], scales) + '</section>' +
+      '<section class="guide-block"><h2 class="section-label">编号与引用</h2>' +
+      '<div class="code-list">' +
+      '<div class="code-row"><code>D-001</code><span>片区卷宗 · 编号不复用，文件名与链接同编号</span></div>' +
+      '<div class="code-row"><code>C-001</code><span>人物卷宗</span></div>' +
+      '<div class="code-row"><code>SL-001</code><span>神圣故事线 · 按序次排列</span></div>' +
+      '<div class="code-row"><code>FR-001</code><span>起源碎片</span></div>' +
+      '<div class="code-row"><code>MIN-2026-12</code><span>叙事者会议纪要 · 年月</span></div>' +
+      '</div>' +
+      '<div class="cite-box"><span class="label">引用示例</span><code>《洛辰都市档案 · 片区卷宗 D-003》</code><code>《洛辰市志 · SL-001》</code></div></section>' +
+      '<section class="guide-block"><h2 class="section-label">公开与免责</h2><div class="prose">' +
+      '<p>站点只展示可公开的档案。标为「节录」的卷宗隐去了完整正文；标为「未解封」的卷宗只保留目录信息。</p>' +
+      '<p>洛辰都市为原创虚构企划。人物、机构与事件均属虚构，与任何现实机构、事件无关。</p></div></section>' +
+      '<div class="back-row"><a class="link-back" href="#/">← 返回总览</a></div></div>';
+  }
+
+  function viewCharter() {
+    var articles = [
+      '人比戏大。任何场景中有人喊「停电」，当前剧情立即中止，不追问、不解释；想继续时喊「来电」。OOC 永远高于 IC。',
+      '市长、官员、片长只是戏中的身份，对现实中的你没有权力。任何人不得以角色身份索要真实信息、照片、金钱或见面。',
+      '不打听、不传播成员的真实姓名、学校、住址与联系方式。管理员不单独私聊成员，处理问题在群内公开。',
+      '一切条例必须同时有代价、漏洞与边界。开新片区须三人联署、一位片长推荐，并经过十四日试行。',
+      '《市志》只收录全体当事人同意、且被至少两个片区引用的故事。不写死他人的角色，除非其本人同意。',
+      '只收原创。不搬运 SCP、后室等已有设定；引用本城内容请注明片区与作者。',
+      '争议交听证会，不在群里争吵。对处理有异议，可申请复核。',
+      '考试月可发布「全城静默」公告；静默期间，设定与档案不失效。'
+    ];
+    return '<div class="wrap narrow page">' +
+      listHead('CHARTER · TRIAL VERSION', '洛辰市宪章（试行）', '版本 1.1 · 共八条 · 自张贴之日起施行，有效期至下一次修订。新人请先读完这一页。') +
+      '<ol class="charter-list">' + articles.map(function (a, i) {
+        return '<li class="charter-item"><span class="charter-no">第' + esc(CN_NUM[i]) + '条</span><p>' + esc(a) + '</p></li>';
+      }).join('') + '</ol>' +
+      '<div class="page-nav"><a class="btn" href="#/start">下一步：选片区 →</a><a class="btn btn--ghost" href="#/districts">查看片区卷宗</a></div>' +
+      '<div class="back-row"><a class="link-back" href="#/start">← 返回新人入口</a></div></div>';
+  }
+
+  function viewStart() {
+    var tpl = '姓名｜身份｜所属片区｜特长许｜代价｜退场授权（可随时退场 / 需剧情退场 / 仅本人可注销）｜作者（笔名）';
+    var demo = '陈默｜梧桐里 4 单元承租人｜D-003 梧桐里｜可以把一句话寄存在别人的影子里｜每寄存一次，忘掉这句话的第一个字｜可随时退场｜山雀';
+    return '<div class="wrap narrow page">' +
+      listHead('NEW RESIDENT', '新人入口', '三步进入洛辰：先知道边界，再选落脚处，最后留下自己的那一行。') +
+      '<div class="steps">' +
+      '<div class="step"><span class="step__no">01</span><div class="step__body"><h2>读宪章</h2><p>约三分钟。知道哪些事不能做、遇到不适如何喊停、哪些身份只在戏里有效。</p><a class="inline-link" href="#/charter">打开《洛辰市宪章（试行）》→</a></div></div>' +
+      '<div class="step"><span class="step__no">02</span><div class="step__body"><h2>选片区</h2><p>在片区卷宗里挑一个落脚点。看清它的法则、代价、漏洞与边界；试行中的片区也开放。</p><a class="inline-link" href="#/districts">浏览片区卷宗 →</a></div></div>' +
+      '<div class="step"><span class="step__no">03</span><div class="step__body"><h2>填角色卡</h2><p>一行就够。把下面这行按你的角色改好，交给户籍窗口即可。</p>' +
+      '<div class="template-box"><span class="label">角色卡模板 · 一行户籍</span><pre class="template-pre">' + esc(tpl) + '</pre>' +
+      '<div class="template-actions"><button class="btn btn--ghost copy-btn" type="button" data-copy="' + esc(tpl) + '">复制模板</button></div></div>' +
+      '<div class="template-box template-box--demo"><span class="label">示例</span><pre class="template-pre">' + esc(demo) + '</pre></div></div></div>' +
+      '</div>' +
+      '<div class="note-bar">只使用笔名，不填写真实姓名、学校、住址或联系方式。标注「退场授权」的一栏，由作者本人决定自己的角色如何离开。</div>' +
+      '<div class="back-row"><a class="link-back" href="#/">← 返回总览</a></div></div>';
+  }
+
+  function view404(id) {
+    return '<div class="wrap page"><div class="notfound">' +
+      '<p class="notfound__code" aria-hidden="true">404</p><h1>查无此卷</h1>' +
+      '<p>' + (id ? '编号 <code>' + esc(String(id).toUpperCase()) + '</code> 未归档，或卷宗已撤并。' : '该页面未归档，或卷宗已撤并。') + '</p>' +
+      '<div class="notfound__actions"><a class="btn" href="#/">回总览</a><a class="btn btn--ghost" href="#/districts">片区卷宗</a></div>' +
+      '</div></div>';
+  }
+
+  /* ---------- 路由 ---------- */
+  var currentPath = null;
+  var pendingFocus = null;
+  var booted = false;
+
+  function parseHash() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    var q = raw.indexOf('?');
+    var pathPart = q >= 0 ? raw.slice(0, q) : raw;
+    var queryPart = q >= 0 ? raw.slice(q + 1) : '';
+    var segs = [];
+    try {
+      segs = pathPart.split('/').filter(Boolean).map(decodeURIComponent);
+    } catch (e) {
+      segs = pathPart.split('/').filter(Boolean);
+    }
+    return { segs: segs, params: new URLSearchParams(queryPart), rawPath: '/' + pathPart };
+  }
+
+  function updateNav(seg0) {
+    var active = seg0 === '' ? 'home' : seg0;
+    var links = document.querySelectorAll('.nav a[data-nav]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-nav') === active) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function render() {
+    var parsed = parseHash();
+    var segs = parsed.segs;
+    var params = parsed.params;
+    var rawPath = parsed.rawPath;
+    var pathChanged = rawPath !== currentPath;
+    currentPath = rawPath;
+
+    var seg0 = segs[0] || '';
+    var seg1 = segs[1] || '';
+    var html = '';
+    var title = '总览';
+    var x;
+
+    try {
+      switch (seg0) {
+        case '':
+          html = viewHome(); title = '总览'; break;
+        case 'districts':
+          if (seg1) {
+            x = byId(seg1);
+            if (x && x.type === 'districts') { html = viewDistrictDetail(x.e); title = x.e.title; }
+            else { html = view404(seg1); title = '查无此卷'; }
+          } else { html = viewDistrictList(params); title = '片区卷宗'; }
+          break;
+        case 'characters':
+          if (seg1) {
+            x = byId(seg1);
+            if (x && x.type === 'characters') { html = viewCharacterDetail(x.e); title = x.e.name; }
+            else { html = view404(seg1); title = '查无此卷'; }
+          } else { html = viewCharacterList(params); title = '人物卷宗'; }
+          break;
+        case 'storylines':
+          if (seg1) {
+            x = byId(seg1);
+            if (x && x.type === 'storylines') { html = viewStorylineDetail(x.e); title = x.e.title; }
+            else { html = view404(seg1); title = '查无此卷'; }
+          } else { html = viewStorylineList(); title = '故事线'; }
+          break;
+        case 'fragments':
+          if (seg1) {
+            x = byId(seg1);
+            if (x && x.type === 'fragments') { html = viewFragmentDetail(x.e); title = x.e.title; }
+            else { html = view404(seg1); title = '查无此卷'; }
+          } else { html = viewFragmentList(params); title = '起源碎片'; }
+          break;
+        case 'minutes':
+          if (seg1) {
+            x = byId(seg1);
+            if (x && x.type === 'minutes') { html = viewMinuteDetail(x.e); title = x.e.title; }
+            else { html = view404(seg1); title = '查无此卷'; }
+          } else { html = viewMinutesList(params); title = '会议纪要'; }
+          break;
+        case 'guide':
+          html = viewGuide(); title = '凡例'; break;
+        case 'charter':
+          html = viewCharter(); title = '宪章'; break;
+        case 'start':
+          html = viewStart(); title = '新人入口'; break;
+        default:
+          html = view404(); title = '查无此卷';
+      }
+    } catch (err) {
+      if (window.console && console.error) console.error(err);
+      html = '<div class="wrap page"><div class="empty">档案暂时无法展开，请刷新页面重试。</div></div>';
+      title = '档案异常';
+    }
+
+    app.innerHTML = html;
+    document.title = title === '总览' ? '洛辰都市档案局 · Luochen Archive' : title + ' · 洛辰都市档案局';
+    updateNav(seg0);
+
+    if (pathChanged) {
+      window.scrollTo(0, 0);
+      if (booted) {
+        var h = app.querySelector('h1');
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      }
+    }
+    booted = true;
+
+    if (pendingFocus) {
+      var pf = pendingFocus;
+      pendingFocus = null;
+      var btns = app.querySelectorAll('[data-fkey]');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-fkey') === pf.key && btns[i].getAttribute('data-fval') === pf.val) {
+          btns[i].focus({ preventScroll: true });
+          break;
+        }
+      }
+    }
+  }
+
+  function applyFilter(key, val) {
+    var parsed = parseHash();
+    var params = parsed.params;
+    if (key === '__reset') {
+      params = new URLSearchParams();
+    } else if (val) {
+      params.set(key, val);
+    } else {
+      params.delete(key);
+    }
+    pendingFocus = { key: key, val: val || '' };
+    var qs = params.toString();
+    location.hash = '#/' + parsed.segs.join('/') + (qs ? '?' + qs : '');
+  }
+
+  /* ---------- 交互 ---------- */
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) { /* 忽略：无法复制时保留选中提示 */ }
+  }
+  function copyText(text, btn) {
+    var old = btn.textContent;
+    function done() {
+      btn.textContent = '已复制';
+      btn.classList.add('is-done');
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('is-done');
+      }, 1800);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var chip = ev.target.closest ? ev.target.closest('[data-fkey]') : null;
+    if (chip) {
+      ev.preventDefault();
+      applyFilter(chip.getAttribute('data-fkey'), chip.getAttribute('data-fval'));
+      return;
+    }
+    var copyBtn = ev.target.closest ? ev.target.closest('[data-copy]') : null;
+    if (copyBtn) {
+      copyText(copyBtn.getAttribute('data-copy'), copyBtn);
+    }
+  });
+
+  var skip = document.getElementById('skipLink');
+  if (skip) {
+    skip.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var main = document.getElementById('main');
+      main.focus({ preventScroll: true });
+      if (main.scrollIntoView) main.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
 </script>
 </body>
 </html>
