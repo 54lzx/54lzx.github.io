@@ -13,10 +13,13 @@
 <meta property="og:title" content="夏虫语冰 · Makihaibara">
 <meta property="og:description" content="个人主页：日常作品、AI 工具、学术可视化研究与随笔。">
 <meta property="og:url" content="https://54lzx.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://54lzx.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://54lzx.github.io/og-card.png">
 <link rel="stylesheet" href="assets/winter.css">
 </head>
 <body>
+<a class="skip-link" href="#top">跳到主要内容</a>
 <div class="page">
 <div class="progress" id="progress"></div>
 <div class="frost-line"></div>
@@ -34,9 +37,7 @@
     </nav>
     <div class="tools">
       <button class="icon-btn" id="snowBtn" title="切换落雪" aria-label="切换落雪强度">❄<span class="snow-label">大雪</span></button>
-      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"></button>
     </div>
   </div>
 </header>
@@ -62,7 +63,7 @@
   <span class="c-key">project</span>: <span class="c-str" id="codeProject"></span>,
   <span class="c-key">role</span>: <span class="c-str" id="codeRole"></span>,
   <span class="c-key">stack</span>: [<span class="c-str">"HTML/CSS"</span>, <span class="c-str">"JS"</span>, <span class="c-str">"AI"</span>],
-  <span class="c-key">status</span>: <span class="c-str">"building ✨"</span>
+  <span class="c-key">status</span>: <span class="c-str">"building ❄"</span>
 };
 
 <span class="c-fn">console.log</span>(me.name + <span class="c-str">" 的个人主页"</span>);
@@ -74,17 +75,18 @@
   <div class="portals">
     <div class="portals-head"><span>QUICK ACCESS · 分栏目直达</span><small>不同内容分开放，不必在一页里翻找</small></div>
     <div class="portal-grid">
-      <a class="portal featured" href="lcds/"><div class="p-ico">◈</div><strong>LCDS 专题</strong><small>独立目录与网址的大型项目</small><span class="arrow">进入专题 →</span></a>
-      <a class="portal" href="research/"><div class="p-ico">✦</div><strong>研究栏目</strong><small>学术探索与可视化实验</small><span class="arrow">进入研究 →</span></a>
-      <a class="portal" href="works.html"><div class="p-ico">☕</div><strong>日常作品</strong><small>工具、随笔与资料站</small><span class="arrow">查看作品 →</span></a>
-      <a class="portal" href="about.html#contact"><div class="p-ico">✉</div><strong>关于与联系</strong><small>自我介绍、技能与邮箱</small><span class="arrow">获取联系 →</span></a>
+      <a class="portal featured" href="lcds/"><div class="p-ico">◈</div><div class="p-meta"><strong>LCDS 专题</strong><small>独立目录的大型项目</small><span class="arrow">进入专题 →</span></div></a>
+      <a class="portal" href="research/"><div class="p-ico">✦</div><div class="p-meta"><strong>研究栏目</strong><small>学术探索与可视化实验</small><span class="arrow">进入研究 →</span></div></a>
+      <a class="portal" href="works.html"><div class="p-ico">☕</div><div class="p-meta"><strong>日常作品</strong><small>工具、随笔与资料站</small><span class="arrow">查看作品 →</span></div></a>
+      <a class="portal" href="about.html#contact"><div class="p-ico">✉</div><div class="p-meta"><strong>关于与联系</strong><small>自我介绍、技能与邮箱</small><span class="arrow">获取联系 →</span></div></a>
+      <a class="portal meteor" href="meteor/"><div class="p-ico">☄</div><div class="p-meta"><strong>流星之声</strong><small>选一颗星，把文字放上夜空</small><span class="arrow">抬头看 →</span></div></a>
     </div>
   </div>
 </main>
 
 <footer class="wrap">
   <span id="footerLeft"></span>
-  <span>用 AI 编写 · 静态托管 · 无追踪 · <span class="wish">冬安 ❄</span></span>
+  <span>用 AI 编写 · 静态托管 · 无追踪 · <a class="inline-link" href="sitemap.xml">站点地图</a> · <span class="wish">冬安 ❄</span></span>
 </footer>
 <button id="toTop" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 </div>
@@ -104,9 +106,17 @@
   $("codeRole").textContent = '"' + SITE.role + '"';
   $("footerLeft").textContent = "© " + new Date().getFullYear() + " " + SITE.name + " · " + SITE.project + " · " + SITE.domain;
 
+  const hellos = [
+    ' 的个人主页 · ' + SITE.project + ' · 冬安 ❄',
+    ' 的资料站、研究栏目与流星之声都已就位 ✦',
+    ' 的夜空正在下雪，去「流星之声」放一颗流星吧 ☄',
+    ' 的站点由 AI 协助编写 · 0 元托管 · 随时更新'
+  ];
+  let runCount = 0;
   $("runBtn").addEventListener("click", () => {
     const out = $("codeOut");
-    out.innerHTML = '<b>›</b> ' + esc(SITE.name) + ' 的个人主页 · ' + esc(SITE.project) + ' · 冬安 ❄';
+    out.innerHTML = '<b>›</b> ' + esc(SITE.name) + esc(hellos[runCount % hellos.length]);
+    runCount++;
   });
 })();
 </script>
