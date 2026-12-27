@@ -331,8 +331,9 @@ function encLen(n){const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o
 function u8(s){return Array.from(enc.encode(s));}
 function makePkt(type, body){const b=body||[];return new Uint8Array([type,...encLen(b.length),...b]);}
 function connectPkt(cid){
-  const v=[0,4,...u8("MQTT"),4,0x02,0,60], p=u8(cid);
-  return makePkt(0x10,[...v,...p]);
+  // MQTT 3.1.1：CONNECT payload 的 Client Identifier 必须是带 2 字节长度前缀的 UTF-8 字符串
+  const v=[0,4,...u8("MQTT"),4,0x02,0,60], c=u8(cid);
+  return makePkt(0x10,[...v,c.length>>8,c.length&255,...c]);
 }
 function subscribePkt(topic,pid){
   const t=u8(topic);
