@@ -345,6 +345,19 @@ a{color:var(--ice);text-decoration:none}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 静默观星：只留夜空与飞字 */
+body.quiet-sky .hud,body.quiet-sky .composer,body.quiet-sky .fab-group,
+body.quiet-sky .latest-bar,body.quiet-sky .archive,body.quiet-sky .chest,
+body.quiet-sky .notes-panel,body.quiet-sky .shower-note,body.quiet-sky .sky-word{
+  opacity:0!important;pointer-events:none!important;transition:opacity .45s ease
+}
+.quiet-exit{display:none!important;position:fixed;right:16px;bottom:16px;z-index:120;
+  padding:8px 14px;border-radius:20px;border:1px solid rgba(190,228,255,.35);
+  background:rgba(8,18,36,.72);color:#dceeff;font-size:12px;letter-spacing:.4px;
+  cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.quiet-exit:hover{background:rgba(20,42,72,.9);border-color:#9bd2f5}
+body.quiet-sky .quiet-exit{display:block!important}
 </style>
 </head>
 <body>
@@ -401,6 +414,7 @@ a{color:var(--ice);text-decoration:none}
   <button class="chest-item" id="snapSky" type="button"><span class="ic">📷</span><span>此刻的夜空 · 收一张合影</span></button>
   <button class="chest-item" id="notesBtn" type="button"><span class="ic">✎</span><span>我的星笺 · <span id="notesCount">0</span> 句</span></button>
   <button class="chest-item" id="soundBtn" type="button"><span class="ic" id="soundIcon">🔊</span><span>夜空音效 · <span id="soundState">开</span></span></button>
+  <button class="chest-item" id="quietBtn" type="button"><span class="ic">◌</span><span>静默观星 · 只留夜空</span></button>
   <button class="chest-item" id="changeStar2" type="button"><span class="ic">✦</span><span>换一颗星的名字</span></button>
   <a class="chest-item" href="../"><span class="ic">←</span><span>回到主页</span></a>
   <div class="chest-mutes" id="chestMutes" hidden>
@@ -408,7 +422,7 @@ a{color:var(--ice);text-decoration:none}
     <div class="mute-chips" id="muteChips"></div>
     <button class="chest-item" id="unmuteAll" type="button">↺ 解除全部隐去</button>
   </div>
-  <p class="chest-note">公共天空，文字不存进仓库，十分钟后消散；十分钟内晚到的人也能看见。写下「雪」「银河」「月亮」「许愿」「夏虫语冰」等词，夜空会有回应。<br>快捷键：<b>L</b> 星录 · <b>C</b> 观星匣 · <b>N</b> 我的星笺</p>
+  <p class="chest-note">公共天空，文字不存进仓库，十分钟后消散；十分钟内晚到的人也能看见。写下「雪」「银河」「月亮」「许愿」「夏虫语冰」等词，夜空会有回应。<br>快捷键：<b>L</b> 星录 · <b>C</b> 观星匣 · <b>N</b> 我的星笺 · <b>Q</b> 静默观星</p>
 </div>
 
 <div class="notes-panel" id="notesPanel" aria-label="我的星笺">
@@ -419,6 +433,8 @@ a{color:var(--ice);text-decoration:none}
   <div class="notes-body" id="notesList"></div>
   <div class="empty-sky" id="notesEmpty"><span class="orb">✎</span>还没有属于你的星笺，放一颗流星吧</div>
 </div>
+
+<button class="quiet-exit" id="quietExit" type="button" title="退出静默观星">◌ 退出静默</button>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <canvas id="starMap" aria-label="星图，点击一颗星认领它的名字"></canvas>
@@ -1999,6 +2015,14 @@ $("latestBar").addEventListener("click",()=>setArchive(true));
 $("latestBar").addEventListener("keydown",e=>{
   if(e.key==="Enter"||e.key===" "){e.preventDefault();setArchive(true);}
 });
+let quietSky=false;
+function setQuiet(on){
+  quietSky=!!on;
+  document.body.classList.toggle("quiet-sky",quietSky);
+  if(quietSky){setArchive(false);setChest(false);setNotes(false);hideFlyPop();}
+}
+$("quietBtn").addEventListener("click",()=>setQuiet(true));
+$("quietExit").addEventListener("click",()=>setQuiet(false));
 document.addEventListener("keydown",e=>{
   const tag=(e.target&&e.target.tagName)||"";
   if(tag==="INPUT"||tag==="TEXTAREA"||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -2006,7 +2030,8 @@ document.addEventListener("keydown",e=>{
   if(e.key==="l"||e.key==="L")setArchive(!archiveOpen);
   else if(e.key==="c"||e.key==="C")setChest(!chestOpen);
   else if(e.key==="n"||e.key==="N")setNotes(!notesOpen);
-  else if(e.key==="Escape"){setArchive(false);setChest(false);setNotes(false);hideFlyPop();}
+  else if(e.key==="q"||e.key==="Q")setQuiet(!quietSky);
+  else if(e.key==="Escape"){if(quietSky){setQuiet(false);return;}setArchive(false);setChest(false);setNotes(false);hideFlyPop();}
 });
 $("msg").addEventListener("input",e=>{
   $("charCount").textContent=e.target.value.length+" / 280";
