@@ -351,78 +351,89 @@ function parsePkt(buf){
   return {type:buf[0],body:buf.slice(i,i+len)};
 }
 const Channel = {
-  ws:null, idx:0, pid:1, timer:null, retry:0, ping:null, closed:false,
-  status:"连接中…", online:false, queue:[], onMsg:null, onStatus:null,
+  conns:[], queue:[], closed:false, onMsg:null, onStatus:null,
   start(onMsg,onStatus){
-    this.onMsg=onMsg; this.onStatus=onStatus; this.closed=false; this.open();
+    this.onMsg=onMsg; this.onStatus=onStatus; this.closed=false;
+    BROKERS.forEach((url,i)=>{
+      const c={url,idx:i,ws:null,pid:1,guard:null,timer:null,ping:null,retry:0,ready:false};
+      this.conns.push(c);
+      this.open(c);
+    });
   },
-  setStatus(s,online){
-    this.status=s; this.online=online;
-    if(this.onStatus)this.onStatus(s,online);
+  report(){
+    const n=this.conns.filter(c=>c.ready).length;
+    if(this.onStatus)this.onStatus(n>0?"实时频道已连接 "+n+"/"+BROKERS.length:"离线模式 · 正在重连",n>0);
   },
-  open(){
+  open(c){
     if(this.closed)return;
-    const url=BROKERS[this.idx%BROKERS.length];
     let ws;
     try{
-      ws=new WebSocket(url);
+      // MQTT over WebSocket 必须声明 "mqtt" 子协议，否则公共 broker 会拒绝握手
+      ws=new WebSocket(c.url,"mqtt");
       ws.binaryType="arraybuffer";
-    }catch(e){ this.fail(); return; }
-    this.ws=ws;
-    const guard=setTimeout(()=>{ if(ws.readyState===WebSocket.CONNECTING)try{ws.close()}catch(e){} },7000);
+    }catch(e){ this.fail(c); return; }
+    c.ws=ws;
+    c.guard=setTimeout(()=>{ if(ws.readyState===WebSocket.CONNECTING)try{ws.close()}catch(e){} },8000);
     ws.onopen=()=>{
-      clearTimeout(guard);
-      try{ ws.send(connectPkt("mv_" + Math.random().toString(36).slice(2,10))); }catch(e){this.fail();}
+      try{ ws.send(connectPkt("mv_"+Math.random().toString(36).slice(2,10))); }catch(e){this.fail(c);}
     };
     ws.onmessage=ev=>{
       let blob=ev.data;
-      if(blob instanceof Blob){ blob.arrayBuffer().then(b=>this.handle(new Uint8Array(b))); return; }
-      if(blob instanceof ArrayBuffer)this.handle(new Uint8Array(blob));
+      if(blob instanceof Blob){ blob.arrayBuffer().then(b=>this.handle(c,new Uint8Array(b))); return; }
+      if(blob instanceof ArrayBuffer)this.handle(c,new Uint8Array(blob));
     };
     ws.onerror=()=>{};
-    ws.onclose=()=>{ clearTimeout(guard); if(this.ws===ws)this.fail(); };
+    ws.onclose=()=>{ if(c.ws===ws)this.fail(c); };
   },
-  handle(buf){
+  handle(c,buf){
     if(!buf.length)return;
     const p=parsePkt(buf), t=p.type & 0xF0;
     if(t===0x20){ // CONNACK
-      if(p.body[1]!==0){ this.fail(); return; }
-      this.retry=0;
-      this.ws.send(subscribePkt(TOPIC,this.pid++));
-      this.setStatus("实时频道已连接",true);
-      this.flush();
-      clearInterval(this.ping);
-      this.ping=setInterval(()=>{
-        if(this.ws && this.ws.readyState===WebSocket.OPEN){
-          try{this.ws.send(new Uint8Array([0xC0,0x00]));}catch(e){}
+      clearTimeout(c.guard);
+      if(p.body[1]!==0){ this.fail(c); return; }
+      c.retry=0; c.ready=true;
+      try{ c.ws.send(subscribePkt(TOPIC,c.pid++)); }catch(e){ this.fail(c); return; }
+      this.report(); this.flush();
+      clearInterval(c.ping);
+      c.ping=setInterval(()=>{
+        if(c.ws&&c.ws.readyState===WebSocket.OPEN){
+          try{c.ws.send(new Uint8Array([0xC0,0x00]));}catch(e){}
         }
       },24000);
     }else if(t===0x30){ // PUBLISH QoS0
       const b=p.body, tl=(b[0]<<8)|b[1];
-      const text=dec.decode(b.slice(2+tl));
-      if(this.onMsg)this.onMsg(text);
+      if(this.onMsg)this.onMsg(dec.decode(b.slice(2+tl)));
     }
   },
-  fail(){
-    clearInterval(this.ping);
-    if(this.ws){try{this.ws.close()}catch(e){} this.ws=null;}
+  fail(c){
+    c.ready=false; clearTimeout(c.guard); clearInterval(c.ping);
+    if(c.ws){try{c.ws.close()}catch(e){} c.ws=null;}
     if(this.closed)return;
-    this.retry++;
-    this.idx=(this.idx+1)%BROKERS.length;
-    this.setStatus("离线模式 · 正在重连",false);
-    setTimeout(()=>this.open(), Math.min(12000, 900*Math.pow(1.5,Math.min(this.retry,6))));
+    c.retry++;
+    this.report();
+    clearTimeout(c.timer);
+    c.timer=setTimeout(()=>this.open(c),Math.min(15000,1200*Math.pow(1.5,Math.min(c.retry,6))));
   },
   pub(text){
     const msg=publishPkt(TOPIC,text);
-    if(this.ws && this.ws.readyState===WebSocket.OPEN){
-      try{this.ws.send(msg);return true;}catch(e){}
+    let sent=0;
+    for(const c of this.conns){
+      if(c.ws&&c.ws.readyState===WebSocket.OPEN){
+        try{c.ws.send(msg);sent++;}catch(e){}
+      }
     }
-    if(this.queue.length<20)this.queue.push(msg);
-    return false;
+    if(!sent&&this.queue.length<20)this.queue.push(msg);
+    return sent>0;
   },
   flush(){
-    while(this.queue.length && this.ws && this.ws.readyState===WebSocket.OPEN){
-      try{this.ws.send(this.queue.shift());}catch(e){break;}
+    if(!this.queue.length)return;
+    for(const c of this.conns){
+      if(c.ws&&c.ws.readyState===WebSocket.OPEN){
+        while(this.queue.length){
+          try{c.ws.send(this.queue.shift());}catch(e){break;}
+        }
+        break;
+      }
     }
   }
 };
