@@ -6,39 +6,32 @@
 <title>404 · 页面走丢了 · 夏虫语冰</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/winter.css">
 <style>
-  :root{--bg:#fafaf9;--surface:#ffffff;--surface-2:#f4f4f2;--text:#18181b;--muted:#71717a;--border:#e4e4e7;--accent:#4f46e5;--accent-2:#0ea5e9}
-  [data-theme="dark"]{--bg:#0c0c0f;--surface:#16161b;--surface-2:#1f1f26;--text:#f4f4f5;--muted:#a1a1aa;--border:#2c2c34;--accent:#818cf8;--accent-2:#38bdf8}
-  @media (prefers-color-scheme: dark){[data-theme="auto"]{--bg:#0c0c0f;--surface:#16161b;--surface-2:#1f1f26;--text:#f4f4f5;--muted:#a1a1aa;--border:#2c2c34;--accent:#818cf8;--accent-2:#38bdf8}}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:24px}
-  .box{max-width:540px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px 32px;box-shadow:0 10px 30px -12px rgba(24,24,27,.12)}
+  body{display:grid;place-items:center;padding:24px}
+  .box{max-width:560px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:52px 32px;box-shadow:var(--shadow);position:relative;z-index:2}
   .code{font-size:clamp(64px,12vw,104px);font-weight:800;line-height:1;letter-spacing:-.06em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   h1{font-size:22px;margin:18px 0 8px}
   p{color:var(--muted);font-size:14px;margin-bottom:28px}
   .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:11px;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--surface-2);transition:transform .15s,border-color .15s}
-  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-  .btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent}
   .tip{margin-top:26px;font-size:12.5px;color:var(--muted)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
-  <div class="box">
-    <div class="code">404</div>
-    <h1>这个页面走丢了</h1>
-    <p>链接可能已改名、移动，或者还没写完。换个入口继续逛逛吧。</p>
-    <div class="links">
-      <a class="btn primary" href="./">返回主页</a>
-      <a class="btn" href="research/">研究栏目</a>
-      <a class="btn" href="./#projects">日常作品</a>
-      <a class="btn" href="./#contact">联系我</a>
-    </div>
-    <div class="tip">夏虫语冰 · Makihaibara · 54lzx.github.io</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="box">
+  <div class="code">404</div>
+  <h1>这个页面走丢了 ❄</h1>
+  <p>链接可能已改名、移动，或者还没写完。换个入口继续逛逛吧。</p>
+  <div class="links">
+    <a class="btn btn-primary" href="./">返回主页</a>
+    <a class="btn btn-ghost" href="about.html">关于与联系</a>
+    <a class="btn btn-ghost" href="works.html">日常作品</a>
+    <a class="btn btn-ghost" href="research/">研究栏目</a>
+    <a class="btn btn-ghost" href="lcds/">LCDS 专题</a>
   </div>
-<script>
-(function(){var s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s;})();
-</script>
+  <div class="tip">夏虫语冰 · Makihaibara · 54lzx.github.io</div>
+</div>
+<script src="assets/winter.js"></script>
 </body>
 </html>
