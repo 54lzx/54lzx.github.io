@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>流星之声 · 夏虫语冰</title>
+<meta name="description" content="选一颗星的名字，把一段文字放成流星。所有人都能看见，十分钟后自动消散；遇见喜欢的流星，可以「成雨」。">
+<meta name="theme-color" content="#050916">
+<link rel="canonical" href="https://54lzx.github.io/meteor/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="夏虫语冰">
+<meta property="og:title" content="流星之声 · 夏虫语冰">
+<meta property="og:description" content="一段文字是一颗流星，十分钟后消散；可以「成雨」与它交谈。">
+<meta property="og:url" content="https://54lzx.github.io/meteor/">
+<style>
+:root{
+  --bg:#050916; --bg2:#0b1630; --ink:#e9f1ff; --dim:#93a9cc; --faint:#61779c;
+  --ice:#9fd4ff; --gold:#ffdca8; --violet:#c9b6ff; --line:rgba(155,200,255,.16);
+  --glass:rgba(12,24,52,.58); --glass2:rgba(18,34,70,.72);
+  --shadow:0 18px 48px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ice);text-decoration:none}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 20%,transparent 30%,rgba(2,5,14,.62) 100%)}
+
+/* 顶部状态栏 */
+.hud{position:fixed;top:0;left:0;right:0;z-index:30;
+  background:linear-gradient(180deg,rgba(5,9,22,.92),rgba(5,9,22,.68));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.hud-in{max-width:920px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.brand .em{font-size:20px;color:var(--gold);text-shadow:0 0 14px rgba(255,220,168,.55)}
+.brand small{display:block;font-weight:400;font-size:10px;color:var(--faint);letter-spacing:.18em;margin-top:-2px}
+.hud-spacer{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(159,212,255,.09);
+  border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 13px;white-space:nowrap}
+.who b{color:var(--gold);font-weight:600}
+.mini-btn{background:transparent;border:0;color:var(--dim);font-size:12px;padding:4px 9px;border-radius:999px}
+.mini-btn:hover{color:var(--ink);background:rgba(159,212,255,.12)}
+.counter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);white-space:nowrap}
+.counter .num{font-size:21px;font-weight:700;color:var(--ice);font-variant-numeric:tabular-nums;
+  text-shadow:0 0 16px rgba(159,212,255,.55);min-width:22px;text-align:center}
+.counter .unit{color:var(--dim);font-size:12px}
+.status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:#ffb86c;box-shadow:0 0 8px #ffb86c;display:inline-block}
+.status.on i{background:#7ce8b5;box-shadow:0 0 9px #7ce8b5}
+.status.off i{background:#ff7d8e;box-shadow:0 0 9px #ff7d8e}
+
+/* 主体流 */
+.stream{position:relative;z-index:10;max-width:760px;margin:0 auto;
+  padding:92px 18px 200px;min-height:100vh}
+.intro{text-align:center;margin:16px auto 34px;max-width:560px}
+.intro .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--ice);opacity:.85;margin-bottom:10px}
+.intro h1{font-size:clamp(28px,5vw,42px);margin:0 0 12px;font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(120deg,#fff 10%,var(--ice) 55%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{margin:0;color:var(--dim);font-size:14px;line-height:1.9}
+.intro .rule{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.intro .rule span{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  background:rgba(10,20,44,.45)}
+.empty-sky{text-align:center;color:var(--faint);font-size:13px;padding:34px 12px;letter-spacing:.06em}
+.empty-sky .orb{font-size:30px;display:block;margin-bottom:10px;opacity:.75;animation:pulse 3.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.92)}}
+
+/* 流星卡片 */
+.meteor{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  animation:land .6s cubic-bezier(.2,.8,.2,1) both;transition:opacity .6s,transform .6s,border-color .3s}
+.meteor::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--ice),var(--violet),transparent);opacity:.75}
+.meteor.mine::before{background:linear-gradient(180deg,var(--gold),var(--ice),transparent)}
+.meteor.highlight{border-color:rgba(255,220,168,.6);box-shadow:0 0 0 1px rgba(255,220,168,.25),var(--shadow)}
+.meteor.fading{opacity:0;transform:translateY(-10px) scale(.98)}
+@keyframes land{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+.m-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.star-tag{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.03em}
+.star-tag.mine{color:var(--ice)}
+.m-time{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.m-life{margin-left:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;gap:5px}
+.life-bar{width:34px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;display:inline-block}
+.life-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--gold));border-radius:3px}
+.m-text{font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:break-word;margin:0}
+.m-foot{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(155,200,255,.1)}
+.rain-btn{background:rgba(159,212,255,.08);border:1px solid rgba(159,212,255,.24);color:var(--ice);
+  font-size:12px;padding:5px 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.rain-btn:hover{background:rgba(159,212,255,.18);border-color:rgba(159,212,255,.5);transform:translateY(-1px)}
+.rain-btn.active{background:rgba(255,220,168,.16);border-color:rgba(255,220,168,.55);color:var(--gold)}
+.rain-count{font-size:11px;color:var(--faint)}
+.ref-line{font-size:11px;color:var(--dim);margin-bottom:9px;padding:5px 10px;border-left:2px solid var(--violet);
+  background:rgba(201,182,255,.07);border-radius:0 6px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rain-list{margin:12px 0 0 10px;padding-left:14px;border-left:1px dashed rgba(159,212,255,.28)}
+.rain-item{position:relative;padding:9px 0 9px 2px;font-size:13px;line-height:1.7;animation:land .45s both}
+.rain-item::before{content:"";position:absolute;left:-18px;top:17px;width:10px;height:1px;background:rgba(159,212,255,.35)}
+.rain-item .r-head{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:2px}
+.rain-item .r-time{margin-left:auto;color:var(--faint);font-variant-numeric:tabular-nums}
+.rain-item .r-text{color:#d8e6ff;white-space:pre-wrap;word-break:break-word}
+
+/* 底部发送栏 */
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:linear-gradient(0deg,rgba(5,9,22,.96),rgba(5,9,22,.72));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.composer-in{max-width:760px;margin:0 auto;padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
+.quote{display:none;align-items:center;gap:8px;margin-bottom:9px;padding:7px 12px;border-radius:10px;
+  background:rgba(255,220,168,.09);border:1px solid rgba(255,220,168,.3);font-size:12px;color:var(--gold)}
+.quote.show{display:flex}
+.quote span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.quote button{background:transparent;border:0;color:var(--dim);font-size:16px;line-height:1;padding:0 4px}
+.input-row{display:flex;gap:9px;align-items:flex-end}
+#msg{flex:1;min-height:46px;max-height:130px;resize:none;line-height:1.6;font-size:14px;
+  background:rgba(16,30,62,.72);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+#msg:focus{border-color:rgba(159,212,255,.55);box-shadow:0 0 0 3px rgba(159,212,255,.09)}
+#msg::placeholder{color:var(--faint)}
+.send{height:46px;padding:0 18px;border:0;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap;
+  color:#081328;background:linear-gradient(120deg,var(--ice),#d8eeff 55%,var(--gold));
+  box-shadow:0 6px 22px rgba(159,212,255,.28);transition:.2s}
+.send:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(159,212,255,.42)}
+.send:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tip{margin-top:7px;font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* 右下角回到主页 */
+.home-fab{position:fixed;right:18px;bottom:132px;z-index:35;display:inline-flex;align-items:center;gap:6px;
+  padding:9px 14px;border-radius:999px;font-size:12px;color:var(--ink);
+  background:rgba(12,24,52,.72);border:1px solid var(--line);backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:.2s}
+.home-fab:hover{background:rgba(24,44,86,.9);border-color:rgba(159,212,255,.45);transform:translateY(-2px)}
+.foot{position:relative;z-index:10;text-align:center;color:var(--faint);font-size:11px;padding:0 18px 160px}
+.foot a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+
+/* 星名选择遮罩 */
+.gate{position:fixed;inset:0;z-index:80;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,rgba(22,42,88,.86),rgba(4,8,20,.96) 70%);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:28px 16px 40px}
+.gate[hidden]{display:none}
+.gate-in{max-width:720px;margin:0 auto}
+.gate-head{text-align:center;margin:8px 0 24px}
+.gate-head .kicker{font-size:11px;letter-spacing:.3em;color:var(--ice)}
+.gate-head h2{font-size:clamp(30px,6vw,48px);margin:10px 0 8px;letter-spacing:.14em;font-weight:700;
+  background:linear-gradient(120deg,#fff,var(--ice) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-head p{margin:0 auto;max-width:520px;color:var(--dim);font-size:14px;line-height:1.9}
+.panel{background:rgba(10,20,44,.68);border:1px solid var(--line);border-radius:18px;padding:18px;
+  box-shadow:var(--shadow)}
+.panel-title{font-size:12px;color:var(--ice);letter-spacing:.14em;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.panel-title small{color:var(--faint);letter-spacing:0;font-weight:400}
+.gate-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.gate-search{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;background:rgba(4,10,26,.72);
+  border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.gate-search span{color:var(--faint)}
+.gate-search input{flex:1;background:transparent;border:0;outline:none;padding:10px 0;font-size:13px}
+.gate-random{background:rgba(255,220,168,.1);border:1px solid rgba(255,220,168,.35);color:var(--gold);
+  border-radius:10px;padding:9px 13px;font-size:12px;white-space:nowrap}
+.gate-random:hover{background:rgba(255,220,168,.2)}
+.cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.cat{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:999px;
+  padding:5px 12px;font-size:12px;transition:.2s}
+.cat:hover{color:var(--ink)}
+.cat.active{background:rgba(159,212,255,.16);border-color:rgba(159,212,255,.5);color:var(--ice)}
+.star-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;
+  max-height:290px;overflow-y:auto;padding:2px 4px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(159,212,255,.3) transparent}
+.star-opt{background:rgba(18,34,70,.48);border:1px solid var(--line);border-radius:9px;
+  padding:9px 8px;font-size:12px;text-align:center;color:#cfe0ff;transition:.18s;line-height:1.35;word-break:break-all}
+.star-opt:hover{border-color:rgba(159,212,255,.45);background:rgba(28,50,98,.68)}
+.star-opt.sel{background:rgba(255,220,168,.15);border-color:var(--gold);color:var(--gold);
+  box-shadow:0 0 16px rgba(255,220,168,.16)}
+.gate-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.picked{font-size:13px;color:var(--dim)}
+.picked b{color:var(--gold);font-size:15px}
+.enter-btn{background:linear-gradient(120deg,var(--ice),#d8eeff 55%,var(--gold));border:0;border-radius:11px;
+  padding:11px 22px;font-size:14px;font-weight:700;color:#081328;box-shadow:0 8px 26px rgba(159,212,255,.28)}
+.enter-btn:disabled{opacity:.4;cursor:not-allowed}
+.gate-note{margin-top:16px;text-align:center;font-size:11px;color:var(--faint);line-height:1.9}
+.gate-note a{color:var(--dim)}
+
+@media(max-width:600px){
+  .hud-in{padding:9px 12px;gap:8px}
+  .brand small{display:none}
+  .counter .num{font-size:18px}
+  .stream{padding:108px 12px 190px}
+  .meteor{padding:14px 14px}
+  .home-fab{right:12px;bottom:126px;padding:8px 11px}
+  .star-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .panel{padding:14px}
+  .send{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud-in">
+    <div class="brand"><span class="em">☄</span><span>流星之声<small>METEOR VOICE · 夏虫语冰</small></span></div>
+    <div class="hud-spacer"></div>
+    <div class="who">你是 <b id="myStar">—</b><button class="mini-btn" id="changeStar" type="button">换星</button></div>
+    <div class="counter" title="当前空中尚未消散的流星总数"><span class="num" id="skyCount">0</span><span class="unit">颗流星在空中</span></div>
+    <div class="status" id="status"><i></i><span id="statusText">连接中…</span></div>
+  </div>
+</header>
+
+<main class="stream" id="stream">
+  <div class="intro">
+    <div class="eyebrow">✦ 一段文字，就是一颗流星 ✦</div>
+    <h1>流星之声</h1>
+    <p>以星为名，把想说的话放上夜空。<br>所有人都能看见它划过；十分钟后，它安静消散。<br>若遇见想回应的光，点「成雨」，让它落得更久一点。</p>
+    <div class="rule">
+      <span>☄ 每人一段文字 = 一颗流星</span><span>⏳ 默认停留 10 分钟</span><span>🌧 回应 = 成雨</span><span>🗂 不写入仓库</span>
+    </div>
+  </div>
+  <div id="list" aria-live="polite"></div>
+  <div class="empty-sky" id="emptySky"><span class="orb">✧</span>夜空还很安静，等第一颗流星</div>
+</main>
+
+<div class="composer">
+  <div class="composer-in">
+    <div class="quote" id="quote"><span id="quoteText"></span><button id="quoteCancel" type="button" aria-label="取消成雨">×</button></div>
+    <div class="input-row">
+      <textarea id="msg" rows="1" maxlength="280" placeholder="写下一段文字，让它成为一颗流星…" aria-label="流星文字"></textarea>
+      <button class="send" id="send" type="button">放一颗流星</button>
+    </div>
+    <div class="tip"><span>文字仅在这片夜空停留 10 分钟，不存进仓库 · 请勿发布隐私信息</span><span id="charCount">0 / 280</span></div>
+  </div>
+</div>
+
+<a class="home-fab" href="../" title="回到主页">← 回到主页</a>
+<div class="foot">夏虫语冰 · 流星之声 · 相对独立的小天空 · <a href="../">回到主页</a></div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-in">
+    <div class="gate-head">
+      <div class="kicker">✦ CHOOSE YOUR STAR ✦</div>
+      <h2 id="gateTitle">流星之声</h2>
+      <p>进入之前，请先为自己选一颗星星的名字。<br>它可以是星座、恒星、星云，也可以是一场流星雨。<br>此后你放出的每颗流星，都会带着这个名字划过所有人的夜空。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">星名册 <small id="starTotal"></small></div>
+      <div class="gate-tools">
+        <label class="gate-search"><span>⌕</span><input id="starSearch" type="search" placeholder="搜索星名，如 猎户座 / 室女座阿尔法 / M42" autocomplete="off" aria-label="搜索星名"></label>
+        <button class="gate-random" id="starRandom" type="button">✧ 随机赐名</button>
+      </div>
+      <div class="cats" id="starCats"></div>
+      <div class="star-grid" id="starGrid"></div>
+      <div class="gate-foot">
+        <div class="picked">你选的星：<b id="pickedName">尚未选择</b></div>
+        <button class="enter-btn" id="enterSky" type="button" disabled>以此星之名，进入星空 →</button>
+      </div>
+    </div>
+    <div class="gate-note" id="gateReturn" hidden>上次你是 <b id="lastStar"></b> · <button class="mini-btn" id="quickEnter" type="button">直接回到星空 →</button><br></div>
+    <div class="gate-note">实时频道为公共天空，文字不保存在本仓库，只在各端内存停留十分钟。<br><a href="../">← 回到主页</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ 星名册 ============ */
+const GROUPS = {
+  "星座": [
+    "仙女座","唧筒座","天燕座","宝瓶座","天鹰座","天坛座","白羊座","御夫座","牧夫座","雕具座",
+    "鹿豹座","巨蟹座","猎犬座","大犬座","小犬座","摩羯座","船底座","仙后座","仙王座","鲸鱼座",
+    "蝘蜓座","圆规座","天鸽座","后发座","南冕座","北冕座","巨爵座","乌鸦座","长蛇座","水蛇座",
+    "印第安座","蝎虎座","狮子座","小狮座","天兔座","天秤座","豺狼座","天猫座","天琴座","人马座",
+    "天蝎座","盾牌座","六分仪座","金牛座","望远镜座","三角座","南三角座","杜鹃座","大熊座","小熊座",
+    "船帆座","室女座","飞鱼座","狐狸座","苍蝇座","网罟座","天鹤座","武仙座","时钟座","绘架座",
+    "南鱼座","船尾座","罗盘座","孔雀座","飞马座","英仙座","凤凰座","麒麟座","南十字座","猎户座",
+    "矩尺座","南极座","蛇夫座","巨蛇座","天箭座","天龙座","玉夫座","天鹅座","双鱼座","处女座",
+    "射手座","水瓶座","北斗七星","南十字","夏季大三角","冬季大三角"
+  ],
+  "恒星": [
+    "天狼星","老人星","南门二","大角星","织女星","五车二","参宿七","南河三","水委一","参宿四",
+    "毕宿五","河鼓二","牛郎星","天津四","北落师门","轩辕十四","北河三","北河二","心宿二","角宿一",
+    "室女座阿尔法","北极星","勾陈一","天枢","天璇","天玑","天权","玉衡","开阳","摇光",
+    "天狼星B","比邻星","巴纳德星","沃尔夫359","拉兰德21185","天苑四","鲸鱼座τ星","格利泽581","格利泽581g",
+    "开普勒-186f","TRAPPIST-1","TRAPPIST-1e","飞马座51","HD 189733b","天船三","弧矢七","十字架二","十字架三",
+    "马腹一","海山二","船底座η","昴宿六","五车五","井宿三","轩辕十二","织女一","天市右垣","太微右垣",
+    "参宿一","参宿二","参宿三","参宿五","参宿六","觜宿一","毕宿一","五车三","北河一","南河二",
+    "天鹅座X-1","蟹状星云脉冲星","PSR B1919+21","SGR 1806-20","宪兵星","卡佩拉","里尔","维加","阿尔泰尔","里吉爾"
+  ],
+  "星云 · 星团 · 星系": [
+    "猎户座大星云 M42","昴星团 M45","蟹状星云 M1","仙女座星系 M31","三角座星系 M33","大麦哲伦云","小麦哲伦云",
+    "半人马座ω","武仙座球状星团 M13","鬼宿星团 M44","蜂巢星团","礁湖星云 M8","鹰状星云 M16","创生之柱",
+    "玫瑰星云 NGC 2237","猫眼星云 NGC 6543","环状星云 M57","螺旋星云 M51","面纱星云","圣诞树星团 NGC 2264",
+    "马头星云","船底座星云 NGC 3372","三叶星云 M20","欧米茄星云 M17","北美洲星云 NGC 7000","鹈鹕星云",
+    "心脏星云","灵魂星云","酒瓶星云 NGC 7635","玉夫座星系 NGC 253","M87 室女座A","波德星系 M81","雪茄星系 M82",
+    "风车星系 M101","草帽星系 M104","NGC 1300","NGC 1365","黑眼星系 M64","向日葵星系 M63","幻影星系 M74",
+    "针状星系 NGC 4565","蜘蛛星云 NGC 2070","球状星团 M22","球状星团 M5","球状星团 M3","球状星团 M15",
+    "M4 球状星团","托勒密星团 M7","蝴蝶星团 M6","疏散星团 M35","疏散星团 M37","疏散星团 M38","疏散星团 M36",
+    "英仙座双星团","猫头鹰星团 NGC 457","M67 疏散星团","NGC 2244","玫瑰星云","蚂蚁星云","红矩形星云","钻石环星云"
+  ],
+  "宇宙深处 · 流星雨": [
+    "银河系","本星系群","室女座星系团","后发座星系团","大熊座星系团","拉尼亚凯亚超星系团","可观测宇宙",
+    "宇宙微波背景","类星体 3C 273","人马座A*","M87 黑洞","事件视界","暗能量","暗物质","引力波 GW150914",
+    "伽马射线暴 GRB 221009A","奥陌陌","哈雷彗星","海尔-波普彗星","紫金山-阿特拉斯彗星","恩克彗星",
+    "英仙座流星雨","双子座流星雨","狮子座流星雨","象限仪座流星雨","天琴座流星雨","宝瓶座η流星雨",
+    "猎户座流星雨","金牛座流星雨","天鹅座流星雨","小熊座流星雨","天龙座流星雨","牧夫座流星雨","白羊座流星雨",
+    "星尘","极光","银河中心","奥尔特云","柯伊伯带","拉格朗日点 L2","白矮星","中子星","脉冲星风云","黑洞吸积盘"
+  ]
+};
+const CATS = Object.keys(GROUPS);
+const STARS = [];
+const STAR_SET = new Set();
+CATS.forEach(c => GROUPS[c].forEach(name => {
+  if(!STAR_SET.has(name)){ STAR_SET.add(name); STARS.push({name, cat:c}); }
+}));
+
+/* ============ 极简 MQTT 3.1.1 over WebSocket（零外部依赖） ============ */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://test.mosquitto.org:8081/mqtt"
+];
+const TOPIC = "xiachong/meteor-voice/v1/sky";
+const enc = new TextEncoder(), dec = new TextDecoder();
+function encLen(n){const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b);}while(n>0);return o;}
+function u8(s){return Array.from(enc.encode(s));}
+function makePkt(type, body){const b=body||[];return new Uint8Array([type,...encLen(b.length),...b]);}
+function connectPkt(cid){
+  const v=[0,4,...u8("MQTT"),4,0x02,0,60], p=u8(cid);
+  return makePkt(0x10,[...v,...p]);
+}
+function subscribePkt(topic,pid){
+  const t=u8(topic);
+  return makePkt(0x82,[pid>>8,pid&255,t.length>>8,t.length&255,...t,0]);
+}
+function publishPkt(topic,text){
+  const t=u8(topic), p=u8(text);
+  return makePkt(0x30,[t.length>>8,t.length&255,...t,...p]);
+}
+function parsePkt(buf){
+  let i=1,mult=1,len=0;
+  while(i<buf.length){
+    const b=buf[i++]; len+=(b&127)*mult; mult*=128;
+    if(!(b&128))break;
+  }
+  return {type:buf[0],body:buf.slice(i,i+len)};
+}
+const Channel = {
+  ws:null, idx:0, pid:1, timer:null, retry:0, ping:null, closed:false,
+  status:"连接中…", online:false, queue:[], onMsg:null, onStatus:null,
+  start(onMsg,onStatus){
+    this.onMsg=onMsg; this.onStatus=onStatus; this.closed=false; this.open();
+  },
+  setStatus(s,online){
+    this.status=s; this.online=online;
+    if(this.onStatus)this.onStatus(s,online);
+  },
+  open(){
+    if(this.closed)return;
+    const url=BROKERS[this.idx%BROKERS.length];
+    let ws;
+    try{
+      ws=new WebSocket(url);
+      ws.binaryType="arraybuffer";
+    }catch(e){ this.fail(); return; }
+    this.ws=ws;
+    const guard=setTimeout(()=>{ if(ws.readyState===WebSocket.CONNECTING)try{ws.close()}catch(e){} },7000);
+    ws.onopen=()=>{
+      clearTimeout(guard);
+      try{ ws.send(connectPkt("mv_" + Math.random().toString(36).slice(2,10))); }catch(e){this.fail();}
+    };
+    ws.onmessage=ev=>{
+      let blob=ev.data;
+      if(blob instanceof Blob){ blob.arrayBuffer().then(b=>this.handle(new Uint8Array(b))); return; }
+      if(blob instanceof ArrayBuffer)this.handle(new Uint8Array(blob));
+    };
+    ws.onerror=()=>{};
+    ws.onclose=()=>{ clearTimeout(guard); if(this.ws===ws)this.fail(); };
+  },
+  handle(buf){
+    if(!buf.length)return;
+    const p=parsePkt(buf), t=p.type & 0xF0;
+    if(t===0x20){ // CONNACK
+      if(p.body[1]!==0){ this.fail(); return; }
+      this.retry=0;
+      this.ws.send(subscribePkt(TOPIC,this.pid++));
+      this.setStatus("实时频道已连接",true);
+      this.flush();
+      clearInterval(this.ping);
+      this.ping=setInterval(()=>{
+        if(this.ws && this.ws.readyState===WebSocket.OPEN){
+          try{this.ws.send(new Uint8Array([0xC0,0x00]));}catch(e){}
+        }
+      },24000);
+    }else if(t===0x30){ // PUBLISH QoS0
+      const b=p.body, tl=(b[0]<<8)|b[1];
+      const text=dec.decode(b.slice(2+tl));
+      if(this.onMsg)this.onMsg(text);
+    }
+  },
+  fail(){
+    clearInterval(this.ping);
+    if(this.ws){try{this.ws.close()}catch(e){} this.ws=null;}
+    if(this.closed)return;
+    this.retry++;
+    this.idx=(this.idx+1)%BROKERS.length;
+    this.setStatus("离线模式 · 正在重连",false);
+    setTimeout(()=>this.open(), Math.min(12000, 900*Math.pow(1.5,Math.min(this.retry,6))));
+  },
+  pub(text){
+    const msg=publishPkt(TOPIC,text);
+    if(this.ws && this.ws.readyState===WebSocket.OPEN){
+      try{this.ws.send(msg);return true;}catch(e){}
+    }
+    if(this.queue.length<20)this.queue.push(msg);
+    return false;
+  },
+  flush(){
+    while(this.queue.length && this.ws && this.ws.readyState===WebSocket.OPEN){
+      try{this.ws.send(this.queue.shift());}catch(e){break;}
+    }
+  }
+};
+
+/* ============ 星空 Canvas ============ */
+const Sky = (function(){
+  const cv=document.getElementById("sky"), ctx=cv.getContext("2d");
+  let W=0,H=0,dpr=1,stars=[],shooting=[],ambient=[],rain=[],milky=null,last=0,nextAmbient=0;
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(260,Math.round(W*H/5200));
+    stars=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.35+.25,
+      a:Math.random()*.65+.25,sp:Math.random()*1.6+.5,ph:Math.random()*6.28,
+      hue:Math.random()<.22?"#ffdca8":Math.random()<.4?"#b7cbff":"#ffffff"
+    }));
+    buildMilky();
+  }
+  function buildMilky(){
+    milky=document.createElement("canvas"); milky.width=W; milky.height=H;
+    const m=milky.getContext("2d");
+    const g=m.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,"rgba(24,44,96,.22)"); g.addColorStop(.5,"rgba(56,74,150,.16)"); g.addColorStop(1,"rgba(12,24,64,.22)");
+    m.fillStyle=g;
+    m.beginPath(); m.ellipse(W*.55,H*.32,W*.62,H*.16,-.42,0,Math.PI*2); m.fill();
+    for(let i=0;i<90;i++){
+      const x=Math.random()*W,y=H*.32+(Math.random()-.5)*H*.24-Math.sin(x/W*3)*H*.06;
+      const rg=m.createRadialGradient(x,y,0,x,y,Math.random()*2.4+.5);
+      rg.addColorStop(0,"rgba(200,222,255,.20)"); rg.addColorStop(1,"rgba(200,222,255,0)");
+      m.fillStyle=rg; m.beginPath(); m.arc(x,y,3,0,6.3); m.fill();
+    }
+  }
+  function meteor(big,color){
+    const fromLeft=Math.random()<.35;
+    const x=fromLeft?Math.random()*W*.45:W*(.45+Math.random()*.6);
+    const y=Math.random()*H*.46;
+    const ang=(fromLeft?0.55:2.45)+(Math.random()-.5)*.22;
+    const sp=big?(720+Math.random()*260):(460+Math.random()*180);
+    shooting.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+      life:0,max:big?1.35:.95,len:big?170:95,color:color||"#bfe4ff",big:!!big});
+  }
+  function rainBurst(){
+    for(let i=0;i<46;i++){
+      rain.push({x:Math.random()*W,y:-Math.random()*H*.45,vy:380+Math.random()*240,
+        len:12+Math.random()*26,life:0,max:2.2+Math.random()*.9});
+    }
+  }
+  function draw(t){
+    const dt=Math.min(.05,(t-last)/1000||.016); last=t;
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#040814"); bg.addColorStop(.5,"#081229"); bg.addColorStop(1,"#050a1a");
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    if(milky)ctx.drawImage(milky,0,0);
+    for(const s of stars){
+      const tw=reduce?.85:(.72+.28*Math.sin(t/1000*s.sp+s.ph));
+      ctx.globalAlpha=s.a*tw; ctx.fillStyle=s.hue;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(!reduce && t>nextAmbient){ meteor(false); nextAmbient=t+2400+Math.random()*4800; }
+    for(let i=shooting.length-1;i>=0;i--){
+      const m=shooting[i]; m.life+=dt;
+      m.x+=m.vx*dt; m.y+=m.vy*dt;
+      const p=m.life/m.max;
+      if(p>=1){shooting.splice(i,1);continue;}
+      const alpha=p<.15?p/.15:(1-p)/.85;
+      const ang=Math.atan2(m.vy,m.vx), L=m.len*(m.big?1.15:.85);
+      const tx=m.x-Math.cos(ang)*L, ty=m.y-Math.sin(ang)*L;
+      const g=ctx.createLinearGradient(tx,ty,m.x,m.y);
+      g.addColorStop(0,"rgba(180,220,255,0)");
+      g.addColorStop(.65,hexA(m.color,alpha*.45));
+      g.addColorStop(1,hexA("#ffffff",alpha*.95));
+      ctx.strokeStyle=g; ctx.lineWidth=m.big?2.6:1.6; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(m.x,m.y); ctx.stroke();
+      const glow=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.big?14:8);
+      glow.addColorStop(0,hexA("#ffffff",alpha)); glow.addColorStop(.35,hexA(m.color,alpha*.5)); glow.addColorStop(1,hexA(m.color,0));
+      ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(m.x,m.y,m.big?14:8,0,6.283); ctx.fill();
+    }
+    for(let i=rain.length-1;i>=0;i--){
+      const r=rain[i]; r.life+=dt; r.y+=r.vy*dt;
+      if(r.life>=r.max||r.y>H+40){rain.splice(i,1);continue;}
+      const a=Math.min(1,r.life*4)*(1-r.life/r.max)*.45;
+      ctx.strokeStyle="rgba(175,215,255,"+a+")"; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(r.x,r.y); ctx.lineTo(r.x-2,r.y+r.len); ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  function hexA(hex,a){
+    const h=hex.replace("#","");
+    const n=parseInt(h,16);
+    return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+  }
+  window.addEventListener("resize",resize);
+  resize(); requestAnimationFrame(draw);
+  return {meteor,rainBurst};
+})();
+
+/* ============ 应用逻辑 ============ */
+const TTL = 10*60*1000;
+const KEY = "meteor_voice_star";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const randId = () => "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const messages = new Map();   // id -> {id,s,t,ts,r,own}
+let myStar = "", replyTo = null, lastSend = 0, selected = "";
+
+function timeStr(ts){
+  const d=new Date(ts);
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+function leftStr(ms){
+  const s=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function short(t,n){return t.length>n?t.slice(0,n)+"…":t;}
+
+/* 星名选择 */
+let cat="全部", query="";
+function renderCats(){
+  $("starCats").innerHTML=["全部",...CATS].map(c=>
+    '<button class="cat'+(c===cat?" active":"")+'" type="button" data-cat="'+esc(c)+'">'+esc(c)+'</button>'
+  ).join("");
+}
+function renderStars(){
+  const q=query.trim().toLowerCase();
+  const list=STARS.filter(s=>(cat==="全部"||s.cat===cat)&&(!q||s.name.toLowerCase().includes(q)));
+  $("starGrid").innerHTML=list.slice(0,240).map(s=>
+    '<button class="star-opt'+(s.name===selected?" sel":"")+'" type="button" data-name="'+esc(s.name)+'">'+esc(s.name)+'</button>'
+  ).join("") + (list.length>240?'<div class="rain-count" style="grid-column:1/-1;text-align:center;padding:8px">已显示前 240 颗，继续输入关键词缩小范围</div>':'');
+}
+function chooseStar(name){
+  if(!STAR_SET.has(name))return;
+  selected=name;
+  $("pickedName").textContent=name;
+  $("enterSky").disabled=false;
+  document.querySelectorAll(".star-opt").forEach(b=>b.classList.toggle("sel",b.dataset.name===name));
+}
+function enterSky(name){
+  if(!STAR_SET.has(name))return;
+  myStar=name;
+  localStorage.setItem(KEY,name);
+  $("myStar").textContent=name;
+  $("gate").hidden=true;
+  document.body.style.overflow="";
+  $("msg").focus();
+}
+function initGate(){
+  $("starTotal").textContent="共 "+STARS.length+" 个名字";
+  renderCats(); renderStars();
+  $("starCats").addEventListener("click",e=>{
+    const b=e.target.closest(".cat"); if(!b)return;
+    cat=b.dataset.cat; renderCats(); renderStars();
+  });
+  $("starSearch").addEventListener("input",e=>{query=e.target.value;renderStars();});
+  $("starGrid").addEventListener("click",e=>{
+    const b=e.target.closest(".star-opt"); if(!b)return; chooseStar(b.dataset.name);
+  });
+  $("starRandom").addEventListener("click",()=>{
+    const pool=STARS.filter(s=>cat==="全部"||s.cat===cat);
+    chooseStar(pool[Math.floor(Math.random()*pool.length)].name);
+  });
+  $("enterSky").addEventListener("click",()=>enterSky(selected));
+  $("changeStar").addEventListener("click",()=>{
+    $("gate").hidden=false; document.body.style.overflow="hidden";
+    chooseStar(myStar); $("starSearch").focus();
+  });
+  const last=localStorage.getItem(KEY);
+  if(last && STAR_SET.has(last)){
+    $("gateReturn").hidden=false;
+    $("lastStar").textContent=last;
+    $("quickEnter").addEventListener("click",()=>enterSky(last));
+  }
+  $("gate").hidden=false; document.body.style.overflow="hidden";
+}
+
+/* 渲染列表：结构变化时重建，每秒只刷新倒计时，避免卡片动画反复重播 */
+let lastSig="";
+function render(){
+  const now=Date.now();
+  for(const [id,m] of messages) if(now-m.ts>=TTL) messages.delete(id);
+  const alive=[...messages.values()].filter(m=>now-m.ts<TTL);
+  const sig=alive.map(m=>m.id+"@"+m.ts).sort().join(",")+"|"+replyTo;
+  if(sig!==lastSig){
+    lastSig=sig;
+    const roots=alive.filter(m=>!m.r||!messages.has(m.r));
+    $("emptySky").hidden=roots.length>0;
+    $("list").innerHTML=roots.length?roots.map(m=>{
+      const rain=alive.filter(x=>x.r===m.id).sort((a,b)=>a.ts-b.ts);
+      const mine=m.own?" mine":"";
+      const hi=replyTo===m.id?" highlight":"";
+      const left=Math.max(0,TTL-(now-m.ts));
+      const pct=Math.max(0,Math.min(100,left/TTL*100));
+      return '<article class="meteor'+mine+hi+'" data-id="'+esc(m.id)+'">'+
+        (m.r&&!messages.has(m.r)?'<div class="ref-line">↳ 回应一颗已消散的流星</div>':'')+
+        '<div class="m-head"><span class="star-tag'+mine+'">✦ '+esc(m.s)+'</span>'+
+        '<span class="m-time">'+timeStr(m.ts)+'</span>'+
+        '<span class="m-life"><span class="life-bar"><i style="width:'+pct.toFixed(1)+'%"></i></span>'+
+        '<span class="life-txt">'+leftStr(left)+'</span></span></div>'+
+        '<p class="m-text">'+esc(m.t)+'</p>'+
+        '<div class="m-foot"><button class="rain-btn'+(replyTo===m.id?" active":"")+'" type="button" data-rain="'+esc(m.id)+'">🌧 成雨</button>'+
+        (rain.length?'<span class="rain-count">已汇成 '+rain.length+' 缕雨丝</span>':'<span class="rain-count">回应它，让它成雨</span>')+'</div>'+
+        (rain.length?'<div class="rain-list">'+rain.map(r=>
+          '<div class="rain-item" data-rid="'+esc(r.id)+'"><div class="r-head"><span class="star-tag">✦ '+esc(r.s)+'</span>'+
+          '<span class="m-time">'+timeStr(r.ts)+'</span><span class="r-time">'+leftStr(Math.max(0,TTL-(now-r.ts)))+'</span></div>'+
+          '<div class="r-text">'+esc(r.t)+'</div></div>').join("")+'</div>':'')+
+        '</article>';
+    }).join(""):"";
+  }
+  $("skyCount").textContent=alive.length;
+  updateLive(alive,now);
+}
+function updateLive(alive,now){
+  document.querySelectorAll(".meteor[data-id]").forEach(el=>{
+    const m=messages.get(el.dataset.id); if(!m)return;
+    const left=Math.max(0,TTL-(now-m.ts));
+    const bar=el.querySelector(".life-bar i");
+    if(bar)bar.style.width=Math.max(0,Math.min(100,left/TTL*100)).toFixed(1)+"%";
+    const txt=el.querySelector(".life-txt");
+    if(txt)txt.textContent=leftStr(left);
+  });
+  document.querySelectorAll(".rain-item[data-rid]").forEach(el=>{
+    const m=messages.get(el.dataset.rid); if(!m)return;
+    const t=el.querySelector(".r-time");
+    if(t)t.textContent=leftStr(Math.max(0,TTL-(now-m.ts)));
+  });
+}
+function tick(){ render(); }
+function receive(raw){
+  let d;
+  try{ d=JSON.parse(raw); }catch(e){ return; }
+  if(!d||typeof d!=="object"||typeof d.t!=="string"||typeof d.s!=="string")return;
+  if(!STAR_SET.has(d.s))return;
+  const text=d.t.trim().slice(0,280);
+  if(!text)return;
+  const ts=Number(d.ts);
+  const now=Date.now();
+  if(!Number.isFinite(ts)||ts>now+60000||now-ts>TTL)return;
+  const id=typeof d.id==="string"&&d.id.length<40?d.id:randId();
+  const r=typeof d.r==="string"&&d.r.length<40?d.r:null;
+  if(messages.has(id))return;
+  const own=d.own===true;
+  const m={id,s:d.s,t:text,ts,r,own};
+  messages.set(id,m);
+  Sky.meteor(true, own?"#ffdca8":(r?"#c9b6ff":"#9fd4ff"));
+  const rainCount=[...messages.values()].filter(x=>x.r===id).length;
+  if(rainCount===3)Sky.rainBurst();
+  render();
+}
+function send(){
+  if(!myStar)return;
+  const el=$("msg"), text=el.value.trim();
+  if(!text)return;
+  const now=Date.now();
+  if(now-lastSend<2500){ el.placeholder="稍等两秒，让上一颗流星先飞远…"; return; }
+  lastSend=now;
+  const payload={id:randId(),s:myStar,t:text.slice(0,280),ts:now,r:replyTo,own:true};
+  Channel.pub(JSON.stringify(payload));
+  receive(JSON.stringify(payload));
+  el.value=""; el.style.height="auto"; $("charCount").textContent="0 / 280";
+  if(replyTo){
+    const n=[...messages.values()].filter(x=>x.r===replyTo).length;
+    if(n===3)Sky.rainBurst();
+    clearReply();
+  }
+  $("send").disabled=true;
+  setTimeout(()=>{$("send").disabled=false;},2500);
+}
+function setReply(id){
+  const m=messages.get(id); if(!m)return;
+  replyTo=id;
+  $("quote").classList.add("show");
+  $("quoteText").textContent="🌧 与 "+m.s+" 成雨 · 「"+short(m.t,42)+"」";
+  $("msg").placeholder="回应 "+m.s+" 的流星…";
+  $("msg").focus();
+  render();
+}
+function clearReply(){
+  replyTo=null;
+  $("quote").classList.remove("show");
+  $("msg").placeholder="写下一段文字，让它成为一颗流星…";
+  render();
+}
+
+/* 启动 */
+initGate();
+Channel.start(receive,(s,online)=>{
+  $("statusText").textContent=s;
+  $("status").className="status "+(online?"on":(s.indexOf("离线")>=0?"off":""));
+});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-rain]"); if(!b)return;
+  if(replyTo===b.dataset.rain)clearReply(); else setReply(b.dataset.rain);
+});
+$("quoteCancel").addEventListener("click",clearReply);
+$("send").addEventListener("click",send);
+$("msg").addEventListener("input",e=>{
+  $("charCount").textContent=e.target.value.length+" / 280";
+  e.target.style.height="auto";
+  e.target.style.height=Math.min(130,e.target.scrollHeight)+"px";
+});
+$("msg").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
+setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
