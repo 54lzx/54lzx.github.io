@@ -10,6 +10,7 @@ const SITE = {
   skills: ["HTML / CSS", "JavaScript", "Python", "Git", "AI 辅助编程", "数值可视化", "写作与资料整理", "GitHub Pages"],
   projects: [
     { icon:"✦", title:"夏虫语冰", desc:"我的个人主页项目：由 AI 协助编写，托管在 GitHub Pages，零成本、自动 HTTPS，改一行代码就能更新。", href:"https://github.com/54lzx/54lzx.github.io", cat:"站点" },
+    { icon:"☄", title:"流星之声", desc:"选一颗星的名字，把一段文字放成流星；所有人都能看见，十分钟后自动消散。遇见喜欢的流星，点「成雨」与它交谈。", href:"meteor/", cat:"互动" },
     { icon:"✦", title:"BA资料站", desc:"《蔚蓝档案》资料整理专题站：狂猎艺术学园剧情与角色图鉴、2026 国际服新学生图鉴、引擎启动！183号活动介绍等，持续更新。", href:"projects/ba-archive/index.html", cat:"资料站" },
     { icon:"⇄", title:"文件桥", desc:"跨设备文件直达工具：上传一个文件生成取件链接，另一台设备打开即可在线查看或下载，支持图片、PDF、文档、音视频、压缩包等常用格式。", href:"projects/file-bridge/index.html", cat:"工具" },
     { icon:"☕", title:"夏虫咖啡厅", desc:"我的文章随笔集：可阅读《字说》《竹风铃记》《伊卡洛斯说》等作品并留下评价；作者凭密码进入后可上传文稿或线上创作。", href:"projects/xiachong-cafe/index.html", cat:"写作" },
