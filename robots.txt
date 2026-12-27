@@ -1,3 +1,5 @@
+# 夏虫语冰 · Makihaibara 个人主页
+# 静态站点托管于 GitHub Pages，无追踪脚本
 User-agent: *
 Allow: /
 
