@@ -20,16 +20,19 @@
   --ice:#9fd4ff; --gold:#ffdca8; --violet:#c9b6ff; --line:rgba(155,200,255,.16);
   --glass:rgba(12,24,52,.58); --glass2:rgba(18,34,70,.72);
   --shadow:0 18px 48px rgba(0,0,0,.42);
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --font-serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --font-mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-family:var(--font-sans);font-size:14px;letter-spacing:.015em;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--ice);text-decoration:none}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:auto;cursor:default;display:block}
 .vignette{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 20%,transparent 30%,rgba(2,5,14,.62) 100%)}
 
@@ -49,7 +52,7 @@ a{color:var(--ice);text-decoration:none}
 .mini-btn{background:transparent;border:0;color:var(--dim);font-size:12px;padding:4px 9px;border-radius:999px}
 .mini-btn:hover{color:var(--ink);background:rgba(159,212,255,.12)}
 .counter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);white-space:nowrap}
-.counter .num{font-size:21px;font-weight:700;color:var(--ice);font-variant-numeric:tabular-nums;
+.counter .num{font-family:var(--font-mono);font-size:21px;font-weight:700;color:var(--ice);font-variant-numeric:tabular-nums;
   text-shadow:0 0 16px rgba(159,212,255,.55);min-width:22px;text-align:center}
 .counter.watchers .num{color:var(--gold);text-shadow:0 0 16px rgba(255,220,168,.5)}
 .counter .unit{color:var(--dim);font-size:12px}
@@ -70,12 +73,13 @@ a{color:var(--ice);text-decoration:none}
 /* 天空为主：主视野不铺卡片，只留夜空与一行呼吸感文字 */
 .stream{position:relative;z-index:10;max-width:760px;margin:0 auto;
   padding:96px 18px 200px;min-height:100vh;pointer-events:none}
-.sky-word{text-align:center;margin-top:7vh;color:var(--faint);font-size:12px;letter-spacing:.22em}
-.sky-word b{display:block;font-size:clamp(22px,4vw,32px);letter-spacing:.16em;font-weight:600;margin-bottom:12px;
+.sky-word{text-align:center;margin-top:7vh;color:var(--faint);font-size:12px;letter-spacing:.18em;line-height:2}
+.sky-word b{display:block;font-family:var(--font-serif);font-size:clamp(26px,4.4vw,38px);letter-spacing:.14em;font-weight:500;margin-bottom:14px;
   background:linear-gradient(120deg,#fff 10%,var(--ice) 55%,var(--gold) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .sky-word span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 14px;
   background:rgba(10,20,44,.35)}
+.sky-word em{display:block;font-style:normal;font-size:11px;color:var(--faint);letter-spacing:.1em;margin-top:12px;opacity:.82}
 .latest-bar{position:fixed;left:50%;bottom:132px;transform:translateX(-50%);z-index:27;
   max-width:min(680px,calc(100vw - 32px));display:flex;align-items:center;gap:8px;
   padding:8px 16px;border-radius:999px;font-size:12px;color:var(--dim);
@@ -114,7 +118,7 @@ a{color:var(--ice);text-decoration:none}
 .meteor::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;
   background:linear-gradient(180deg,var(--c,var(--ice)),var(--violet),transparent);opacity:.85}
 .meteor.mine::before{background:linear-gradient(180deg,var(--c,var(--gold)),var(--ice),transparent)}
-.meteor.highlight{border-color:rgba(255,220,168,.6);box-shadow:0 0 0 1px rgba(255,220,168,.25),var(--shadow)}
+.meteor.highlight,.meteor.focus{border-color:rgba(255,220,168,.6);box-shadow:0 0 0 1px rgba(255,220,168,.25),var(--shadow)}
 .meteor.echoed{border-color:color-mix(in srgb,var(--c,var(--ice)) 45%,transparent);
   box-shadow:0 0 22px color-mix(in srgb,var(--c,var(--ice)) 14%,transparent),var(--shadow)}
 .meteor.fading{opacity:0;transform:translateY(-10px) scale(.98)}
@@ -123,12 +127,12 @@ a{color:var(--ice);text-decoration:none}
 .star-tag{font-size:12px;font-weight:700;color:var(--c,var(--gold));letter-spacing:.03em}
 .star-tag.mine{color:var(--c,var(--ice))}
 .star-cat{font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
-.m-time{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
-.m-life{margin-left:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;
+.m-time{font-family:var(--font-mono);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.m-life{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;
   display:flex;align-items:center;gap:5px}
 .life-bar{width:34px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;display:inline-block}
 .life-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--gold));border-radius:3px}
-.m-text{font-size:15px;line-height:1.85;white-space:pre-wrap;word-break:break-word;margin:0}
+.m-text{font-family:var(--font-serif);font-size:16px;line-height:1.95;letter-spacing:.025em;white-space:pre-wrap;word-break:break-word;margin:0}
 .m-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(155,200,255,.1)}
 .rain-btn{background:rgba(159,212,255,.08);border:1px solid rgba(159,212,255,.24);color:var(--ice);
   font-size:12px;padding:5px 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;transition:.2s}
@@ -148,8 +152,8 @@ a{color:var(--ice);text-decoration:none}
 .rain-item{position:relative;padding:9px 0 9px 2px;font-size:13px;line-height:1.7;animation:land .45s both}
 .rain-item::before{content:"";position:absolute;left:-18px;top:17px;width:10px;height:1px;background:rgba(159,212,255,.35)}
 .rain-item .r-head{display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:2px}
-.rain-item .r-time{margin-left:auto;color:var(--faint);font-variant-numeric:tabular-nums}
-.rain-item .r-text{color:#d8e6ff;white-space:pre-wrap;word-break:break-word}
+.rain-item .r-time{margin-left:auto;font-family:var(--font-mono);color:var(--faint);font-variant-numeric:tabular-nums}
+.rain-item .r-text{font-family:var(--font-serif);font-size:14px;line-height:1.85;color:#d8e6ff;white-space:pre-wrap;word-break:break-word}
 
 /* 底部发送栏 */
 .composer{position:fixed;left:0;right:0;bottom:0;z-index:30;
@@ -176,6 +180,33 @@ a{color:var(--ice);text-decoration:none}
 .send:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(159,212,255,.42)}
 .send:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .tip{margin-top:7px;font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#charCount{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* 轻触划过夜空的文字：展开这一段对话 */
+.fly-pop{position:fixed;z-index:28;width:min(360px,calc(100vw - 24px));max-height:min(54vh,420px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:rgba(8,17,38,.95);border:1px solid var(--line);border-left:2px solid var(--c,var(--ice));
+  border-radius:14px;box-shadow:0 22px 58px rgba(0,0,0,.58),0 0 26px rgba(159,212,255,.08);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none}
+.fly-pop.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.fp-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--faint)}
+.fp-head .fp-star{font-family:var(--font-serif);font-size:14px;font-weight:600;color:var(--c,var(--gold))}
+.fp-head .fp-meta{margin-left:auto;font-family:var(--font-mono);font-size:10px}
+.fp-body{overflow-y:auto;padding:13px 14px 10px;scrollbar-width:thin;scrollbar-color:rgba(159,212,255,.3) transparent}
+.fp-text{margin:0;font-family:var(--font-serif);font-size:15px;line-height:1.9;letter-spacing:.025em;color:#eef4ff;
+  white-space:pre-wrap;word-break:break-word}
+.fp-rains{margin-top:11px;padding:9px 0 0 12px;border-left:1px dashed rgba(159,212,255,.26)}
+.fp-rain{font-size:12px;line-height:1.75;margin-bottom:8px;color:#d6e5ff}
+.fp-rain b{color:var(--ice);font-weight:600;margin-right:6px;font-family:var(--font-serif)}
+.fp-rain time{font-family:var(--font-mono);font-size:10px;color:var(--faint);margin-left:6px}
+.fp-foot{display:flex;gap:7px;flex-wrap:wrap;padding:9px 14px 12px;border-top:1px solid var(--line)}
+.fp-foot button{background:rgba(159,212,255,.08);border:1px solid var(--line);color:var(--dim);
+  font-size:11px;padding:5px 10px;border-radius:999px;transition:.2s}
+.fp-foot button:hover{color:var(--ink);border-color:rgba(159,212,255,.45)}
+.fp-foot button.rain-now{color:var(--ice);border-color:rgba(159,212,255,.32);background:rgba(159,212,255,.14)}
+.fp-foot .fp-spacer{flex:1}
 
 /* 右下角星录把手 */
 .fab-group{position:fixed;right:18px;bottom:132px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -206,10 +237,10 @@ a{color:var(--ice);text-decoration:none}
 #starMap:active{cursor:grabbing}
 .gate-head{position:absolute;top:24px;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
 .gate-head .kicker{font-size:10px;letter-spacing:.32em;color:var(--ice)}
-.gate-head h2{font-size:clamp(26px,5vw,40px);margin:6px 0 6px;letter-spacing:.16em;font-weight:700;
+.gate-head h2{font-family:var(--font-serif);font-size:clamp(28px,5vw,42px);margin:6px 0 6px;letter-spacing:.18em;font-weight:500;
   background:linear-gradient(120deg,#fff,var(--ice) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate-head p{margin:0;color:var(--dim);font-size:12px;letter-spacing:.04em}
-.gate-legend{position:absolute;top:132px;left:0;right:0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.gate-legend{position:absolute;top:148px;left:0;right:0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;z-index:2;pointer-events:none}
 .gate-legend span{font-size:11px;color:var(--dim);display:inline-flex;align-items:center;gap:5px}
 .gate-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 8px currentColor}
 .star-tip{position:absolute;z-index:3;pointer-events:none;font-size:12px;color:var(--gold);
@@ -263,7 +294,7 @@ a{color:var(--ice);text-decoration:none}
   .archive-fab{padding:8px 11px;font-size:11px}
   .chest{right:12px;top:96px}
   .gate-head{top:14px}
-  .gate-legend{top:114px;gap:8px;font-size:10px}
+  .gate-legend{top:126px;gap:8px;font-size:10px}
   .gate-panel{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
   .send{padding:0 13px}
 }
@@ -290,8 +321,10 @@ a{color:var(--ice);text-decoration:none}
 <div class="shower-note" id="showerNote" role="status">✦ 整点流星雨 · 抬头看一眼</div>
 
 <main class="stream" id="stream">
-  <div class="sky-word"><b>此刻，抬头看天</b><span>一段文字划过夜空，十分钟后安静消散</span></div>
+  <div class="sky-word"><b>此刻，抬头看天</b><span>一段文字划过夜空，十分钟后安静消散</span><em>轻触或掠过夜空里的文字，展开那一段对话</em></div>
 </main>
+
+<div class="fly-pop" id="flyPop" role="dialog" aria-label="这一段对话"></div>
 
 <div class="latest-bar" id="latestBar" role="button" tabindex="0" title="展开星录细读"><b id="latestStar"></b><span id="latestText"></span></div>
 
@@ -610,6 +643,7 @@ const Sky = (function(){
   const cv=document.getElementById("sky"), ctx=cv.getContext("2d");
   let W=0,H=0,dpr=1,stars=[],shooting=[],ambient=[],rain=[],snow=[],ripples=[],fly=[],milky=null,last=0,nextAmbient=0;
   let moon=null, dawn=0, galaxy=0, duskT=0, dimT=0;
+  const FLY_FONT='500 16px "Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif';
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);
@@ -671,17 +705,40 @@ const Sky = (function(){
     ripples.push({x:W*(.28+Math.random()*.44),y:H*(.18+Math.random()*.34),r:8,life:0,max:1.15,color:color||"#9fd4ff"});
     if(ripples.length>12)ripples.shift();
   }
-  /* 文字沿流星轨迹划过夜空 */
-  function flyText(text,color,st){
+  /* 文字沿流星轨迹划过夜空，可被悬停定格或轻触展开 */
+  function flyText(id,s,text,color,st){
     if(!text||reduce)return;
     if(fly.length>9)fly.shift();
     const fromLeft=Math.random()<.35;
     const ang=(fromLeft?0.55:2.45)+(st?st.ang:0)+(Math.random()-.5)*.14;
     const sp=(st?st.sp:1)*(78+Math.random()*34);
-    const x=fromLeft?W*(.04+Math.random()*.2):W*(.78+Math.random()*.2);
-    const y=H*(.14+Math.random()*.42);
-    fly.push({text:text.slice(0,56),x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
-      life:0,max:6.4+Math.random()*1.4,color:color||"#bfe4ff",tilt:Math.atan2(Math.sin(ang),Math.cos(ang))*.085});
+    const x=fromLeft?W*(.04+Math.random()*.2):W*(.66+Math.random()*.16);
+    let y=H*(.14+Math.random()*.42);
+    for(let k=0;k<8;k++){
+      if(!fly.some(f=>Math.abs(f.y-y)<44))break;
+      y=H*(.14+Math.random()*.44);
+    }
+    const label=text.slice(0,56);
+    ctx.save(); ctx.font=FLY_FONT;
+    const w=ctx.measureText(label).width;
+    ctx.restore();
+    fly.push({id,s:s||"",text:label,w,x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+      life:0,max:7.2+Math.random()*1.4,color:color||"#bfe4ff",
+      tilt:Math.atan2(Math.sin(ang),Math.cos(ang))*.085,hold:false});
+  }
+  function hitFly(px,py){
+    let best=null,bd=Infinity;
+    for(const f of fly){
+      const w=f.w||f.text.length*16;
+      if(px>=f.x-10&&px<=f.x+w+10&&py>=f.y-32&&py<=f.y+12){
+        const d=Math.abs(py-(f.y-8));
+        if(d<bd){bd=d;best=f;}
+      }
+    }
+    return best;
+  }
+  function holdFly(id,on){
+    for(const f of fly) if(f.id===id) f.hold=on!==false;
   }
   /* 十分钟散场：夜色轻轻暗一次；尾声渐暗 */
   function dusk(){ duskT=2.6; }
@@ -750,17 +807,28 @@ const Sky = (function(){
       ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(m.x,m.y,m.big?14:8,0,6.283); ctx.fill();
     }
     for(let i=fly.length-1;i>=0;i--){
-      const f=fly[i]; f.life+=dt;
-      f.x+=f.vx*dt; f.y+=f.vy*dt;
+      const f=fly[i];
+      if(!f.hold){ f.life+=dt; f.x+=f.vx*dt; f.y+=f.vy*dt; }
       const p=f.life/f.max;
       if(p>=1||f.x<-420||f.x>W+420||f.y>H+80){fly.splice(i,1);continue;}
-      const a=Math.min(1,p*5,(1-p)*2.6)*.62;
+      const a=Math.min(1,p*5,(1-p)*2.6)*(f.hold?0.96:0.68);
       ctx.save();
       ctx.translate(f.x,f.y); ctx.rotate(f.tilt);
-      ctx.font="500 15px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
-      ctx.shadowColor=hexA(f.color,.55); ctx.shadowBlur=12;
-      ctx.fillStyle=hexA("#eef5ff",a);
+      ctx.font=FLY_FONT;
+      ctx.shadowColor=hexA(f.color,f.hold?0.9:0.55); ctx.shadowBlur=f.hold?18:12;
+      ctx.fillStyle=hexA("#f3f7ff",a);
       ctx.fillText(f.text,0,0);
+      if(f.s){
+        ctx.font='11px '+FLY_FONT;
+        ctx.fillStyle=hexA(f.color,a*.82);
+        ctx.fillText("✦ "+f.s,0,-20);
+      }
+      if(f.hold){
+        ctx.shadowBlur=0;
+        ctx.strokeStyle=hexA(f.color,a*.6);
+        ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(f.w,5);ctx.stroke();
+      }
       ctx.restore();
     }
     for(let i=rain.length-1;i>=0;i--){
@@ -827,7 +895,7 @@ const Sky = (function(){
   }
   window.addEventListener("resize",resize);
   resize(); requestAnimationFrame(draw);
-  return {meteor,rainBurst,shower,pulse,fx,flyText,dusk,dim};
+  return {meteor,rainBurst,shower,pulse,fx,flyText,hitFly,holdFly,dusk,dim};
 })();
 
 /* ============ 应用逻辑 ============ */
@@ -939,6 +1007,7 @@ function sendEcho(id){
   SFX.resonate();
   Sky.pulse(styleOf(messages.get(id).s,messages.get(id).r).c);
   updateEchoes();
+  if(flyPopId===id)renderFlyPop(id);
 }
 
 /* 正在斟酌一句话：只广播状态，不传任何文字内容 */
@@ -1334,6 +1403,7 @@ function initGate(){
 let archiveOpen=false, chestOpen=false;
 function setArchive(open){
   archiveOpen=!!open;
+  if(archiveOpen)hideFlyPop();
   $("archive").classList.toggle("open",archiveOpen);
   $("archiveToggle").setAttribute("aria-expanded",String(archiveOpen));
   $("latestBar").classList.toggle("show",!archiveOpen&&!!$("latestStar").textContent);
@@ -1421,6 +1491,7 @@ function tick(){
   updateTyping();
   checkShower();
   render();
+  if(flyPopId&&!messages.has(flyPopId))hideFlyPop();
 }
 function receive(raw,topic){
   let d;
@@ -1484,7 +1555,7 @@ function receive(raw,topic){
   const st=styleOf(m.s,r);
   Sky.meteor(true,st.c,st);
   if(now-ts<4000){
-    Sky.flyText(text,st.c,st);
+    Sky.flyText(m.id,m.s,text,st.c,st);
     SFX.shoot();
     checkEaster(text);
   }
@@ -1529,6 +1600,66 @@ function clearReply(){
   render();
 }
 
+/* 轻触 / 掠过划过夜空的文字：展开这一段对话 */
+let flyHoldId="", flyPopId="", flyHideTimer=null;
+function releaseHold(){
+  if(flyHoldId){ Sky.holdFly(flyHoldId,false); flyHoldId=""; }
+}
+function hideFlyPop(){
+  clearTimeout(flyHideTimer);
+  releaseHold();
+  flyPopId="";
+  $("sky").style.cursor="default";
+  $("flyPop").classList.remove("open");
+}
+function scheduleHideFlyPop(){
+  clearTimeout(flyHideTimer);
+  flyHideTimer=setTimeout(hideFlyPop,240);
+}
+function renderFlyPop(id){
+  const m=messages.get(id); if(!m)return;
+  const now=Date.now(), st=styleOf(m.s,m.r);
+  const rains=[...messages.values()].filter(x=>x.r===id&&now-x.ts<TTL).sort((a,b)=>a.ts-b.ts);
+  const pop=$("flyPop");
+  pop.style.setProperty("--c",st.c);
+  pop.innerHTML=
+    '<div class="fp-head"><span class="fp-star">✦ '+esc(m.s)+'</span><span>'+st.tag+'</span>'+
+    '<span class="fp-meta">'+timeStr(m.ts)+' · '+leftStr(Math.max(0,TTL-(now-m.ts)))+'</span></div>'+
+    '<div class="fp-body"><p class="fp-text">'+esc(m.t)+'</p>'+
+    (rains.length?'<div class="fp-rains">'+rains.map(r=>
+      '<div class="fp-rain"><b>✦ '+esc(r.s)+'</b> '+esc(r.t)+'<time>'+timeStr(r.ts)+'</time></div>').join("")+'</div>':'')+
+    '</div>'+
+    '<div class="fp-foot">'+
+    '<button class="rain-now" type="button" data-fp="rain">🌧 成雨</button>'+
+    '<button type="button" data-fp="echo">✧ '+(echoes.get(id)?.size?'共鸣 '+echoes.get(id).size:'共鸣')+'</button>'+
+    '<button type="button" data-fp="film">📷 底片</button>'+
+    '<span class="fp-spacer"></span>'+
+    '<button type="button" data-fp="archive">星录细读 →</button>'+
+    '</div>';
+}
+function showFlyPop(id,px,py){
+  const m=messages.get(id); if(!m)return;
+  if(flyPopId!==id){ renderFlyPop(id); flyPopId=id; }
+  releaseHold();
+  Sky.holdFly(id,true); flyHoldId=id;
+  $("sky").style.cursor="pointer";
+  const pop=$("flyPop");
+  pop.classList.add("open");
+  const pw=pop.offsetWidth, ph=pop.offsetHeight;
+  const left=Math.max(12,Math.min(window.innerWidth-pw-12,px-24));
+  const top=Math.max(74,Math.min(window.innerHeight-168-ph,py+20));
+  pop.style.left=left+"px"; pop.style.top=top+"px";
+}
+function focusInArchive(id){
+  setArchive(true);
+  const safe=(window.CSS&&CSS.escape)?CSS.escape(id):id.replace(/["\\]/g,"");
+  const el=$("list").querySelector('.meteor[data-id="'+safe+'"]');
+  if(!el)return;
+  $("list").querySelectorAll(".meteor.focus").forEach(x=>x.classList.remove("focus"));
+  el.classList.add("focus");
+  el.scrollIntoView({block:"center",behavior:"smooth"});
+}
+
 /* 启动 */
 initGate();
 checkShower();
@@ -1545,6 +1676,28 @@ $("list").addEventListener("click",e=>{
   const ec=e.target.closest("[data-echo]"); if(ec){sendEcho(ec.dataset.echo);return;}
   const b=e.target.closest("[data-rain]"); if(!b)return;
   if(replyTo===b.dataset.rain)clearReply(); else setReply(b.dataset.rain);
+});
+$("sky").addEventListener("pointermove",e=>{
+  if(!$("gate").hidden){scheduleHideFlyPop();return;}
+  const f=Sky.hitFly(e.clientX,e.clientY);
+  if(f)showFlyPop(f.id,e.clientX,e.clientY);
+  else if(flyPopId)scheduleHideFlyPop();
+});
+$("sky").addEventListener("pointerleave",scheduleHideFlyPop);
+$("sky").addEventListener("click",e=>{
+  if(!$("gate").hidden)return;
+  const f=Sky.hitFly(e.clientX,e.clientY);
+  if(f){ hideFlyPop(); focusInArchive(f.id); }
+});
+$("flyPop").addEventListener("pointerenter",()=>clearTimeout(flyHideTimer));
+$("flyPop").addEventListener("pointerleave",scheduleHideFlyPop);
+$("flyPop").addEventListener("click",e=>{
+  const b=e.target.closest("[data-fp]"); if(!b||!flyPopId)return;
+  const id=flyPopId, act=b.dataset.fp;
+  if(act==="rain"){ hideFlyPop(); setReply(id); setArchive(true); }
+  else if(act==="echo"){ sendEcho(id); }
+  else if(act==="film"){ downloadFilm(id); }
+  else if(act==="archive"){ hideFlyPop(); focusInArchive(id); }
 });
 window.addEventListener("pagehide",()=>{
   clearInterval(beatTimer);
@@ -1574,7 +1727,7 @@ document.addEventListener("keydown",e=>{
   if(!$("gate").hidden)return;
   if(e.key==="l"||e.key==="L")setArchive(!archiveOpen);
   else if(e.key==="c"||e.key==="C")setChest(!chestOpen);
-  else if(e.key==="Escape"){setArchive(false);setChest(false);}
+  else if(e.key==="Escape"){setArchive(false);setChest(false);hideFlyPop();}
 });
 $("msg").addEventListener("input",e=>{
   $("charCount").textContent=e.target.value.length+" / 280";
