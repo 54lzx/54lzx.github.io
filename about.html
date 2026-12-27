@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于与联系 · 夏虫语冰</title>
+<meta name="description" content="Makihaibara 的自我介绍、技能方向与联系方式。">
+<link rel="canonical" href="https://54lzx.github.io/about.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="夏虫语冰">
+<meta property="og:title" content="关于与联系 · 夏虫语冰">
+<meta property="og:description" content="自我介绍、技能方向与联系方式。">
+<meta property="og:url" content="https://54lzx.github.io/about.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/winter.css">
+</head>
+<body>
+<div class="page">
+<div class="progress" id="progress"></div>
+<div class="frost-line"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">M</span><span>夏虫语冰</span></a>
+    <nav class="nav-links">
+      <a href="./">首页</a>
+      <a class="active" href="about.html">关于</a>
+      <a href="works.html">作品</a>
+      <a href="research/">研究</a>
+      <a href="lcds/">专题</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="snowBtn" title="切换落雪" aria-label="切换落雪强度">❄<span class="snow-label">大雪</span></button>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="page-hero">
+    <div class="eyebrow"><span class="dot"></span>About &amp; Contact</div>
+    <h1>关于 <span class="grad" id="heroName"></span></h1>
+    <p class="lead" id="intro"></p>
+    <a class="back" href="./">← 返回首页</a>
+  </div>
+
+  <section class="block about-grid">
+    <div>
+      <div class="sec-head"><h2><span class="flake">❄</span>自我介绍</h2></div>
+      <p id="aboutText"></p>
+      <div class="note">本站按内容分成四个入口：<a class="inline-link" href="works.html">日常作品</a> · <a class="inline-link" href="research/">研究栏目</a> · <a class="inline-link" href="lcds/">LCDS 独立专题</a> · <a class="inline-link" href="about.html#contact">联系我</a>。所有页面由 AI 协助编写，托管在 GitHub Pages。</div>
+    </div>
+    <div>
+      <div class="sec-head"><h2><span class="flake">❄</span>技能标签</h2></div>
+      <div class="tags" id="skills"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="sec-head"><div><h2><span class="flake">❄</span>联系我</h2><p>欢迎来信、提 issue 或一起做点东西</p></div></div>
+    <div class="links" id="contactLinks"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span id="footerLeft"></span>
+  <span>用 AI 编写 · 静态托管 · 无追踪 · <span class="wish">冬安 ❄</span></span>
+</footer>
+<button id="toTop" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
+</div>
+
+<script src="assets/site.js"></script>
+<script src="assets/winter.js"></script>
+<script>
+(function(){
+  const $ = Winter.$, esc = Winter.esc;
+  $("heroName").textContent = SITE.name;
+  $("intro").textContent = SITE.intro;
+  $("aboutText").textContent = SITE.about;
+  $("skills").innerHTML = SITE.skills.map(s => '<span class="tag">' + esc(s) + '</span>').join("");
+  $("footerLeft").textContent = "© " + new Date().getFullYear() + " " + SITE.name + " · " + SITE.project + " · " + SITE.domain;
+
+  const mail = '<span class="mail-row"><a class="link" href="mailto:' + esc(SITE.email) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>' + esc(SITE.email) + '</a>' +
+    '<button class="copy-btn" id="copyMail" type="button" title="复制邮箱" aria-label="复制邮箱" data-mail="' + esc(SITE.email) + '">复制</button></span>';
+  const gh = SITE.github ? '<a class="link" href="' + esc(SITE.github) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>' : '';
+  $("contactLinks").innerHTML = mail + gh;
+  Winter.bindCopy();
+})();
+</script>
+</body>
+</html>
