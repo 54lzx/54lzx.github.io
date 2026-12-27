@@ -13,7 +13,9 @@
 <meta property="og:title" content="研究 · 夏虫语冰">
 <meta property="og:description" content="数学与物理可视化实验、AI 应用探索与研究笔记。">
 <meta property="og:url" content="https://54lzx.github.io/research/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://54lzx.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://54lzx.github.io/og-card.png">
 <link rel="stylesheet" href="../assets/winter.css">
 <style>
   .card .top{display:flex;align-items:center;gap:12px}
@@ -21,6 +23,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">跳到主要内容</a>
 <div class="page">
 <div class="progress" id="progress"></div>
 <div class="frost-line"></div>
@@ -38,9 +41,7 @@
     </nav>
     <div class="tools">
       <button class="icon-btn" id="snowBtn" title="切换落雪" aria-label="切换落雪强度">❄<span class="snow-label">大雪</span></button>
-      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"></button>
     </div>
   </div>
 </header>
@@ -75,13 +76,14 @@
 </main>
 
 <footer class="wrap">
-  <span>© <span id="year"></span> Makihaibara · 夏虫语冰 · 54lzx.github.io</span>
-  <span>用 AI 编写 · 静态托管 · 无追踪 · <span class="wish">冬安 ❄</span></span>
+  <span id="footerLeft"></span>
+  <span>用 AI 编写 · 静态托管 · 无追踪 · <a class="inline-link" href="../sitemap.xml">站点地图</a> · <span class="wish">冬安 ❄</span></span>
 </footer>
 <button id="toTop" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 </div>
 
+<script src="../assets/site.js"></script>
 <script src="../assets/winter.js"></script>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>document.getElementById("footerLeft").textContent = "© " + new Date().getFullYear() + " " + SITE.name + " · " + SITE.project + " · " + SITE.domain;</script>
 </body>
 </html>
