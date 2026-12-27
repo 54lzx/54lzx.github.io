@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星历 · 站点更新日志 · 夏虫语冰</title>
+<meta name="description" content="记录「夏虫语冰」个人站从建立到流星之声、全站巡视优化的重要节点。">
+<link rel="canonical" href="https://54lzx.github.io/journal.html">
+<meta property="og:title" content="星历 · 站点更新日志 · 夏虫语冰">
+<meta property="og:description" content="记录「夏虫语冰」个人站从建立到流星之声、全站巡视优化的重要节点。">
+<meta property="og:url" content="https://54lzx.github.io/journal.html">
+<meta property="og:image" content="https://54lzx.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://54lzx.github.io/og-card.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/winter.css">
+<style>
+  .timeline{border-left:2px solid var(--border);padding-left:22px;margin:22px 0}
+  .entry{position:relative;padding:0 0 28px}
+  .entry::before{content:"✦";position:absolute;left:-31px;top:1px;width:18px;height:18px;display:grid;place-items:center;font-size:11px;color:var(--accent);background:var(--bg);border:1px solid var(--border);border-radius:50%}
+  .entry time{font-family:var(--font-mono,monospace);font-size:12px;color:var(--accent)}
+  .entry h3{font-size:16px;margin:4px 0 7px}
+  .entry p{font-size:13.5px;color:var(--muted);line-height:1.75;margin:0}
+  .entry ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.8}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="page">
+<div class="progress" id="progress"></div>
+<div class="frost-line"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">M</span><span>夏虫语冰</span></a>
+    <nav class="nav-links">
+      <a href="./">首页</a><a href="about.html">关于</a><a href="works.html">作品</a><a href="research/">研究</a><a href="lcds/">专题</a><a href="search.html">搜索</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="snowBtn" title="切换落雪" aria-label="切换落雪强度">❄<span class="snow-label">大雪</span></button>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <section class="block">
+    <div class="eyebrow">CHRONICLE</div>
+    <h1>星历 · 站点更新日志</h1>
+    <p class="lead">一座慢慢长出来的个人站。这里记下每一次让它更像样一点的改动。</p>
+    <div class="timeline">
+      <div class="entry"><time>2026 · 冬</time><h3>全站巡视与结构整理</h3>
+        <p>补齐分享卡片与 SEO 元数据、全站搜索、星历；修复两处移动端横向溢出；BA 资料站改用可抓取的真实链接，并为重图页加懒加载。所有高清图片与 PDF 完整保留。</p></div>
+      <div class="entry"><time>2026 · 冬</time><h3>「流星之声」成熟化</h3>
+        <ul><li>发送回执与断线暂存补发</li><li>「我的星笺」本机留念与长图导出</li><li>「隐去此星」本地静音</li><li>星图双指缩放、首次引导与后台省电</li></ul></div>
+      <div class="entry"><time>2026 · 冬</time><h3>飞字可交互与字体优化</h3>
+        <p>飞过夜空的文字可悬停定格、展开相关对话，点击定位星录；正文与标题改衬线，数字改等宽。</p></div>
+      <div class="entry"><time>2026 · 冬</time><h3>「流星之声」2.0 大改</h3>
+        <p>269 星名星图认领、天空为主 + 星录抽屉 + 观星匣、文字飞过夜空、十分钟散场仪式、观星者与共鸣。</p></div>
+      <div class="entry"><time>2026 · 冬</time><h3>「流星之声」上线</h3>
+        <p>一段文字就是一颗流星，所有人可见，十分钟散场；公共 MQTT 频道实时收发，对话内容不写进仓库。</p></div>
+      <div class="entry"><time>2026 · 冬</time><h3>冬季主题与站点拆页</h3>
+        <p>门厅、关于、作品、研究分栏；共享落雪、明暗主题、快捷键、404、站点地图与分享图。</p></div>
+      <div class="entry"><time>2026 · 冬</time><h3>夏虫语冰 · 启程</h3>
+        <p>GitHub Pages 用户站 <code>54lzx/54lzx.github.io</code> 建立，零成本静态托管。</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span id="footerLeft"></span>
+  <span>用 AI 编写 · 静态托管 · 无追踪 · <a class="inline-link" href="search.html">全站搜索</a> · <a class="inline-link" href="sitemap.xml">站点地图</a> · <span class="wish">冬安 ❄</span></span>
+</footer>
+<button id="toTop" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
+</div>
+<script src="assets/winter.js"></script>
+<script>document.getElementById("footerLeft").textContent="© "+new Date().getFullYear()+" Makihaibara · 夏虫语冰 · 54lzx.github.io";</script>
+</body>
+</html>
