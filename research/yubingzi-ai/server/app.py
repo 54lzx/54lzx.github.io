@@ -24,7 +24,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 APP_NAME = "语冰子"
-APP_VERSION = "1.5.0"
+APP_VERSION = "1.6.0"
 # 可选主题色（与前端 css/themes.css + js/app.js 中的清单保持一致）
 THEMES = [
     "indigo", "blue", "sky", "violet", "purple", "rose", "green", "amber", "slate",
@@ -539,6 +539,15 @@ def remove_conversation(conv_id: str) -> dict:
         raise HTTPException(404, "会话不存在")
     db.delete_conversation(conv_id)
     return {"ok": True}
+
+
+@app.get("/api/search")
+def search_conversations(q: str = "", limit: int = 30) -> dict:
+    """全文搜索：会话标题 + 全部消息内容，返回带命中摘要和定位消息 ID 的会话结果。"""
+    query = re.sub(r"\s+", " ", q or "").strip()[:80]
+    if not query:
+        return {"query": "", "results": []}
+    return {"query": query, "results": db.search_conversations(query, limit)}
 
 
 # -------------------------------------------------------------------- chat

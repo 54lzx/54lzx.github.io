@@ -1,8 +1,9 @@
-"""SQLite 持久层：设置、会话、消息、自定义插件。"""
+"""SQLite 持久层：设置、会话、消息、自定义插件、提示词模板。"""
 from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -235,6 +236,86 @@ def delete_conversation(conv_id: str) -> None:
     with get_db() as db:
         db.execute("DELETE FROM messages WHERE conversation_id = ?", (conv_id,))
         db.execute("DELETE FROM conversations WHERE id = ?", (conv_id,))
+
+
+# ----------------------------------------------------------- full-text search
+
+
+def snippet_for(text: str, query: str, radius: int = 44) -> str:
+    """把命中位置前后的内容压成一行摘要（折叠空白，两端按需加省略号）。"""
+    flat = re.sub(r"\s+", " ", text or "").strip()
+    needle = (query or "").strip().lower()
+    idx = flat.lower().find(needle) if needle else -1
+    if idx < 0:
+        cut = radius * 2
+        return flat[:cut] + ("…" if len(flat) > cut else "")
+    start = max(0, idx - radius)
+    end = min(len(flat), idx + len(needle) + radius)
+    return ("…" if start > 0 else "") + flat[start:end] + ("…" if end < len(flat) else "")
+
+
+def search_conversations(query: str, limit: int = 30) -> list[dict]:
+    """同时搜会话标题与消息正文（英文不区分大小写），返回会话级命中结果。
+
+    关键词里的 % 和 _ 按字面量处理，不当 SQL 通配符。
+    """
+    q = re.sub(r"\s+", " ", query or "").strip()
+    if not q:
+        return []
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError):
+        limit = 30
+    limit = max(1, min(limit, 100))
+    needle = q.lower()
+    escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    pattern = f"%{escaped}%"
+    with get_db() as db:
+        convs = db.execute(
+            "SELECT id, title, provider, model, created_at, updated_at FROM conversations"
+        ).fetchall()
+        msg_rows = db.execute(
+            "SELECT id, conversation_id, role, content FROM messages "
+            "WHERE content LIKE ? ESCAPE '\\' ORDER BY created_at ASC, rowid ASC",
+            (pattern,),
+        ).fetchall()
+        counts = {
+            r["conversation_id"]: r["n"]
+            for r in db.execute(
+                "SELECT conversation_id, COUNT(*) AS n FROM messages GROUP BY conversation_id"
+            ).fetchall()
+        }
+    hits: dict[str, list] = {}
+    for m in msg_rows:
+        # SQLite LIKE 仅对 ASCII 不区分大小写，这里用 Python lower 再核对，确保与摘要一致
+        if needle in (m["content"] or "").lower():
+            hits.setdefault(m["conversation_id"], []).append(m)
+    results: list[dict] = []
+    for c in convs:
+        title = c["title"] or "新对话"
+        title_match = needle in title.lower()
+        conv_hits = hits.get(c["id"], [])
+        if not title_match and not conv_hits:
+            continue
+        first = conv_hits[0] if conv_hits else None
+        results.append(
+            {
+                "id": c["id"],
+                "title": title,
+                "provider": c["provider"] or "",
+                "model": c["model"] or "",
+                "created_at": c["created_at"],
+                "updated_at": c["updated_at"],
+                "message_count": int(counts.get(c["id"], 0)),
+                "title_match": title_match,
+                "match_count": len(conv_hits),
+                "message_id": first["id"] if first else None,
+                "role": first["role"] if first else None,
+                "snippet": snippet_for(first["content"], q) if first else "",
+            }
+        )
+    results.sort(key=lambda r: (r["updated_at"] or 0, r["match_count"]), reverse=True)
+    return results[:limit]
 
 
 # ---------------------------------------------------------------- messages

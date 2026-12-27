@@ -104,6 +104,11 @@
       stats: null,
       conversations: [],
       convQuery: "",
+      searchResults: null,
+      // v1.6 全文搜索结果：null=未返回，数组=已返回（[] 为空结果）
+      searchLoading: false,
+      searchFailed: false,
+      searchSeq: 0,
       currentId: null,
       currentTitle: "新对话",
       messages: [],
@@ -534,6 +539,116 @@
         return hay.indexOf(q) !== -1;
       });
     }
+    const SEARCH_DEBOUNCE_MS = 220;
+    let searchTimer = null;
+    function resetSearchState() {
+      state.searchResults = null;
+      state.searchLoading = false;
+      state.searchFailed = false;
+      state.searchSeq = (state.searchSeq || 0) + 1;
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+    }
+    function runConversationSearch() {
+      return __async(this, null, function* () {
+        searchTimer = null;
+        const q = (state.convQuery || "").trim();
+        if (!q) return;
+        const seq = (state.searchSeq || 0) + 1;
+        state.searchSeq = seq;
+        try {
+          const data = yield api("/search?q=" + encodeURIComponent(q));
+          if (seq !== state.searchSeq) return;
+          state.searchResults = Array.isArray(data && data.results) ? data.results : [];
+          state.searchFailed = false;
+        } catch (err) {
+          if (seq !== state.searchSeq) return;
+          state.searchResults = null;
+          state.searchFailed = true;
+        }
+        state.searchLoading = false;
+        renderConvList();
+      });
+    }
+    function scheduleConversationSearch() {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
+      const q = (state.convQuery || "").trim();
+      if (!q) {
+        resetSearchState();
+        renderConvList();
+        return;
+      }
+      state.searchResults = null;
+      state.searchFailed = false;
+      state.searchLoading = true;
+      state.searchSeq = (state.searchSeq || 0) + 1;
+      renderConvList();
+      searchTimer = setTimeout(runConversationSearch, SEARCH_DEBOUNCE_MS);
+    }
+    function highlightMatch(text, query) {
+      const src = String(text == null ? "" : text);
+      const needle = String(query || "").toLowerCase();
+      if (!needle) return esc(src);
+      const lower = src.toLowerCase();
+      if (lower.length !== src.length) return esc(src);
+      let out = "";
+      let from = 0;
+      let at = lower.indexOf(needle, from);
+      while (at !== -1) {
+        out += esc(src.slice(from, at)) + "<mark>" + esc(src.slice(at, at + needle.length)) + "</mark>";
+        from = at + needle.length;
+        at = lower.indexOf(needle, from);
+      }
+      return out + esc(src.slice(from));
+    }
+    function appendSearchMeta(text) {
+      const meta = div("search-meta");
+      meta.textContent = text;
+      el.convList.appendChild(meta);
+    }
+    function appendGroupedConvs(list) {
+      groupConversations(list).forEach((g) => {
+        const label = div("conv-group-label");
+        label.textContent = g.label;
+        el.convList.appendChild(label);
+        g.items.forEach((c) => el.convList.appendChild(convItem(c)));
+      });
+    }
+    function searchResultItem(r, live, q) {
+      const item = div("conv-item search-item" + (r.id === state.currentId ? " active" : ""));
+      item.dataset.id = r.id;
+      if (r.message_id) item.dataset.locate = r.message_id;
+      const title = div("conv-title");
+      const text = span("search-title-text");
+      text.innerHTML = highlightMatch(live.title || r.title || "新对话", q);
+      title.appendChild(text);
+      const count = Number(r.match_count) || 0;
+      if (count > 0) title.appendChild(span("search-badge", count + " 处命中"));
+      const snippet = div("conv-snippet");
+      if (r.snippet) snippet.innerHTML = highlightMatch(r.snippet, q);
+      else snippet.textContent = "仅标题匹配";
+      item.append(title, snippet);
+      item.title = "点击打开对话并定位到命中的消息";
+      return item;
+    }
+    function renderSearchResults(q, results) {
+      const items = [];
+      results.forEach((r) => {
+        const live = state.conversations.find((c) => c.id === r.id);
+        if (live) items.push({ r, live });
+      });
+      if (!items.length) {
+        el.convList.innerHTML = '<div class="conv-empty"><svg class="i"><use href="#i-search"/></svg>没有找到包含「' + esc(q) + "」的对话<br>试试更短的关键词</div>";
+        return;
+      }
+      appendSearchMeta("找到 " + items.length + " 个相关对话 · 点击定位");
+      items.forEach((x) => el.convList.appendChild(searchResultItem(x.r, x.live, q)));
+    }
     function renderConvList() {
       if (!el.convList) return;
       el.convList.innerHTML = "";
@@ -541,17 +656,26 @@
         el.convList.innerHTML = '<div class="conv-empty"><svg class="i"><use href="#i-message"/></svg>还没有对话记录<br>点击上方按钮开始第一次聊天</div>';
         return;
       }
+      if ((state.convQuery || "").trim()) {
+        if (Array.isArray(state.searchResults)) {
+          renderSearchResults(state.convQuery.trim(), state.searchResults);
+          return;
+        }
+        const local = filteredConversations();
+        if (!local.length) {
+          el.convList.innerHTML = '<div class="conv-empty"><svg class="i"><use href="#i-search"/></svg>' + (state.searchLoading ? "正在搜索全部对话内容…" : "没有匹配「" + esc(state.convQuery) + "」的对话<br>换个关键词试试") + "</div>";
+          return;
+        }
+        if (state.searchLoading) appendSearchMeta("正在搜索全部对话内容…");
+        appendGroupedConvs(local);
+        return;
+      }
       const list = filteredConversations();
       if (!list.length) {
         el.convList.innerHTML = '<div class="conv-empty"><svg class="i"><use href="#i-search"/></svg>没有匹配「' + esc(state.convQuery) + "」的对话<br>换个关键词试试</div>";
         return;
       }
-      groupConversations(list).forEach((g) => {
-        const label = div("conv-group-label");
-        label.textContent = g.label;
-        el.convList.appendChild(label);
-        g.items.forEach((c) => el.convList.appendChild(convItem(c)));
-      });
+      appendGroupedConvs(list);
     }
     function fmtNum(n) {
       n = Number(n) || 0;
@@ -863,6 +987,29 @@
           refreshConversations();
         }
       });
+    }
+    function locateMessage(msgId) {
+      if (!msgId || !el.messages) return;
+      const safe = window.CSS && CSS.escape ? CSS.escape(msgId) : String(msgId).replace(/["\\]/g, "\\$&");
+      const node = el.messages.querySelector('.msg[data-id="' + safe + '"]');
+      if (!node) {
+        toast("这条消息可能已被编辑或删除", "info", 1800);
+        return;
+      }
+      setTimeout(() => {
+        try {
+          node.scrollIntoView({ block: "center", behavior: "smooth" });
+        } catch (e) {
+          try {
+            node.scrollIntoView();
+          } catch (e2) {
+          }
+        }
+        node.classList.remove("msg-locate");
+        void node.offsetWidth;
+        node.classList.add("msg-locate");
+        setTimeout(() => node.classList.remove("msg-locate"), 2600);
+      }, 80);
     }
     function pluginById(id) {
       return state.plugins.find((p) => p.id === id) || null;
@@ -2358,7 +2505,7 @@
         el.convSearch.addEventListener("input", () => {
           state.convQuery = el.convSearch.value || "";
           if (el.convSearchWrap) el.convSearchWrap.classList.toggle("has-value", !!state.convQuery);
-          renderConvList();
+          scheduleConversationSearch();
         });
         el.convSearch.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
@@ -2366,6 +2513,7 @@
             el.convSearch.value = "";
             state.convQuery = "";
             if (el.convSearchWrap) el.convSearchWrap.classList.remove("has-value");
+            resetSearchState();
             renderConvList();
             el.convSearch.blur();
           }
@@ -2377,6 +2525,7 @@
           el.convSearch.value = "";
           state.convQuery = "";
           if (el.convSearchWrap) el.convSearchWrap.classList.remove("has-value");
+          resetSearchState();
           renderConvList();
           el.convSearch.focus();
         });
@@ -2486,7 +2635,12 @@
           return;
         }
         if (state.streaming) return;
-        openConversation(conv.id);
+        const locate = item.dataset.locate || "";
+        if (locate) {
+          openConversation(conv.id).then(() => locateMessage(locate));
+        } else {
+          openConversation(conv.id);
+        }
       });
       el.modelBtn.addEventListener("click", (e) => {
         e.stopPropagation();

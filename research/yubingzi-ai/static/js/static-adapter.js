@@ -353,6 +353,48 @@
     });
   }
 
+  // ------------------------------------------------------------ 全文搜索（v1.6）
+  function flatText(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+  function searchSnippet(text, q) {
+    var flat = flatText(text);
+    var needle = String(q || '').toLowerCase();
+    var idx = needle ? flat.toLowerCase().indexOf(needle) : -1;
+    if (idx < 0) return flat.slice(0, 88) + (flat.length > 88 ? '…' : '');
+    var start = Math.max(0, idx - 44);
+    var end = Math.min(flat.length, idx + needle.length + 44);
+    return (start > 0 ? '…' : '') + flat.slice(start, end) + (end < flat.length ? '…' : '');
+  }
+  function searchLocal(rawQ) {
+    var q = flatText(rawQ);
+    if (!q) return { query: '', results: [] };
+    var needle = q.toLowerCase();
+    var results = [];
+    for (var i = 0; i < state.conversations.length; i++) {
+      var c = state.conversations[i];
+      var msgs = state.messages[c.id] || [];
+      var title = c.title || '新对话';
+      var titleMatch = title.toLowerCase().indexOf(needle) !== -1;
+      var hits = [];
+      for (var j = 0; j < msgs.length; j++) {
+        var body = String(msgs[j].content || '');
+        if (body.toLowerCase().indexOf(needle) !== -1) hits.push(msgs[j]);
+      }
+      if (!titleMatch && !hits.length) continue;
+      var first = hits.length ? hits[0] : null;
+      results.push({
+        id: c.id, title: title, provider: c.provider || '', model: c.model || '',
+        created_at: c.created_at, updated_at: c.updated_at || 0,
+        message_count: msgs.length, title_match: titleMatch, match_count: hits.length,
+        message_id: first ? first.id : null, role: first ? first.role : null,
+        snippet: first ? searchSnippet(first.content, q) : ''
+      });
+    }
+    results.sort(function (a, b) { return (b.updated_at || 0) - (a.updated_at || 0); });
+    return { query: q, results: results.slice(0, 30) };
+  }
+
   // ------------------------------------------------------------ 统计
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function dateKey(ts) {
@@ -887,6 +929,18 @@
       return Promise.resolve(detailError(400, '未知的 provider'));
     }
     if (path === 'stats') return Promise.resolve(jsonRes(200, getStats()));
+
+    if (path === 'search') {
+      var sq = '';
+      query.split('&').forEach(function (kv) {
+        var pair = kv.split('=');
+        var key = '';
+        try { key = decodeURIComponent(pair[0] || ''); } catch (e) { key = ''; }
+        if (key !== 'q') return;
+        try { sq = decodeURIComponent((pair[1] || '').replace(/\+/g, ' ')); } catch (e) { sq = ''; }
+      });
+      return Promise.resolve(jsonRes(200, searchLocal(sq.slice(0, 80))));
+    }
 
     if (path === 'plugins') {
       if (method === 'GET') {
