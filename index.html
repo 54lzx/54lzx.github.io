@@ -117,6 +117,11 @@
   .copy-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;font-size:13px;transition:border-color .15s,color .15s}
   .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
   .copy-btn.done{color:#10b981;border-color:#10b981}
+  .featured{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .featured .badge{font-size:11.5px;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-bottom:6px}
+  .featured h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+  .featured p{font-size:14px;color:var(--muted);max-width:560px}
+  .featured .btn{flex:none}
   .mail-row{display:inline-flex;align-items:center;gap:8px}
 
   @media (max-width:760px){
@@ -202,6 +207,18 @@ const SITE = {
     <div class="sec-head"><h2>关于我</h2><p>一点自我介绍</p></div>
     <p id="aboutText"></p>
     <div class="tags" id="skills"></div>
+  </section>
+
+  <section id="lcds" class="reveal">
+    <div class="sec-head"><h2>独立专题</h2><p>单独目录与网址，与日常作品分开</p></div>
+    <div class="featured">
+      <div>
+        <div class="badge">DEDICATED PROJECT</div>
+        <h3>LCDS</h3>
+        <p>独立的大型专题站点，单独占用 lcds/ 目录与直达网址，与日常作品和研究栏目分开归档。</p>
+      </div>
+      <a class="btn btn-primary" href="lcds/">进入 LCDS →</a>
+    </div>
   </section>
 
   <section id="projects" class="reveal">
