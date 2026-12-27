@@ -1,6 +1,6 @@
-# 夏虫语冰 · Makihaibara 个人主页
-# 静态站点托管于 GitHub Pages，无追踪脚本
 User-agent: *
 Allow: /
+Disallow: /404.html
 
 Sitemap: https://54lzx.github.io/sitemap.xml
+# 夏虫语冰 · Makihaibara 个人站
