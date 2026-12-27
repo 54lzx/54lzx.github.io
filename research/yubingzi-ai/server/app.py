@@ -24,7 +24,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 APP_NAME = "语冰子"
-APP_VERSION = "1.6.0"
+APP_VERSION = "1.7.0"
 # 可选主题色（与前端 css/themes.css + js/app.js 中的清单保持一致）
 THEMES = [
     "indigo", "blue", "sky", "violet", "purple", "rose", "green", "amber", "slate",
@@ -405,6 +405,34 @@ class TemplatePatch(BaseModel):
     content: str | None = None
 
 
+class MemoryCreate(BaseModel):
+    content: str
+    tag: str | None = None
+
+
+MEMORY_MAX_COUNT = 50
+MEMORY_MAX_LEN = 500
+# 拼进系统提示词时最多带多少条（从新到旧）
+MEMORY_PROMPT_LIMIT = 30
+
+
+def _memory_prompt_block(memories: list[dict]) -> str:
+    """把长期记忆卡拼成一段系统提示词；没有记忆时返回空字符串。"""
+    lines = []
+    for m in memories[:MEMORY_PROMPT_LIMIT]:
+        text = (m.get("content") or "").strip()
+        if not text:
+            continue
+        tag = (m.get("tag") or "").strip()
+        lines.append(f"- {text}" + (f"（{tag}）" if tag else ""))
+    if not lines:
+        return ""
+    return (
+        "【长期记忆】以下是用户明确希望你记住的信息，回答时自然参考，"
+        "不要刻意复述，也不要声称自己「查到了记录」：\n" + "\n".join(lines)
+    )
+
+
 def _clean_template_fields(name, icon, category, content) -> dict:
     """校验并整理模板字段（创建与编辑共用）。"""
     out: dict = {}
@@ -492,6 +520,35 @@ def delete_template(template_id: str) -> dict:
     return {"ok": True}
 
 
+# ------------------------------------------------------------- memories (v1.7)
+# 长期记忆卡：用户显式要求 AI 记住的信息；每次对话自动拼进系统提示词。
+
+
+@app.get("/api/memories")
+def get_memories() -> dict:
+    return {"memories": db.list_memories()}
+
+
+@app.post("/api/memories")
+def create_memory(body: MemoryCreate) -> dict:
+    content = re.sub(r"\s+", " ", body.content or "").strip()
+    if not content:
+        raise HTTPException(400, "记忆内容不能为空")
+    if len(content) > MEMORY_MAX_LEN:
+        raise HTTPException(400, f"单条记忆最多 {MEMORY_MAX_LEN} 字")
+    if len(db.list_memories()) >= MEMORY_MAX_COUNT:
+        raise HTTPException(400, f"记忆卡最多 {MEMORY_MAX_COUNT} 条，请先删掉一些")
+    tag = re.sub(r"\s+", " ", body.tag or "").strip()[:12]
+    return db.create_memory(content, tag)
+
+
+@app.delete("/api/memories/{memory_id}")
+def remove_memory(memory_id: str) -> dict:
+    if not db.delete_memory(memory_id):
+        raise HTTPException(404, "记忆不存在")
+    return {"ok": True}
+
+
 # ------------------------------------------------------------ conversations
 
 
@@ -539,6 +596,24 @@ def remove_conversation(conv_id: str) -> dict:
         raise HTTPException(404, "会话不存在")
     db.delete_conversation(conv_id)
     return {"ok": True}
+
+
+class BranchRequest(BaseModel):
+    message_id: str
+
+
+@app.post("/api/conversations/{conv_id}/branch")
+def branch_conversation(conv_id: str, body: BranchRequest) -> dict:
+    """从某条消息处分叉出新会话（复制到这条消息为止的上下文），原会话保持不变。"""
+    if not db.get_conversation(conv_id):
+        raise HTTPException(404, "会话不存在")
+    msg_id = (body.message_id or "").strip()
+    if not msg_id:
+        raise HTTPException(400, "缺少消息 ID")
+    conv = db.branch_conversation(conv_id, msg_id)
+    if not conv:
+        raise HTTPException(404, "要分叉的消息不存在")
+    return {"conversation": conv, "message_count": conv.get("message_count", 0)}
 
 
 @app.get("/api/search")
@@ -663,6 +738,9 @@ async def chat(req: ChatRequest):
         system_parts.append(base_prompt)
     for p in used_plugins:
         system_parts.append(f"【插件：{p['name']}】\n{p['system_prompt']}")
+    memory_block = _memory_prompt_block(db.list_memories())
+    if memory_block:
+        system_parts.append(memory_block)
     messages: list[dict] = []
     if system_parts:
         messages.append({"role": "system", "content": "\n\n".join(system_parts)})

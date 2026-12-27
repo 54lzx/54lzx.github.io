@@ -118,6 +118,10 @@
       // 提示词模板（v1.5）
       tmplQuery: "",
       editingTemplateId: null,
+      memories: [],
+      // 长期记忆卡（v1.7）
+      pcOpen: false,
+      // 提示词体检面板是否展开（v1.7）
       ollamaModels: null,
       // {models, error} | null
       streaming: false,
@@ -268,7 +272,19 @@
         "tf-category",
         "tf-content",
         "btn-template-form-back",
-        "btn-save-template"
+        "btn-save-template",
+        // v1.7 长期记忆 / 提示词体检
+        "btn-memory-side",
+        "modal-memories",
+        "memory-input",
+        "memory-tag",
+        "btn-add-memory",
+        "memory-list",
+        "prompt-check",
+        "pc-pill",
+        "pc-score",
+        "pc-tip",
+        "pc-panel"
       ];
       ids.forEach((id) => {
         const key = id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
@@ -1058,7 +1074,7 @@
       MD.enhance(md);
       body.appendChild(md);
       const actions = div("msg-actions");
-      actions.innerHTML = '<button class="action-btn" data-action="copy" type="button"><svg class="i"><use href="#i-copy"/></svg>复制</button><button class="action-btn" data-action="export" type="button" title="把当前整段对话导出为 Markdown 文件"><svg class="i"><use href="#i-download"/></svg>导出对话</button>';
+      actions.innerHTML = '<button class="action-btn" data-action="copy" type="button"><svg class="i"><use href="#i-copy"/></svg>复制</button><button class="action-btn" data-action="branch" type="button" title="从这条回复分叉出新对话：带上到这里的上下文，原对话保持不变"><svg class="i"><use href="#i-branch"/></svg>分叉</button><button class="action-btn" data-action="export" type="button" title="把当前整段对话导出为 Markdown 文件"><svg class="i"><use href="#i-download"/></svg>导出对话</button>';
       body.appendChild(actions);
       row.append(avatar, body);
       return row;
@@ -1086,6 +1102,34 @@
         return row;
       }
       return buildAssistantNode(msg);
+    }
+    function branchFromMessage(msg) {
+      return __async(this, null, function* () {
+        if (!msg || !msg.id) return;
+        if (state.streaming) {
+          toast("正在生成中，请先停止再分叉", "info", 1600);
+          return;
+        }
+        if (!state.currentId) {
+          toast("分叉用于已保存的对话", "info", 1600);
+          return;
+        }
+        try {
+          const res = yield api("/conversations/" + state.currentId + "/branch", {
+            method: "POST",
+            body: { message_id: msg.id }
+          });
+          yield refreshConversations();
+          if (res && res.conversation && res.conversation.id) {
+            yield openConversation(res.conversation.id);
+            toast("已分叉出新对话（带上 " + (res.message_count || 0) + " 条上下文）", "success");
+          } else {
+            toast("分叉失败：没有返回新对话", "error");
+          }
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
     }
     function startEditMessage(msgId) {
       if (state.streaming) {
@@ -1237,6 +1281,24 @@
       const actions = last.querySelector(".msg-actions");
       if (!actions) return;
       actions.classList.add("force-visible");
+      if (!actions.querySelector('[data-action="branch"]')) {
+        const b = document.createElement("button");
+        b.className = "action-btn";
+        b.type = "button";
+        b.dataset.action = "branch";
+        b.title = "从这条回复分叉出新对话：带上到这里的上下文，原对话保持不变";
+        b.innerHTML = '<svg class="i"><use href="#i-branch"/></svg>分叉';
+        actions.appendChild(b);
+      }
+      if (!actions.querySelector('[data-action="export"]')) {
+        const ex = document.createElement("button");
+        ex.className = "action-btn";
+        ex.type = "button";
+        ex.dataset.action = "export";
+        ex.title = "把当前整段对话导出为 Markdown 文件";
+        ex.innerHTML = '<svg class="i"><use href="#i-download"/></svg>导出对话';
+        actions.appendChild(ex);
+      }
       if (!actions.querySelector('[data-action="regenerate"]')) {
         const btn = document.createElement("button");
         btn.className = "action-btn";
@@ -1732,6 +1794,7 @@
         btn.setAttribute("aria-label", "发送");
         btn.disabled = !el.input.value.trim();
       }
+      renderPromptCheck();
     }
     function closeSlash() {
       el.slashMenu.classList.remove("open");
@@ -2105,6 +2168,214 @@
           toast(err.message, "error");
         }
       });
+    }
+    function renderMemoryList() {
+      if (!el.memoryList) return;
+      const list = state.memories || [];
+      if (!list.length) {
+        el.memoryList.innerHTML = '<div class="memory-empty"><svg class="i"><use href="#i-bookmark"/></svg>还没有记忆卡<br>把常说的背景、偏好写在上面的框里，以后每次对话都会自动带上</div>';
+        return;
+      }
+      el.memoryList.innerHTML = list.map(
+        (m) => '<div class="memory-item" data-mem-id="' + esc(m.id) + '">' + (m.tag ? '<span class="memory-tag">' + esc(m.tag) + "</span>" : "") + '<span class="memory-text">' + esc(m.content) + '</span><button class="icon-btn memory-del" type="button" title="忘掉这条记忆" aria-label="忘掉这条记忆"><svg class="i i-sm"><use href="#i-trash"/></svg></button></div>'
+      ).join("");
+    }
+    function refreshMemories() {
+      return __async(this, null, function* () {
+        try {
+          const res = yield api("/memories");
+          state.memories = res && res.memories || [];
+        } catch (e) {
+        }
+        renderMemoryList();
+      });
+    }
+    function openMemoriesModal() {
+      return __async(this, null, function* () {
+        renderMemoryList();
+        openOverlay("modal-memories");
+        yield refreshMemories();
+        if (el.memoryInput) el.memoryInput.focus();
+      });
+    }
+    function addMemory() {
+      return __async(this, null, function* () {
+        if (!el.memoryInput) return;
+        const content = (el.memoryInput.value || "").trim();
+        if (!content) {
+          toast("先写点要记住的内容", "info", 1600);
+          el.memoryInput.focus();
+          return;
+        }
+        if (content.length > 500) {
+          toast("单条记忆最多 500 字", "error");
+          return;
+        }
+        try {
+          yield api("/memories", {
+            method: "POST",
+            body: { content, tag: el.memoryTag && el.memoryTag.value || "" }
+          });
+          el.memoryInput.value = "";
+          if (el.memoryTag) el.memoryTag.value = "";
+          yield refreshMemories();
+          toast("记住了，下次对话会自动带上", "success");
+          el.memoryInput.focus();
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
+    }
+    function deleteMemory(id) {
+      return __async(this, null, function* () {
+        try {
+          yield api("/memories/" + encodeURIComponent(id), { method: "DELETE" });
+          yield refreshMemories();
+          toast("已忘掉这条记忆", "info", 1500);
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
+    }
+    const PC_VERBS = ["写", "改", "总结", "翻译", "解释", "分析", "对比", "比较", "列出", "列举", "生成", "优化", "润色", "检查", "审查", "找", "设计", "规划", "计算", "推荐", "评估", "提取", "整理", "归纳", "扩写", "续写", "缩写", "转换", "实现", "修复", "排查", "讲", "介绍", "说明", "回答", "制作", "帮", "怎么", "如何", "为什么", "区别", "是什么", "原因", "建议"];
+    const PC_CONTEXT = ["我是", "我的", "我们", "这是", "下面", "如下", "以下", "这段", "这篇", "这份", "上图", "如图", "代码", "文章", "邮件", "数据", "项目", "背景", "原句", "原文", "题目", "需求", "报告", "文案", "简历", "论文", "产品", "客户", "学生", "孩子", "合同", "方案"];
+    const PC_FORMAT = ["字", "点", "条", "行", "步", "段", "句", "列表", "表格", "分点", "编号", "标题", "json", "markdown", "大纲", "格式", "简短", "详细", "通俗", "专业", "口语", "英文", "中文", "代码", "emoji", "示例", "例子", "版本", "风格"];
+    const PC_VAGUE = ["随便", "都可以", "都行", "差不多", "大概", "看着办", "你懂的", "什么的", "之类"];
+    function pcHas(text, words) {
+      const low = text.toLowerCase();
+      for (let i = 0; i < words.length; i++) {
+        if (low.indexOf(words[i]) !== -1) return true;
+      }
+      return false;
+    }
+    function evaluatePrompt(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      const len = text.length;
+      const items = [];
+      let score = 100;
+      if (pcHas(text, PC_VERBS)) {
+        items.push({ id: "verb", ok: true, title: "任务动作明确" });
+      } else {
+        score -= 30;
+        items.push({
+          id: "verb",
+          ok: false,
+          title: "没说清要做什么",
+          hint: "开头直接写动作：总结 / 改写 / 解释 / 对比 / 列出…"
+        });
+      }
+      if (len < 8) {
+        score -= 30;
+        items.push({ id: "len", ok: false, title: "描述太短", hint: "至少补一句背景或要处理的对象" });
+      } else if (len < 20) {
+        score -= 15;
+        items.push({ id: "len", ok: false, title: "信息量偏少", hint: "补一句背景，AI 会答得更准" });
+      } else {
+        items.push({ id: "len", ok: true, title: "信息量充足" });
+      }
+      if (pcHas(text, PC_CONTEXT) || len >= 60) {
+        items.push({ id: "ctx", ok: true, title: "背景对象清楚" });
+      } else {
+        score -= 20;
+        items.push({
+          id: "ctx",
+          ok: false,
+          title: "缺少背景对象",
+          hint: "说说这是什么、给谁看、想达到什么效果",
+          insert: "\n背景："
+        });
+      }
+      if (pcHas(text, PC_FORMAT)) {
+        items.push({ id: "fmt", ok: true, title: "有输出要求" });
+      } else {
+        score -= 15;
+        items.push({
+          id: "fmt",
+          ok: false,
+          title: "没提输出要求",
+          hint: "加一句格式 / 长度要求，例如「用 1/2/3 分点，200 字以内」",
+          insert: "\n输出要求：用 1/2/3 分点说明，200 字以内。"
+        });
+      }
+      if (pcHas(text, PC_VAGUE)) {
+        score -= 10;
+        items.push({
+          id: "vague",
+          ok: false,
+          title: "有含糊 / 客套的词",
+          hint: "把「随便 / 都行 / 差不多」换成明确的标准"
+        });
+      }
+      score = Math.max(0, Math.min(100, score));
+      return { score, items, failed: items.filter((i) => !i.ok) };
+    }
+    function pcGrade(score) {
+      if (score >= 85) return { key: "good", label: "很清晰" };
+      if (score >= 65) return { key: "ok", label: "还不错" };
+      return { key: "weak", label: "可改进" };
+    }
+    function renderPromptPanel(res) {
+      if (!el.pcPanel) return;
+      if (!state.pcOpen) {
+        el.pcPanel.hidden = true;
+        el.pcPanel.innerHTML = "";
+        return;
+      }
+      const grade = pcGrade(res.score);
+      let html = '<div class="pc-panel-head"><span class="pc-panel-title">提示词体检</span><span class="pc-panel-score">' + res.score + " 分 · " + grade.label + '</span><span class="pc-panel-sub">本地检查，不上传你的输入</span></div><div class="pc-items">';
+      res.items.forEach((it, idx) => {
+        html += '<div class="pc-item ' + (it.ok ? "ok" : "bad") + '"><span class="pc-ico">' + (it.ok ? "✓" : "!") + '</span><span class="pc-item-main"><span class="pc-item-title">' + esc(it.title) + "</span>" + (it.hint && !it.ok ? '<span class="pc-item-hint">' + esc(it.hint) + "</span>" : "") + "</span>" + (!it.ok && it.insert ? '<button class="pc-adopt" type="button" data-pc-adopt="' + idx + '">补上</button>' : "") + "</div>";
+      });
+      html += "</div>";
+      el.pcPanel.innerHTML = html;
+      el.pcPanel.hidden = false;
+      $$("[data-pc-adopt]", el.pcPanel).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const it = res.items[Number(btn.dataset.pcAdopt)];
+          adoptPromptFix(it);
+        });
+      });
+    }
+    function renderPromptCheck() {
+      if (!el.promptCheck || !el.input) return;
+      const res = evaluatePrompt(el.input.value);
+      if (!res) {
+        el.promptCheck.hidden = true;
+        state.pcOpen = false;
+        if (el.pcPill) el.pcPill.setAttribute("aria-expanded", "false");
+        if (el.pcPanel) {
+          el.pcPanel.hidden = true;
+          el.pcPanel.innerHTML = "";
+        }
+        return;
+      }
+      const grade = pcGrade(res.score);
+      el.promptCheck.hidden = false;
+      el.promptCheck.dataset.grade = grade.key;
+      if (el.pcScore) el.pcScore.textContent = res.score + " 分";
+      if (el.pcTip) {
+        el.pcTip.textContent = res.failed.length ? res.failed[0].title + " · " + res.failed[0].hint : "需求很清楚，可以直接发送";
+      }
+      if (el.pcPill) el.pcPill.setAttribute("aria-expanded", state.pcOpen ? "true" : "false");
+      renderPromptPanel(res);
+    }
+    function togglePromptPanel(force) {
+      state.pcOpen = force === void 0 ? !state.pcOpen : !!force;
+      renderPromptCheck();
+    }
+    function adoptPromptFix(item) {
+      if (!item || !item.insert || !el.input) return;
+      const next = el.input.value.replace(/\s+$/, "") + item.insert;
+      el.input.value = next;
+      autoResize();
+      updateSendState();
+      updateSlashMenu();
+      el.input.focus();
+      try {
+        el.input.setSelectionRange(next.length, next.length);
+      } catch (e) {
+      }
     }
     function closeModelPopover() {
       el.modelPop.classList.remove("open");
@@ -2622,6 +2893,27 @@
       el.btnNewChat.addEventListener("click", () => newChat());
       el.btnPluginsSide.addEventListener("click", openPluginsModal);
       el.btnSettingsSide.addEventListener("click", openSettings);
+      if (el.btnMemorySide) el.btnMemorySide.addEventListener("click", openMemoriesModal);
+      if (el.btnAddMemory) el.btnAddMemory.addEventListener("click", addMemory);
+      if (el.memoryInput) {
+        el.memoryInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+            e.preventDefault();
+            addMemory();
+          }
+        });
+      }
+      if (el.memoryList) {
+        el.memoryList.addEventListener("click", (e) => {
+          const btn = e.target.closest(".memory-del");
+          if (!btn) return;
+          const item = btn.closest(".memory-item");
+          if (item && item.dataset.memId) deleteMemory(item.dataset.memId);
+        });
+      }
+      if (el.pcPill) {
+        el.pcPill.addEventListener("click", () => togglePromptPanel());
+      }
       el.convList.addEventListener("click", (e) => {
         const item = e.target.closest(".conv-item");
         if (!item) return;
@@ -2692,6 +2984,9 @@
           }, 1500);
         } else if (action === "edit") {
           startEditMessage(rowId);
+        } else if (action === "branch") {
+          const msg = row && state.messages.find((m) => m.id === row.dataset.id);
+          branchFromMessage(msg);
         } else if (action === "export") {
           exportConversation();
         } else if (action === "regenerate") {
@@ -2919,6 +3214,7 @@
         { id: "settings", icon: "i-sliders", name: "打开设置", desc: "配置 API Key、模型与生成参数" },
         { id: "plugins", icon: "i-puzzle", name: "插件中心", desc: "选择常驻插件或用 /命令 临时调用" },
         { id: "templates", icon: "i-layers", name: "提示词模板", desc: (state.templates.length ? state.templates.length + " 个模板" : "常用提示词") + "，点一下填入输入框" },
+        { id: "memory", icon: "i-bookmark", name: "长期记忆", desc: (state.memories.length ? state.memories.length + " 条记忆" : "背景与偏好") + "，每次对话自动带上" },
         { id: "token", icon: "i-shield", name: "填写访问令牌", desc: s.access_protected ? "已开启访问保护，需填写令牌" : "分享后设置令牌，避免额度被盗用" }
       ];
       el.quickTools.innerHTML = '<div class="pop-section-title">快捷工具</div>' + tools.map(
@@ -2932,6 +3228,7 @@
           if (k === "settings") openSettings();
           else if (k === "plugins") openPluginsModal();
           else if (k === "templates") openTemplatesPopover();
+          else if (k === "memory") openMemoriesModal();
           else if (k === "token") openTokenModal();
         });
       });
@@ -2966,16 +3263,18 @@
         state.loading = true;
         refreshHomeState();
         try {
-          const [settings, convRes, pluginRes, tplRes] = yield Promise.all([
+          const [settings, convRes, pluginRes, tplRes, memRes] = yield Promise.all([
             api("/settings"),
             api("/conversations"),
             api("/plugins"),
-            api("/templates")
+            api("/templates"),
+            api("/memories").catch(() => ({ memories: [] }))
           ]);
           state.settings = settings;
           state.conversations = convRes.conversations || [];
           state.plugins = pluginRes.plugins || [];
           state.templates = tplRes && tplRes.templates || [];
+          state.memories = memRes && memRes.memories || [];
           if (settings.theme_accent) applyAccent(settings.theme_accent);
           const mode = settings.theme_mode || state.themeMode || "dark";
           if (mode !== state.themeMode || resolveTheme(mode) !== state.theme) {

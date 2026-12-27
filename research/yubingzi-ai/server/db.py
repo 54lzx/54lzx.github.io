@@ -108,6 +108,12 @@ def init_db() -> None:
                 content TEXT NOT NULL,
                 created_at INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS memories (
+                id TEXT PRIMARY KEY,
+                content TEXT NOT NULL,
+                tag TEXT DEFAULT '',
+                created_at INTEGER NOT NULL
+            );
             """
         )
         # v1.3：消息补充耗时 / token 用量，旧库自动补列
@@ -521,6 +527,74 @@ def delete_custom_template(template_id: str) -> bool:
     with get_db() as db:
         cur = db.execute("DELETE FROM templates WHERE id = ?", (template_id,))
     return cur.rowcount > 0
+
+
+# ------------------------------------------------------------- memories (v1.7)
+# 长期记忆卡：用户明确要求 AI 记住的事实 / 偏好，发消息时会拼进系统提示词。
+
+
+def list_memories() -> list[dict]:
+    with get_db() as db:
+        rows = db.execute(
+            "SELECT id, content, tag, created_at FROM memories "
+            "ORDER BY created_at DESC, rowid DESC"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def create_memory(content: str, tag: str = "") -> dict:
+    memory_id = new_id("mem_")
+    ts = now_ms()
+    with get_db() as db:
+        db.execute(
+            "INSERT INTO memories(id, content, tag, created_at) VALUES(?, ?, ?, ?)",
+            (memory_id, content, tag or "", ts),
+        )
+    return {"id": memory_id, "content": content, "tag": tag or "", "created_at": ts}
+
+
+def delete_memory(memory_id: str) -> bool:
+    with get_db() as db:
+        cur = db.execute("DELETE FROM memories WHERE id = ?", (memory_id,))
+    return cur.rowcount > 0
+
+
+# --------------------------------------------------------------- branch (v1.7)
+
+
+def branch_conversation(conv_id: str, message_id: str) -> dict | None:
+    """从某条消息处「分叉」出一个新会话：复制原会话到这条消息（含）为止的全部内容。"""
+    src = get_conversation(conv_id)
+    if not src:
+        return None
+    rows = list_messages(conv_id)
+    cut = None
+    for i, m in enumerate(rows):
+        if m["id"] == message_id:
+            cut = i
+            break
+    if cut is None:
+        return None
+    title = ("分支 · " + (src.get("title") or "新对话")).strip()[:60]
+    new_conv = create_conversation(
+        title=title, provider=src.get("provider") or "", model=src.get("model") or ""
+    )
+    for m in rows[: cut + 1]:
+        add_message(
+            new_conv["id"],
+            m["role"],
+            m["content"] or "",
+            reasoning=m.get("reasoning") or "",
+            plugin_id=m.get("plugin_id"),
+            provider=m.get("provider"),
+            model=m.get("model"),
+            elapsed_ms=m.get("elapsed_ms"),
+            prompt_tokens=m.get("prompt_tokens"),
+            completion_tokens=m.get("completion_tokens"),
+        )
+    copied = cut + 1
+    new_conv["message_count"] = copied
+    return new_conv
 
 
 # ---------------------------------------------------------------- stats

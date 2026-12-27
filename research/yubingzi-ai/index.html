@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="static/vendor/mashanzheng-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/themes.css?v=1.6">
-  <link rel="stylesheet" href="static/css/style.css?v=1.6">
+  <link rel="stylesheet" href="static/css/themes.css?v=1.7">
+  <link rel="stylesheet" href="static/css/style.css?v=1.7">
   <link id="hljs-light" rel="stylesheet" href="static/vendor/github.min.css" disabled>
   <link id="hljs-dark" rel="stylesheet" href="static/vendor/github-dark.min.css">
   <link rel="canonical" href="https://54lzx.github.io/research/yubingzi-ai/index.html">
@@ -76,6 +76,8 @@
   <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
   <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="9" y1="20" x2="10" y2="17.5"/><line x1="15" y1="20" x2="14" y2="17.5"/></symbol>
   <symbol id="i-command" viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
 <!-- 访问令牌页（打开链接后，填写令牌即可使用） -->
@@ -105,7 +107,7 @@
         <div class="brand-name brand-script">语冰子</div>
         <div class="brand-sub">AI 对话伙伴</div>
       </div>
-      <span class="brand-tag">v1.6</span>
+      <span class="brand-tag">v1.7</span>
     </div>
     <button class="btn-new" id="btn-new-chat" type="button" title="开启新对话">
       <svg class="i i-sm"><use href="#i-plus"/></svg><span class="btn-label">开启新对话</span>
@@ -125,6 +127,9 @@
     <div class="sidebar-foot">
       <button class="foot-btn" id="btn-plugins-side" type="button" title="插件中心">
         <svg class="i i-sm"><use href="#i-puzzle"/></svg><span class="btn-label">插件</span>
+      </button>
+      <button class="foot-btn" id="btn-memory-side" type="button" title="长期记忆：每次对话都会参考的信息">
+        <svg class="i i-sm"><use href="#i-bookmark"/></svg><span class="btn-label">记忆</span>
       </button>
       <button class="foot-btn" id="btn-settings-side" type="button" title="设置">
         <svg class="i i-sm"><use href="#i-sliders"/></svg><span class="btn-label">设置</span>
@@ -296,6 +301,16 @@
             <div class="tmpl-list" id="tmpl-list"></div>
             <div class="tmpl-foot">点一下填入输入框 · <code>{{内容}}</code> 会替换成你已输入的文字</div>
           </div>
+          <!-- 提示词体检（v1.7）：输入内容后实时打分，并给出可一键采纳的改进建议 -->
+          <div class="prompt-check" id="prompt-check" hidden>
+            <button class="pc-pill" id="pc-pill" type="button" aria-expanded="false" title="查看提示词体检详情">
+              <svg class="i i-sm"><use href="#i-zap"/></svg>
+              <span class="pc-label">提示词体检</span>
+              <span class="pc-score" id="pc-score">—</span>
+            </button>
+            <span class="pc-tip" id="pc-tip"></span>
+          </div>
+          <div class="pc-panel" id="pc-panel" hidden></div>
           <textarea id="input" rows="1" placeholder="给语冰子发送消息…（输入 / 可调用插件）" autocomplete="off" enterkeyhint="send"></textarea>
           <div class="composer-bar">
             <button class="composer-tool" id="btn-plugin-composer" type="button" title="插件中心">
@@ -578,6 +593,32 @@
   </div>
 </div>
 
+<!-- 长期记忆弹窗（v1.7） -->
+<div class="overlay" id="modal-memories" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-title">长期记忆</div>
+        <div class="modal-sub">写在这里的背景和偏好，每次对话都会自动带给语冰子——不用在每段对话里反复交代。</div>
+      </div>
+      <button class="icon-btn" data-close="modal-memories" type="button" aria-label="关闭">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="memory-add">
+        <textarea class="textarea" id="memory-input" rows="2" maxlength="500" placeholder="例如：我是初中数学老师，讲题请用初中生能听懂的话"></textarea>
+        <div class="memory-add-row">
+          <input class="input" id="memory-tag" maxlength="12" placeholder="标签（可选，如：身份 / 偏好）" aria-label="记忆标签">
+          <button class="btn btn-primary btn-sm" id="btn-add-memory" type="button">记住</button>
+        </div>
+        <div class="memory-hint">最多 50 条、每条 500 字以内；记忆只保存在你自己的数据库里，发送消息时自动附带，不会出现在聊天记录中。</div>
+      </div>
+      <div class="memory-list" id="memory-list"></div>
+    </div>
+  </div>
+</div>
+
 <!-- 确认弹窗 -->
 <div class="overlay" id="modal-confirm" role="dialog" aria-modal="true">
   <div class="modal" style="max-width:430px">
@@ -596,14 +637,14 @@
 
 <div class="toast-root" id="toast-root"></div>
 
-<script src="static/js/polyfills.js?v=1.6"></script>
+<script src="static/js/polyfills.js?v=1.7"></script>
 <script src="static/vendor/marked.min.js"></script>
 <script src="static/vendor/highlight.min.js"></script>
 <script src="static/vendor/dompurify.min.js"></script>
-<script src="static/js/markdown.js?v=1.6"></script>
-<script src="static/js/static-builtins.js?v=1.6"></script>
-<script src="static/js/static-adapter.js?v=1.6"></script>
-<script src="static/js/app.js?v=1.6"></script>
+<script src="static/js/markdown.js?v=1.7"></script>
+<script src="static/js/static-builtins.js?v=1.7"></script>
+<script src="static/js/static-adapter.js?v=1.7"></script>
+<script src="static/js/app.js?v=1.7"></script>
 <a class="site-home-pill" href="../../" title="返回「夏虫语冰」主页">← 夏虫语冰</a>
 </body>
 </html>

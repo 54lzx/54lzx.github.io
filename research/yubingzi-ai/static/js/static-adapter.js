@@ -92,7 +92,8 @@
       conversations: Array.isArray(d.conversations) ? d.conversations : [],
       messages: (d.messages && typeof d.messages === 'object') ? d.messages : {},
       customPlugins: Array.isArray(d.customPlugins) ? d.customPlugins : [],
-      customTemplates: Array.isArray(d.customTemplates) ? d.customTemplates : []
+      customTemplates: Array.isArray(d.customTemplates) ? d.customTemplates : [],
+      memories: Array.isArray(d.memories) ? d.memories : []
     };
   }
 
@@ -665,6 +666,20 @@
     var basePrompt = trimStr(s.system_prompt);
     if (basePrompt) systemParts.push(basePrompt);
     usedPlugins.forEach(function (p) { systemParts.push('【插件：' + p.name + '】\n' + (p.system_prompt || '')); });
+    // 长期记忆卡（v1.7）：与后端一致，排在插件之后
+    if (state.memories && state.memories.length) {
+      var mlist = state.memories.slice().sort(function (a, b) { return (b.created_at || 0) - (a.created_at || 0); });
+      var mlines = [];
+      mlist.slice(0, 30).forEach(function (m) {
+        var mtxt = trimStr(m.content);
+        if (!mtxt) return;
+        var mtag = trimStr(m.tag);
+        mlines.push('- ' + mtxt + (mtag ? '（' + mtag + '）' : ''));
+      });
+      if (mlines.length) {
+        systemParts.push('【长期记忆】以下是用户明确希望你记住的信息，回答时自然参考，不要刻意复述，也不要声称自己「查到了记录」：\n' + mlines.join('\n'));
+      }
+    }
     var apiMessages = [];
     if (systemParts.length) apiMessages.push({ role: 'system', content: systemParts.join('\n\n') });
     msgs.forEach(function (m) {
@@ -990,6 +1005,37 @@
       }
     }
 
+    // 长期记忆卡（v1.7）：与后端 /api/memories 同规则
+    if (path === 'memories') {
+      if (method === 'GET') {
+        var sortedMem = state.memories.slice().sort(function (a, b) { return (b.created_at || 0) - (a.created_at || 0); });
+        return Promise.resolve(jsonRes(200, { memories: sortedMem }));
+      }
+      if (method === 'POST') {
+        var mc = trimStr(body.content).replace(/\s+/g, ' ');
+        if (!mc) return Promise.resolve(detailError(400, '记忆内容不能为空'));
+        if (mc.length > 500) return Promise.resolve(detailError(400, '单条记忆最多 500 字'));
+        if (state.memories.length >= 50) return Promise.resolve(detailError(400, '记忆卡最多 50 条，请先删掉一些'));
+        var mt = trimStr(body.tag).replace(/\s+/g, ' ').slice(0, 12);
+        var nm = { id: uid('mem_'), content: mc, tag: mt, created_at: now() };
+        state.memories.unshift(nm);
+        persist();
+        return Promise.resolve(jsonRes(200, nm));
+      }
+      return Promise.resolve(detailError(405, '方法不允许'));
+    }
+    if (path.indexOf('memories/') === 0) {
+      var memId = decodeURIComponent(path.slice('memories/'.length));
+      if (method === 'DELETE') {
+        var memBefore = state.memories.length;
+        state.memories = state.memories.filter(function (x) { return x.id !== memId; });
+        if (state.memories.length === memBefore) return Promise.resolve(detailError(404, '记忆不存在'));
+        persist();
+        return Promise.resolve(jsonRes(200, { ok: true }));
+      }
+      return Promise.resolve(detailError(405, '方法不允许'));
+    }
+
     if (path === 'templates') {
       if (method === 'GET') {
         return Promise.resolve(jsonRes(200, { templates: allTemplates().map(publicTemplate) }));
@@ -1046,6 +1092,33 @@
         return Promise.resolve(jsonRes(200, convSummary(nc, [])));
       }
     }
+    if (/^conversations\/[^/]+\/branch$/.test(path)) {
+      if (method !== 'POST') return Promise.resolve(detailError(405, '方法不允许'));
+      var bcid = decodeURIComponent(path.slice('conversations/'.length, path.length - '/branch'.length));
+      var srcConv = findConv(bcid);
+      if (!srcConv) return Promise.resolve(detailError(404, '会话不存在'));
+      var bmid = trimStr(body.message_id);
+      if (!bmid) return Promise.resolve(detailError(400, '缺少消息 ID'));
+      var smsgs = state.messages[bcid] || [];
+      var bcut = -1;
+      for (var bi = 0; bi < smsgs.length; bi++) {
+        if (smsgs[bi].id === bmid) { bcut = bi; break; }
+      }
+      if (bcut < 0) return Promise.resolve(detailError(404, '要分叉的消息不存在'));
+      var btitle = ('分支 · ' + (srcConv.title || '新对话')).trim().slice(0, 60);
+      var bconv = createConv(btitle, srcConv.provider || '', srcConv.model || '');
+      var bcopies = [];
+      for (var bj = 0; bj <= bcut; bj++) {
+        var bcm = clone(smsgs[bj]);
+        bcm.id = uid('m_');
+        bcopies.push(bcm);
+      }
+      state.messages[bconv.id] = bcopies;
+      bconv.updated_at = now();
+      persist();
+      return Promise.resolve(jsonRes(200, { conversation: convSummary(bconv, bcopies), message_count: bcopies.length }));
+    }
+
     if (path.indexOf('conversations/') === 0) {
       var cid = decodeURIComponent(path.slice('conversations/'.length));
       var conv = findConv(cid);
