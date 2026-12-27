@@ -1,25 +1,54 @@
 <!DOCTYPE html>
-<html data-page-node-id="6JjrNOgU00jm6or7iLQJ0x" lang="zh-CN">
-<head data-page-node-id="1xiQePBoh3pHBxhzlVYQZo">
-<meta data-page-node-id="yTFqt1cNe0hvQRUrF7eDYR" charset="utf-8">
-<meta data-page-node-id="2lNwo7eTdRFZYBRdZl0upr" content="width=device-width, initial-scale=1" name="viewport">
-<meta data-page-node-id="yewPNdsczydAiBPzDUwHwK" content="light" name="color-scheme">
-<meta data-page-node-id="XKatI2N2R6AqRB3TyO2YMg" content="洛辰都市档案局——公开可读的设定档案馆：片区卷宗、人物卷宗、神圣故事线、起源碎片与会议纪要。" name="description">
-<meta data-page-node-id="0mKCp8lalE2Qc3WhsVs2CB" content="#F4EFE6" name="theme-color">
-<link data-page-node-id="IXKD0bZ54cPYeCSly0PA4Z" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4EFE6'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%239A6A33' stroke-width='2'/%3E%3Cpath d='M16 16V9M16 16h-5' stroke='%2324211C' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%239A6A33'/%3E%3C/svg%3E" rel="icon">
-<title data-page-node-id="ECBRX7nURCVRGNn2W7pJUs" data-pnid-children="fxu3TD4wrMVdNP2JQhudAA">洛辰都市档案局 · Luochen Archive</title>
-<!--pnid:9kLXppl35q4aGXV9gScxJA--><!--
+<html data-page-node-id="stzKJCzfz8gK2Pa2z6mJUM" lang="zh-CN">
+<head data-page-node-id="gfpgDEhRp8E39HqffCTpKy">
+<meta data-page-node-id="sZfuwzJdwIE6UzIlL9wBn0" charset="utf-8">
+<meta data-page-node-id="0yFrGpZ7DcjfkhsbF17J4d" content="width=device-width, initial-scale=1" name="viewport">
+<meta data-page-node-id="nVDDIjwHXGpuqDj3oLf8bN" content="light" name="color-scheme">
+<meta data-page-node-id="WNy9dmRraslSpBlu1mJA1E" content="洛辰都市档案局——公开可读的设定档案馆：片区卷宗、人物卷宗、神圣故事线、起源碎片与会议纪要。起源未决，只记观测。" name="description">
+<meta data-page-node-id="g2uC5EZH5CmI97PBFr2kA0" content="#F4EFE6" name="theme-color">
+<link data-page-node-id="YztE5QEuc6mtQpXZRLQ0Uy" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4EFE6'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%239A6A33' stroke-width='2'/%3E%3Cpath d='M16 16V9M16 16h-5' stroke='%2324211C' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%239A6A33'/%3E%3C/svg%3E" rel="icon">
+<title data-page-node-id="Yo0pjTrepML7kAkOl34JGT" data-pnid-children="qi4b7PnfW5okun3Vnf7W7F">洛辰都市档案局 · Luochen Archive</title>
+<!--pnid:1el8cQeyVqfKFPwEfn1vvo--><!--
   洛辰都市档案局 / Luochen Archive — 独立静态栏目（单文件）
   ------------------------------------------------------------
   · 直接双击打开，或部署到任何静态托管（GitHub Pages / Vercel / Cloudflare Pages）。
-  · 所有内容数据在页面底部 id 为 archive-data 的 JSON 数据块中；
-    替换该 JSON 即可更新内容，无需改动页面代码。
+  · 所有内容数据都在页面底部 id 为 archive-data 的 JSON 数据块中。
+  · 凡例 guide 先定义叙事分级、状态、刻度与编号；其余页面引用它。
+  · 路由（hash）：#/ 总览，#/districts，#/characters，#/storylines，#/fragments，
+    #/minutes，#/guide 凡例，#/charter 宪章，#/start 新人入口；详情页为 #/集合/编号小写。
   · 无外部字体、无图片请求、无统计、无第三方脚本。
-  · 路由为 hash 路由：#/ 总览，#/districts，/characters，/storylines，/fragments，/minutes，
-    #/guide 凡例，#/charter 宪章，#/start 新人入口。
-  · 字段说明见《洛辰都市档案局_信息架构方案.md》；以下为演示数据。
+
+  随时新增栏目（数据驱动，不改代码）：
+  在数据块最外层 sections 数组里追加一个对象，导航、首页馆藏索引、列表页、详情页、
+  筛选与关联档案都会自动生成。条目支持以下字段：
+    id / title / status / version / effectiveAt / updatedAt / visibility /
+    tags / summary / fields / sections / fanworkBoundary / relatedIds
+  样例：
+  {
+    "key": "events",                    // 路由 #/events，仅小写字母、数字、连字符
+    "title": "大事记",                   // 列表、详情、导航使用的名称
+    "short": "大事",                     // 导航短名，可省略
+    "eyebrow": "ARCHIVE 06 · EVENTS",   // 列表页眉英文，可省略
+    "desc": "按时间记录公开事件。",        // 列表页说明
+    "unit": "条",
+    "entries": [{
+      "id": "E-001",
+      "title": "钟楼停摆十三分钟",
+      "status": "official",             // draft / trial / official / sealed
+      "version": "1.0",
+      "effectiveAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "tags": ["钟楼"],
+      "summary": "一句话著录。",
+      "fields": [{ "label": "时间", "value": "基线 130 年" }],
+      "sections": [{ "label": "经过", "paragraphs": ["第一段。"] }],
+      "fanworkBoundary": "二创边界说明。",
+      "relatedIds": ["SL-001"]
+    }]
+  }
+  编号前缀不可与 D- / C- / SL- / F- / M- 已有编号重复；相关档案通过 relatedIds 自动反向链接。
 -->
-<style data-page-node-id="pBXmMjWLFy8zrBeOERK8aj" data-pnid-children="0qrIs7O2Pq2NWSCXW0qNyI">
+<style data-page-node-id="TdpxAFZ9pgqQhYzTltQB2i" data-pnid-children="PcORpCa81nI0x7OAqxFjxU">
 /* ============ tokens ============ */
 :root{
   --paper:#F4EFE6;
@@ -496,254 +525,464 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;scroll-behavior:auto !important}
 }
+
+/* ============ v2 : 目录式元数据 ============ */
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:26px 0 0;
+  border-top:1px solid var(--line-strong)}
+.meta-item{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:baseline;padding:11px 0;
+  border-bottom:1px solid var(--line);border-left:none}
+.meta-item:first-child{padding-left:0}
+.meta-item:last-child:nth-child(odd){grid-column:1 / -1}
+.meta-item dt{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.meta-item dd{font-size:13px;line-height:1.75;letter-spacing:.02em;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .meta-grid{grid-template-columns:1fr;gap:0}
+  .meta-item{padding:10px 0;border-top:none;border-left:none}
+  .meta-item:last-child:nth-child(odd){grid-column:auto}
+}
+
+/* ============ v2 : 详情页补充 ============ */
+.law-cell--wide{grid-column:1 / -1}
+.section-note{margin-top:14px;font-size:12.5px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.section-note::before{content:"";width:18px;height:1px;background:var(--line-strong);flex:none}
+.kv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv-item{padding:14px 16px;border:1px solid var(--line);border-top:1px solid var(--line-strong);background:rgba(255,255,255,.25)}
+.kv-item dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--brass);margin-bottom:5px}
+.kv-item dd{font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.kv-item:last-child:nth-child(odd){grid-column:1 / -1}
+@media(max-width:640px){.kv-list{grid-template-columns:1fr;gap:10px}}
+
+.acts{display:flex;flex-direction:column;gap:22px}
+.act{padding-left:18px;border-left:2px solid var(--brass)}
+.act__label{display:block;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.act p{font-size:15px;line-height:1.95;margin-bottom:.7em}
+.act p:last-child{margin-bottom:0}
+
+.fact-list{counter-reset:fact;border-top:1px solid var(--line)}
+.fact-list li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.9}
+.fact-list li::before{counter-increment:fact;content:counter(fact,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;color:var(--brass);padding-top:6px;flex:none}
+
+.minute-card{grid-template-columns:150px 1fr auto}
+.minute-card__date strong{font-size:20px;white-space:nowrap}
+@media(max-width:680px){
+  .minute-card{grid-template-columns:1fr}
+  .minute-card__date strong{font-size:19px}
+}
+
+/* ============ v2 : 凡例 ============ */
+.guide-lead{font-size:15px;line-height:1.9;margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.flow__node{font-family:var(--serif);font-size:15px;letter-spacing:.1em;padding:6px 15px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.3)}
+.flow__arrow{font-family:var(--mono);font-size:12px;color:var(--brass)}
+.scale-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:12px}
+.scale-card{padding:18px 18px 16px;border:1px solid var(--line);border-top:1px solid var(--line-strong);background:rgba(255,255,255,.25)}
+.scale-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.scale-card__hint{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-align:right}
+@media(max-width:760px){.scale-grid{grid-template-columns:1fr}}
+.clock-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.clock-step{display:flex;flex-direction:column;gap:4px;padding:10px 8px;border-left:1px solid var(--line)}
+.clock-step:first-child{border-left:none;padding-left:0}
+.clock-step b{font-family:var(--serif);font-size:20px;line-height:1;letter-spacing:.04em}
+.clock-step span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);line-height:1.5}
+.stab-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line-strong);background:rgba(255,255,255,.25)}
+.stab-cell{padding:9px 4px;text-align:center;font-family:var(--serif);font-size:14px;letter-spacing:.06em;
+  color:var(--muted);border-left:1px solid var(--line)}
+.stab-cell:first-child{border-left:none}
+.stab-cell.is-on{background:var(--ink);color:var(--paper);border-left-color:var(--ink)}
+.stab-cell.is-on.is-bad{background:var(--seal);border-left-color:var(--seal)}
+.guide-list{border-top:1px solid var(--line)}
+.guide-list li{position:relative;padding:11px 2px 11px 18px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.85}
+.guide-list li::before{content:"";position:absolute;left:2px;top:1.2em;width:5px;height:5px;background:var(--brass)}
+
+/* ============ v2 : 新人入口 ============ */
+.inline-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.inline-links .chip{border-color:var(--line);color:var(--ink);text-decoration:none;background:rgba(255,255,255,.3);display:inline-block}
+.inline-links .chip:hover{border-color:var(--brass);color:var(--brass)}
+
 </style>
 </head>
-<body data-page-node-id="cW6qgxRaPvC4MOyLCdswsB">
+<body data-page-node-id="CZtw19ffAnZkYrK7mgDzP7">
 
-<a data-page-node-id="SHa7RB0snx8EnDJFd7l9R1" class="skip-link" href="#main" id="skipLink"><!--pnid:kdiZ4OXoULK4R75uifBH2R-->跳到正文</a>
+<a data-page-node-id="2MflpHxtoisgqdlmAAR1hO" class="skip-link" href="#main" id="skipLink"><!--pnid:OcTIo8I9TvgaQbhoD1LuqC-->跳到正文</a>
 
-<header data-page-node-id="lazyvgmnNPGbltsnW4RI4a" class="site-header">
-  <div data-page-node-id="nBxtvW931I2KYvXYPkwgp2" class="header-inner wrap">
-    <a data-page-node-id="GPFPQ12d86R2OirIUXGJIR" aria-label="洛辰都市档案局 · 返回总览" class="brand" href="#/">
-      <svg data-page-node-id="sn3pWTVfcSEhVNo42bkJ6J" aria-hidden="true" class="brand__mark" focusable="false" viewBox="0 0 32 32">
-        <circle data-page-node-id="6IBCqjQQt6sjihza0ExWHp" cx="16" cy="16" fill="none" r="13.5" stroke="currentColor" stroke-width="1.2"/>
-        <line data-page-node-id="kPS6kQnvsrEpHDS7sAFOrj" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" x1="16" x2="16" y1="16" y2="7"/>
-        <line data-page-node-id="C1p69v2atOA3LTjSVZ5J2Y" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" x1="16" x2="10.5" y1="16" y2="16"/>
-        <circle data-page-node-id="KetvDNjrnsATH7xslaJspO" cx="16" cy="16" fill="currentColor" r="1.6"/>
-        <line data-page-node-id="fvKoeCBt4tHddPK5Y43ziQ" stroke="currentColor" stroke-width="1.2" x1="16" x2="16" y1="3.4" y2="5.8"/>
-        <line data-page-node-id="F3EHaLIrJLMZvr2nWQ9YGl" stroke="currentColor" stroke-width="1.2" x1="28.6" x2="26.2" y1="16" y2="16"/>
-        <line data-page-node-id="9bkrScsScJjRqZBM89XdX6" stroke="currentColor" stroke-width="1.2" x1="3.4" x2="5.8" y1="16" y2="16"/>
+<header data-page-node-id="MRxexjlIMH1sqMRBNAJrff" class="site-header">
+  <div data-page-node-id="Svz7iW2Y2R1xqxDH6xoExz" class="header-inner wrap">
+    <a data-page-node-id="uqIr7pNJJLcsDybPCmG0EN" aria-label="洛辰都市档案局 · 返回总览" class="brand" href="#/">
+      <svg data-page-node-id="J0oLBGrLLfdYdjzeQycMcY" aria-hidden="true" class="brand__mark" focusable="false" viewBox="0 0 32 32">
+        <circle data-page-node-id="IFtf50ZrQO7rCkuaG83572" cx="16" cy="16" fill="none" r="13.5" stroke="currentColor" stroke-width="1.2"/>
+        <line data-page-node-id="3MsNJQwwfGARhGO4WVRnBj" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" x1="16" x2="16" y1="16" y2="7"/>
+        <line data-page-node-id="0XnzTuvYiuCxkxeoaiB6av" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" x1="16" x2="10.5" y1="16" y2="16"/>
+        <circle data-page-node-id="wDHSZ4eV5e7ZyVJh5gHcFZ" cx="16" cy="16" fill="currentColor" r="1.6"/>
+        <line data-page-node-id="nbRq4A4VoBe8wk4ArciswB" stroke="currentColor" stroke-width="1.2" x1="16" x2="16" y1="3.4" y2="5.8"/>
+        <line data-page-node-id="kh8kjEmp8R6jWFLQywWrHL" stroke="currentColor" stroke-width="1.2" x1="28.6" x2="26.2" y1="16" y2="16"/>
+        <line data-page-node-id="9eCrz4HjGsGb0T1oonpf9y" stroke="currentColor" stroke-width="1.2" x1="3.4" x2="5.8" y1="16" y2="16"/>
       </svg>
-      <span data-page-node-id="E9qzFgTtG3aR03LB3ZQgz8" class="brand__text">
-        <span data-page-node-id="O2GWEitrdLJ6IvWSfchJER" class="brand__zh"><!--pnid:UkYhRiF4AMb00AO9JDxF1H-->洛辰都市档案局</span>
-        <span data-page-node-id="NceFRugPCZ2FrZqmFMOCZ2" class="brand__en"><!--pnid:oXxxNbNPEcbeXv5YWPJP0a-->LUOCHEN ARCHIVE</span>
+      <span data-page-node-id="CN8XU9eQGtMBMVFM8BCYvh" class="brand__text">
+        <span data-page-node-id="dZxTyJf8zY5dl4wyjVkzhG" class="brand__zh"><!--pnid:sRys3h6DVX2O5aP1nQRIMy-->洛辰都市档案局</span>
+        <span data-page-node-id="aYayOh6XS8nPPHZYzng8ty" class="brand__en"><!--pnid:wALrIoJmr6LqwlZrwaRvRQ-->LUOCHEN ARCHIVE</span>
       </span>
     </a>
-    <nav data-page-node-id="pepbNuYxjyjF33wIE0f6eP" aria-label="栏目导航" class="nav">
-      <a data-page-node-id="6IWNQYHskjkmAOvRSHOgQ4" data-nav="home" href="#/"><!--pnid:thTrFvuUgp6Soy7akFIuCs-->总览</a>
-      <a data-page-node-id="XXF7VQH5w914lMPh5AhgSd" data-nav="districts" href="#/districts"><!--pnid:VprNxZZW03DK0AViQIz4sQ-->片区</a>
-      <a data-page-node-id="9yeXPGjLGAeZ0wrvKzPD4s" data-nav="characters" href="#/characters"><!--pnid:CBhENgvTVhdjACoJm1gQgl-->人物</a>
-      <a data-page-node-id="2Y2rMzzq0ddBxQq12oNJC1" data-nav="storylines" href="#/storylines"><!--pnid:k9F7QC1LPpJdYfCGK59vOI-->故事线</a>
-      <a data-page-node-id="QKiRlNZteTJ6o8hpU2y1kl" data-nav="fragments" href="#/fragments"><!--pnid:jD6LhJQcaGCYHwNiuihTVb-->碎片</a>
-      <a data-page-node-id="U8d2ei7JfWU60N9jXis6PA" data-nav="minutes" href="#/minutes"><!--pnid:JbkCZ4o1NT3KJfAXVbY2Em-->纪要</a>
-      <a data-page-node-id="u9OPZXtSH2vDbgZtChbWi3" data-nav="guide" href="#/guide"><!--pnid:573K8wJ4HjZt6yjgrbAjKI-->凡例</a>
-      <a data-page-node-id="FkLIHRYiQ7ErctNzTuNjNC" class="nav__cta" data-nav="start" href="#/start"><!--pnid:zKaPQ33gLGElQraU1QMOMe-->新人入口</a>
-    </nav>
+    <nav data-page-node-id="9H0ve42CR1UfxZ0AHuICSy" aria-label="栏目导航" class="nav" id="siteNav"></nav>
   </div>
 </header>
 
-<main data-page-node-id="mbj2d75Yizmckm8saKJFxK" id="main" tabindex="-1">
-  <div data-page-node-id="EMYQJ4vYpwj7aRqMjGD1WL" id="app"></div>
+<main data-page-node-id="o5o8s9g5jjizfZP7ppytKP" id="main" tabindex="-1">
+  <div data-page-node-id="HWCtA6BxW7sfBGUAA0sQMu" id="app"></div>
 </main>
 
-<footer data-page-node-id="ta0PHM9MsvQeCfRikP6MiZ" class="site-footer">
-  <div data-page-node-id="5RA4x3oOvPan0Df6iW5iiV" class="wrap footer-grid">
-    <div data-page-node-id="fLbWD5LgKdnCWXpuyrFVlK">
-      <p data-page-node-id="619L3hPUcdyqCMUfr7wS2I" class="footer-title"><!--pnid:cdXAxTyPZZzP9emVAiSJ5l-->洛辰都市档案局</p>
-      <p data-page-node-id="wgJTqOru4co1yUB66kGEo3" class="footer-en"><!--pnid:ZDSR4e3UC81siHxeJ4rov6-->LUOCHEN MUNICIPAL ARCHIVE</p>
-      <p data-page-node-id="O867JqGHPIrY1zNHkpjXuK" class="footer-note"><!--pnid:SWJ5xEE1NXk403Dlq6lGS1-->公开档案 · 第 1 辑</p>
+<footer data-page-node-id="qICnxxMKgX2QLtvonm1QOs" class="site-footer">
+  <div data-page-node-id="B2KVSw8NsEED7Y4VU95l3L" class="wrap footer-grid">
+    <div data-page-node-id="I29DmbFkqJAPiZA9r7DjjB">
+      <p data-page-node-id="ZbIdBv32XtuVcmGH35NSkf" class="footer-title"><!--pnid:J9VNi6GXnTK2veZ4rYIPmp-->洛辰都市档案局</p>
+      <p data-page-node-id="iqjLoZG51ECG5asA4FVxO5" class="footer-en"><!--pnid:somUY4Zhz4JjBcusQzXPKK-->LUOCHEN MUNICIPAL ARCHIVE</p>
+      <p data-page-node-id="MOtscRw4SokSm5oyiQW5gt" class="footer-note" id="footerNote"><!--pnid:yeOuoGQlXxOthzxOOd7K0G-->第一叙事者维护 · 公开档案</p>
     </div>
-    <div data-page-node-id="yHNfdbnmouBz1JCH3Xae9f" class="footer-meta">
-      <p data-page-node-id="sVgvTakz2lPaVdMHShIzFs"><!--pnid:67tJoOYb4u3iVH3J5yZYI2-->洛辰都市为原创虚构企划，人物、机构与事件均属虚构，与任何现实机构、事件无关。</p>
-      <p data-page-node-id="KTgowvQj6iZtojvG4gH3wl"><!--pnid:YLwt9KOx8vix5sedkUtele-->本档案只记录可观测事实与公开决议；未解封内容不在本站展示。</p>
-      <p data-page-node-id="iU9oGr44vJX78cdX5JHW1r"><!--pnid:XuyK6HtoKEHKSmijsWefgq-->本站无统计脚本、无广告、不加载第三方资源。</p>
-    </div>
-    <nav data-page-node-id="PAZaJ9LlUaNKiPg5vPaFa4" aria-label="页脚导航" class="footer-nav">
-      <a data-page-node-id="PQh3FslfDC7EOurkX0jnVJ" href="#/guide"><!--pnid:o7vQndft1J9CbD0AtFI9aD-->凡例</a>
-      <a data-page-node-id="6pnIyyQ1HABGGOkvhBjqae" href="#/charter"><!--pnid:pkMBGlBNLtesoAoSm7qh7J-->宪章</a>
-      <a data-page-node-id="i5WVfD0hNzQsglOaOPLzQZ" href="#/start"><!--pnid:IHjQzXn3hzTuNxrksIRveV-->新人入口</a>
+    <div data-page-node-id="TcLXzn80qkJatNwL5lB58N" class="footer-meta" id="footerMeta"></div>
+    <nav data-page-node-id="pNzXaNQSwlExeJkgi4JFof" aria-label="页脚导航" class="footer-nav" id="footerNav">
+      <a data-page-node-id="3xjVbn3yq4h0oDMLoKi3P7" href="#/guide"><!--pnid:vDst3ItiILwyv20xSvweca-->凡例</a>
+      <a data-page-node-id="Swv9Sw8Rh0y8tDz0JH5MpK" href="#/charter"><!--pnid:zhtlk2BOttYESlgjI1V4gm-->宪章</a>
+      <a data-page-node-id="wjCX8zhk6IqMSnUTjAs8pC" href="#/start"><!--pnid:rQkCYPf7PmMHB0PQGKrUee-->新人入口</a>
     </nav>
   </div>
-  <div data-page-node-id="3SRcE8XTqJkGul9IeeoizN" class="wrap footer-base">
-    <span data-page-node-id="DteikyxqgVAoKclHx6u7vZ"><!--pnid:G0TcxSjYDKWPetjLgUViEr-->最后整理：2026-12-27</span>
-    <span data-page-node-id="1tJcVeBjRx6ItXntMmtZBY"><!--pnid:lnvqLY5kKSCYMg26Jq5cpB-->编号规则：D / C / SL / FR / MIN</span>
+  <div data-page-node-id="Gds7jDm5J6JxrCtZwpwSnp" class="wrap footer-base">
+    <span data-page-node-id="TE5rs3Oc4n88A9RJfpTW2z" id="footerUpdated"></span>
+    <span data-page-node-id="Ap9swpNwq8W8aa5vJo0Fgu" id="footerRule"></span>
   </div>
 </footer>
 
-<!--pnid:iEzMnWNC0ZggObB1lVo52y--><!-- ============ 数据区：替换这份 JSON 即可更新全站 ============ -->
-<script data-page-node-id="vlLjpRNHwXBaA433ZVr55I" data-pnid-children="xhWN7DuVMdCGmbjvUIdTgR" id="archive-data" type="application/json">
+<!--pnid:gr08DtTUROBcsG8NcWBZJu--><!-- ============ 数据区：替换这份 JSON 即可更新全站；sections 用来新增栏目 ============ -->
+<script data-page-node-id="5mgrAAwWPUsJOehpzWqrS0" data-pnid-children="MvHlJ2YTpfh10ZDhEshPb8" id="archive-data" type="application/json">
 {
   "site": {
     "title": "洛辰都市档案局",
     "en": "LUOCHEN ARCHIVE",
-    "origin": "起源未决。档案只记录可观测的事实：城市在被注销、废弃、遗忘的地方重新登记。至于为什么，没有记载。",
     "edition": "第 1 辑",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "lead": [
+      "一座被「收回」的城市，每个片区都有自己的条例。",
+      "条例有代价，也有漏洞。"
+    ],
+    "origin": "起源未决。档案只记录可观测的事实：城市在被注销、废弃、遗忘的地方重新登记。至于为什么，没有记载。",
+    "statusLine": "起源未决 · 档案持续解封中",
+    "storylineVacancy": "更多故事线待叙事者会议选定。",
+    "footerNote": "第一叙事者维护 · 公开档案",
+    "footerMeta": [
+      "洛辰都市为原创虚构企划，人物、机构与事件均属虚构，与任何现实机构、事件无关。",
+      "本档案只记录可观测事实与公开决议；未解封内容不在本站展示。",
+      "本站无统计脚本、无广告、不加载第三方资源。"
+    ],
+    "footerBaseRight": "编号规则：D / C / SL / F / M"
+  },
+  "guide": {
+    "eyebrow": "READING GUIDE",
+    "title": "凡例",
+    "desc": "本页定义档案的读法：叙事如何分级、状态如何生效、刻度如何解读、编号如何引用。其余页面一律引用本页。",
+    "tiers": {
+      "headers": ["层级", "名称", "谁创作", "谁审核", "效力"],
+      "rows": [
+        ["L1", "个人剧情", "任何成员", "自审/片区长备案", "创作者视角，不强制他人接受"],
+        ["L2", "区内剧情", "片区居民/片区长", "片区长初审", "本片区参考"],
+        ["L3", "跨区剧情", "多片区/小队", "市政厅初审+叙事者会议备案", "涉及片区有效"],
+        ["L4", "神圣故事线", "叙事者会议从成员创作中选定", "叙事者会议终审", "全都市参考正史，非强制"]
+      ]
+    },
+    "statusFlow": ["草案", "试行", "正式", "封存"],
+    "statuses": [
+      { "key": "draft", "label": "草案", "meaning": "提交中，未生效" },
+      { "key": "trial", "label": "试行", "meaning": "已生效，观察期（不少于两周）" },
+      { "key": "official", "label": "正式", "meaning": "写入正典" },
+      { "key": "sealed", "label": "封存", "meaning": "停止使用，保留档案，可作剧情钩子" }
+    ],
+    "scaleNote": "刻度 = 危险等级 + 稳定度，用钟表意象表示。",
+    "dangerDesc": "Ⅰ（最低）— Ⅴ（最高），对应 1—5 刻",
+    "dangerLevels": [
+      { "label": "Ⅰ", "note": "最低" },
+      { "label": "Ⅱ", "note": "" },
+      { "label": "Ⅲ", "note": "" },
+      { "label": "Ⅳ", "note": "" },
+      { "label": "Ⅴ", "note": "最高" }
+    ],
+    "stability": [
+      { "key": "stable", "label": "稳" },
+      { "key": "semi", "label": "半稳" },
+      { "key": "unstable", "label": "失稳" },
+      { "key": "lost", "label": "失控" }
+    ],
+    "examples": "卡斯蒂诺 = Ⅲ刻·半稳；无名市场 = Ⅳ刻·失稳。",
+    "idHeaders": ["类型", "前缀", "示例"],
+    "idRows": [
+      ["片区", "D-", "D-004"],
+      ["人物", "C-", "C-001"],
+      ["故事线", "SL-", "SL-001"],
+      ["碎片", "F-", "F-001"],
+      ["纪要", "M-", "M-001"]
+    ],
+    "citeFormat": "见 D-004、参见 SL-001、关联 F-001。",
+    "disclaimer": [
+      "起源为未决事项，档案只记录可观测事实，不发布终极解释。",
+      "神圣故事线为公共参考，不强制所有角色接受其全部细节。",
+      "洛辰都市为原创设定，禁止直接搬运 SCP/后室等现成设定。",
+      "内容分级：普通/警示/高危，高危剧情提前标注预警。",
+      "本档案库由第一叙事者维护，最后更新日期见页脚。"
+    ]
+  },
+  "charter": {
+    "eyebrow": "CHARTER · V0.1",
+    "title": "洛辰都市宪章 v0.1",
+    "meta": "版本 v0.1 · 共七条",
+    "articles": [
+      "洛辰都市起源是谜团，只有碎片和假说，没有终极真相。",
+      "叙事者会议是最高 OOC 决策机构，第一叙事者主持，市长是 IC 角色。",
+      "成员默认加入现有片区；申请新片区需探索令 → 初审 → 终审 → 试行 → 转正。",
+      "个人剧情自由；跨区剧情备案；神圣故事线由叙事者会议从成员创作中选定，仅作参考。",
+      "所有法则须有代价、边界、可反制；所有能力须有弱点。",
+      "内容分级，高危预警；不收集真人信息，不涉及真钱，不引导线下。",
+      "审核人回避自己提交的内容；成员可申诉；市长可弹劾。"
+    ]
+  },
+  "start": {
+    "eyebrow": "NEW RESIDENT",
+    "title": "新人入口",
+    "desc": "三步进入洛辰：先知道边界，再选落脚处，最后留下自己的那一行。",
+    "steps": [
+      {
+        "title": "读宪章",
+        "text": "先知道 OOC 管理组和 IC 市政厅是两套东西。",
+        "link": { "label": "打开《洛辰都市宪章 v0.1》→", "href": "#/charter" }
+      },
+      {
+        "title": "选片区",
+        "text": "默认从现有片区开始。四个入门片区如下，选一个，读它的法则和代价：",
+        "links": [
+          { "label": "D-001 灯塔区（新人友好）", "href": "#/districts/d-001" },
+          { "label": "D-002 回声巷", "href": "#/districts/d-002" },
+          { "label": "D-003 无名市场", "href": "#/districts/d-003" },
+          { "label": "D-004 卡斯蒂诺", "href": "#/districts/d-004" }
+        ]
+      },
+      {
+        "title": "填角色卡",
+        "text": "角色卡模板（三行就够）：",
+        "template": "· 角色名：\n· 所属片区：\n· 一个弱点：\n· 是否接受重伤/退场：是/否\n· 是否接受高危剧情：是/否",
+        "note": "提交给片区长或居民事务局初审，登记后进入新人保护期（前两周不强制卷入高危剧情）。"
+      }
+    ]
   },
   "districts": [
     {
       "id": "D-001",
-      "title": "老北站",
-      "kind": "枢纽",
+      "title": "灯塔区",
       "status": "official",
-      "version": "1.1",
-      "effectiveAt": "2026-10-12",
-      "updatedAt": "2026-12-18",
+      "version": "1.0",
+      "effectiveAt": "2026-11-02",
+      "updatedAt": "2026-12-11",
       "visibility": "full",
-      "tags": ["末班车", "站台", "流动人口"],
-      "summary": "末班车永远还有一班。上车后三站内必须报出去处，报错的人会被送到「尚未建成」的站台。",
+      "tags": ["值灯", "巡夜者", "市政厅直辖区"],
+      "summary": "夜间所有光源必须登记，未登记光源会吸引「巡夜者」。",
       "law": {
-        "core": "末班车永远还有一班；上车后三站内必须报出去处，报错的人会被送到「尚未建成」的站台。",
-        "cost": "报错站名的人，会在下一站忘记自己原本要去哪里。",
-        "loophole": "三站之内保持沉默，车会在第四站自行停下——但没人知道那是哪。",
-        "boundary": "只对持有效车票、且已上车的人生效；站厅内不适用。"
+        "core": "夜间所有光源必须登记，未登记光源会吸引「巡夜者」。",
+        "cost": "居民需轮流值灯，缺值者被标记「暗户」。",
+        "boundary": "日出后法则减弱；登记过的光源不受影响。",
+        "loophole": "可代人值灯，但代值关系需在灯塔站备案。",
+        "counter": "市政厅安全局可临时接管灯塔站。"
       },
-      "danger": 3,
-      "stability": 64,
-      "relatedIds": ["SL-001", "C-002"]
+      "danger": 2,
+      "stability": "stable",
+      "manager": "市政厅直辖区，市长办公室代管",
+      "adjacent": "接回声巷北口",
+      "fanworkBoundary": "可写巡夜者目击、值灯纠纷；不可定义巡夜者本质。",
+      "relatedIds": []
     },
     {
       "id": "D-002",
-      "title": "第九中学",
-      "kind": "学区",
-      "status": "trial",
-      "version": "0.9",
-      "effectiveAt": "2026-11-10",
-      "updatedAt": "2026-12-15",
+      "title": "回声巷",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-11-05",
+      "updatedAt": "2026-12-12",
       "visibility": "full",
-      "tags": ["月考", "座次", "试行"],
-      "summary": "每次排名都会实体化成座位；年级第一的位子，昨天坐的是另一个人。",
+      "tags": ["暗语", "回声", "静默区"],
+      "summary": "说出的话会被巷子记住并重复，谎言重复三次会成真。",
       "law": {
-        "core": "每次月考后，排名会实体化成座位。坐在第一的人，下一次月考后会被换到「昨天那个人」的位子上。",
-        "cost": "连续两次第一的人，会忘记自己原本的名字，只记得名次。",
-        "loophole": "交白卷的人不参与排名，也不会有座位——但要站在走廊上。",
-        "boundary": "仅限教学楼主楼；操场与食堂不承认这张排名表。"
+        "core": "说出的话会被巷子记住并重复，谎言重复三次会成真。",
+        "cost": "居民需用暗语交流，说错暗语者被「回声」缠上。",
+        "boundary": "书面文字不受法则影响；巷口三米内法则减弱。",
+        "loophole": "可用他人之口说真话规避。",
+        "counter": "片区协调局可设临时静默区。"
       },
-      "danger": 2,
-      "stability": 81,
-      "relatedIds": ["C-003"]
+      "danger": 3,
+      "stability": "semi",
+      "manager": "片区长（待任命）",
+      "adjacent": "接灯塔区南口、无名市场西侧",
+      "fanworkBoundary": "可写暗语体系、回声事件；不可定义「成真」的极限。",
+      "relatedIds": []
     },
     {
       "id": "D-003",
-      "title": "梧桐里",
-      "kind": "里弄",
+      "title": "无名市场",
       "status": "official",
-      "version": "1.2",
+      "version": "1.0",
       "effectiveAt": "2026-11-08",
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-15",
       "visibility": "full",
-      "tags": ["老小区", "夜禁", "高稳定"],
-      "summary": "每栋楼没有 4 单元。无人认领的包裹，次日归拾得人所有。",
+      "tags": ["记忆交易", "黑市", "失稳"],
+      "summary": "交易必须用「一段记忆」支付，市场不认信用点。",
       "law": {
-        "core": "每栋楼没有 4 单元；无人认领的包裹，次日归拾得人所有。",
-        "cost": "认领他人包裹者，会忘掉一件与自己有关的小事。",
-        "loophole": "原样放回门口可免代价，但次日它会出现在别的单元门口。",
-        "boundary": "围墙以内；跨出小区正门即失效。"
+        "core": "交易必须用「一段记忆」支付，市场不认信用点。",
+        "cost": "记忆永久丢失，且不可赎回。",
+        "boundary": "非交易行为不受法则约束；市场外围摊位法则较弱。",
+        "loophole": "可交易他人记忆，但需本人自愿。",
+        "counter": "市政厅贸易与资源局可设官方交易点。"
       },
-      "danger": 2,
-      "stability": 78,
-      "relatedIds": ["SL-001", "C-001"]
+      "danger": 4,
+      "stability": "unstable",
+      "manager": "黑市自治，市政厅备案",
+      "adjacent": "接回声巷西侧、卡斯蒂诺南侧",
+      "fanworkBoundary": "可写记忆交易、黑市规则；不可定义记忆的物理载体。",
+      "relatedIds": ["D-006", "SL-001"]
     },
     {
       "id": "D-004",
-      "title": "望川渡",
-      "kind": "水域",
-      "status": "sealed",
+      "title": "卡斯蒂诺钟表区",
+      "status": "official",
       "version": "1.0",
-      "effectiveAt": "2026-09-01",
-      "updatedAt": "2026-11-08",
-      "visibility": "excerpt",
-      "tags": ["旧条例", "渡船", "封存"],
-      "summary": "河里漂着被废止的旧条例，捞起哪一条，哪一条就在别处重新生效。",
+      "effectiveAt": "2026-11-01",
+      "updatedAt": "2026-12-21",
+      "visibility": "full",
+      "tags": ["钟表", "时间债", "大学", "锚点"],
+      "summary": "时间必须被记录与遵守，公共钟楼为法则锚点，约定时间未到者被「时间债」标记。",
       "law": {
-        "core": "河面漂浮着被废止的旧条例。捞起一条，它会在最近的水域重新生效。",
-        "cost": "捞条例的人，会有一位户籍上的人被划去名字——被划去的是谁，捞的人不会记得。",
-        "loophole": "不捞，只念。念出条文的人可以临时使用一次，代价是忘了自己念过。",
-        "boundary": "渡口下游三公里至对岸灯塔之间；上岸即止。"
+        "core": "时间必须被记录与遵守，公共钟楼为法则锚点，约定时间未到者被「时间债」标记。",
+        "cost": "违反时间规则者失去等量时间——衰老加速、记忆缺失、或被他人遗忘一段时间。",
+        "boundary": "钟楼停摆时法则松动；区外进入者前 24 小时不受约束。",
+        "loophole": "可「他人代偿时间」，代偿者须自愿，代偿关系可被钟表议会审查。",
+        "counter": "法则管理局可校准钟楼；片区协调局可介入时间债纠纷。"
+      },
+      "danger": 3,
+      "stability": "semi",
+      "manager": "钟表议会（斯蒂芬失踪后设临时管理人，后由文泽兼管，现任校长后移交）",
+      "adjacent": "接无名市场北侧、瓦尔哈海盗片区东侧、大罗尼亚黑帮片区西北",
+      "fanworkBoundary": "可写钟表法则、时间债、大学；不可解释钟楼停摆十三分钟的原因。",
+      "relatedIds": ["SL-001", "C-001", "C-002", "F-001"]
+    },
+    {
+      "id": "D-005",
+      "title": "瓦尔哈海盗片区",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-11-12",
+      "updatedAt": "2026-12-14",
+      "visibility": "full",
+      "tags": ["战利品", "荣耀时限", "海盗"],
+      "summary": "掠夺即荣耀，资源靠战利品分配，不事生产。",
+      "law": {
+        "core": "掠夺即荣耀，资源靠战利品分配，不事生产。",
+        "cost": "战利品需在「荣耀时限」内使用，过期失效；失败者被剥夺姓名。",
+        "boundary": "不劫掠同片区居民；GD 规则内不攻击平民。",
+        "loophole": "战利品可「赠予」洗白。",
+        "counter": "市政厅贸易与资源局可封锁其战利品流通。"
       },
       "danger": 4,
-      "stability": 37,
-      "relatedIds": ["C-004", "FR-003"]
+      "stability": "semi",
+      "manager": "海盗头目（待命名）",
+      "adjacent": "接卡斯蒂诺东侧",
+      "fanworkBoundary": "可写战利品文化、荣耀时限；不可写其已征服卡斯蒂诺。",
+      "relatedIds": ["SL-001"]
+    },
+    {
+      "id": "D-006",
+      "title": "大罗尼亚黑帮片区",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-11-16",
+      "updatedAt": "2026-12-13",
+      "visibility": "full",
+      "tags": ["契约", "追债", "黑帮"],
+      "summary": "契约即法律，所有交易以「契约」绑定，违约者被法则追债。",
+      "law": {
+        "core": "契约即法律，所有交易以「契约」绑定，违约者被法则追债。",
+        "cost": "契约可被继承——父债子偿，直到还清。",
+        "boundary": "契约须双方自愿签署；不约束未签约者。",
+        "loophole": "契约文本可被解释性操纵。",
+        "counter": "钟表议会可审查契约时间条款；法则管理局可裁定明显失衡契约。"
+      },
+      "danger": 4,
+      "stability": "unstable",
+      "manager": "黑帮头目（待命名）",
+      "adjacent": "接卡斯蒂诺西北、无名市场东北",
+      "fanworkBoundary": "可写契约追债、继承债；不可写其已合法化时间债贸易。",
+      "relatedIds": ["SL-001"]
     }
   ],
   "characters": [
     {
       "id": "C-001",
-      "name": "陈默",
-      "author": "山雀",
-      "identity": "梧桐里 4 单元承租人（该单元不存在）",
-      "districtId": "D-003",
+      "name": "文泽",
       "status": "official",
       "version": "1.0",
-      "effectiveAt": "2026-12-01",
-      "updatedAt": "2026-12-19",
+      "effectiveAt": "2026-12-18",
+      "updatedAt": "2026-12-22",
       "visibility": "full",
-      "tags": ["居民", "可互动"],
-      "summary": "把话寄存在别人影子里的人，每寄存一次，忘掉一个字。",
+      "tags": ["卡斯蒂诺", "指挥官", "大学校长"],
+      "identity": "卡斯蒂诺指挥官 → 卡斯蒂诺大学首任校长",
+      "districtId": "D-004",
+      "tier": "片区高级人员（GD 规则中的高级人员）",
+      "summary": "三战三胜的卡斯蒂诺指挥官，战后选择用大学换和平；每次预判都以自身时间代偿。",
       "ability": {
-        "name": "寄存",
-        "effect": "可以把一句话寄存在别人的影子里，最多三天。",
-        "cost": "每寄存一次，自己忘掉这句话的第一个字。",
-        "weakness": "正午影子最短时失效；没有影子的人无法寄存。"
+        "name": "时间债预判",
+        "effect": "可利用钟表区法则标记预判敌方行动，在约定时间点设伏。",
+        "cost": "每次使用以自身时间代偿，战后短期衰老或记忆缺失。"
       },
-      "retirement": "open",
-      "relatedIds": ["D-003", "SL-001"]
+      "weakness": "不擅长非 GD 冲突（渗透、暗杀、舆论战）；对斯蒂芬失踪有执念，可能被利用；记忆缺失在累积。",
+      "retirement": "接受重伤，不接受无授权死亡",
+      "checks": "指挥官与校长不得长期兼任；校长不得任钟表议员。",
+      "fanworkBoundary": "可写其记忆缺失、指挥决策；不可写其解释斯蒂芬失踪真相。",
+      "relatedIds": ["SL-001", "D-004", "F-001"]
     },
     {
       "id": "C-002",
-      "name": "许知更",
-      "author": "松间",
-      "identity": "老北站夜班值班员，工号 0317",
-      "districtId": "D-001",
-      "status": "official",
-      "version": "1.0",
-      "effectiveAt": "2026-10-15",
-      "updatedAt": "2026-12-18",
-      "visibility": "full",
-      "tags": ["职工", "夜班"],
-      "summary": "报站的人，自己先忘了来处。",
-      "ability": {
-        "name": "报站",
-        "effect": "只要他报出一个站名，下一班车就会在那里停一次。",
-        "cost": "每报一个不存在的站名，他忘掉一个真实站名。",
-        "weakness": "同一个站名一天只能报一次；无人应答时报站失效。"
-      },
-      "retirement": "plot",
-      "relatedIds": ["D-001", "SL-001"]
-    },
-    {
-      "id": "C-003",
-      "name": "江小满",
-      "author": "松间",
-      "identity": "第九中学高二（3）班学生，现年级第一",
-      "districtId": "D-002",
-      "status": "official",
-      "version": "0.9",
-      "effectiveAt": "2026-11-20",
-      "updatedAt": "2026-12-16",
-      "visibility": "full",
-      "tags": ["学生", "排名"],
-      "summary": "可以借坐别人的位子，用一次对方已公布的排名。",
-      "ability": {
-        "name": "借位",
-        "effect": "可以坐到别人的座位上，借用对方一次已公布的排名。",
-        "cost": "归还座位时，对方拿回属于你的那个名次。",
-        "weakness": "只能借靠窗的座位；空座位无法借用。"
-      },
-      "retirement": "open",
-      "relatedIds": ["D-002"]
-    },
-    {
-      "id": "C-004",
-      "name": "阿渡",
-      "author": "迟野",
-      "identity": "望川渡摆渡人，摆龄不详",
-      "districtId": "D-004",
+      "name": "西弗·斯蒂芬",
       "status": "sealed",
+      "statusNote": "失踪",
       "version": "1.0",
-      "effectiveAt": "2026-09-05",
-      "updatedAt": "2026-11-02",
+      "effectiveAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
       "visibility": "full",
-      "tags": ["摆渡", "封存区"],
-      "summary": "捞起旧条例的人，名字会淡一分。",
+      "tags": ["钟表议会", "创建者", "缺席"],
+      "identity": "叙事者会议成员（缺席） / 卡斯蒂诺创建者、钟楼初代守钟人",
+      "districtId": "D-004",
+      "tier": "高级人员",
+      "summary": "以 IC 身份为卡斯蒂诺立下钟楼锚点，基线 130 年失踪；档案只记录失踪，不写原因。",
       "ability": {
-        "name": "捞条",
-        "effect": "能从河里捞起一条已废止的旧条例，让它生效一次。",
-        "cost": "每捞一次，户籍上自己的名字淡一分。",
-        "weakness": "不能捞自己参与制定的条例；河面起雾时失效。"
+        "name": "立序",
+        "effect": "以 IC 身份为片区设定法则锚点（钟楼）。",
+        "cost": "锚点建立后与自身绑定，锚点异常时自身受牵连。",
+        "boundary": "只能建立，不能随意修改；修改需钟表议会与叙事者会议双重确认。"
       },
-      "retirement": "closed",
-      "relatedIds": ["D-004", "FR-003"]
+      "weakness": "缺席，不可直接出场；失踪原因未决。",
+      "retirement": "已退场（失踪），回归需叙事者会议裁定",
+      "fanworkBoundary": "可写其失踪前的片段、遗留物；不可写其失踪真相或回归正典。",
+      "relatedIds": ["SL-001", "D-004", "F-001", "M-001"]
+    },
+    {
+      "id": "C-000",
+      "name": "市长（空位）",
+      "status": "draft",
+      "version": "0.1",
+      "effectiveAt": "",
+      "updatedAt": "2026-12-01",
+      "visibility": "full",
+      "tags": ["空位", "IC 角色"],
+      "identity": "市政厅市长 · 待任命",
+      "districtId": "",
+      "tier": "IC 角色",
+      "summary": "市长为 IC 角色，由叙事者会议任命，当前待任命。角色卡模板见新人入口。",
+      "ability": null,
+      "weakness": "",
+      "retirement": "—",
+      "vacancy": true,
+      "relatedIds": []
     }
   ],
   "storylines": [
@@ -756,199 +995,229 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
       "updatedAt": "2026-12-20",
       "visibility": "full",
       "order": 1,
-      "era": "第一判例",
-      "tags": ["建城", "钟表", "全城事件"],
-      "relatedIds": ["D-001", "D-003", "C-001", "C-002"],
-      "summary": "全城钟表在整点齐鸣，随后同时停摆；没有人能证明哪一只钟先响。",
-      "precedents": [
-        "全市钟表同时停摆期间达成的约定，视为已履行。",
-        "钟表停摆的时段，不计入任何期限。"
+      "grade": "L4",
+      "gradeLabel": "L4 神圣故事线",
+      "span": "基线 100 年—130 年+",
+      "type": "建区—危机—战争—和平—正史",
+      "districts": ["D-004", "D-005", "D-006", "南方片区群诸片区", "市政厅"],
+      "coreCharacters": ["C-002", "C-001"],
+      "tags": ["建区", "钟表", "GD", "大学", "正史"],
+      "summary": "一个叙事者建起钟表区，他失踪后，指挥官三战三胜，却选择用大学换和平。",
+      "acts": [
+        {
+          "label": "第一幕 · 建区",
+          "paragraphs": [
+            "基线 100 年，西弗·斯蒂芬以 IC 身份创建卡斯蒂诺钟表区，在混乱的南方片区群立下「时间必须被记录与遵守」的法则。钟楼成为法则锚点。三十年间，卡斯蒂诺成为文明、智慧的秩序孤岛。"
+          ]
+        },
+        {
+          "label": "第二幕 · 失踪",
+          "paragraphs": [
+            "基线 130 年，斯蒂芬失踪。当夜钟楼停摆十三分钟。官方档案只记录「失踪」，不写原因。文泽接任指挥官。南方势力开始觊觎钟楼控制权。"
+          ]
+        },
+        {
+          "label": "第三幕 · 三战",
+          "paragraphs": [
+            "GD-001：瓦尔哈海盗要求钟楼校准权，文泽击退。代价：钟楼停摆 3 分钟，两名钟卫退场。",
+            "GD-002：大罗尼亚黑帮要求时间债贸易特权，文泽击退。代价：文泽使用时间代偿，战后短期记忆缺失。",
+            "GD-003：两方联军要求钟楼共管，文泽击退。代价：钟楼停摆 13 分钟——与斯蒂芬失踪夜相同。文泽不在场，事后拒绝解释。"
+          ]
+        },
+        {
+          "label": "第四幕 · 大学",
+          "paragraphs": [
+            "文泽明白 GD 的和平不长久。他推动建立卡斯蒂诺大学，向全南方片区群开放，改旧习、立共识。大学设学生豁免、评议会、跨片区课程。文泽任首任校长。南方片区群渐渐和平，大学成为共同骄傲。"
+          ]
+        },
+        {
+          "label": "第五幕 · 正史",
+          "paragraphs": [
+            "叙事者会议提名大学线为神圣故事线候选，公示后转正。文泽作为第一位校长被计入正史。「钟表齐鸣之时」成为南方片区群对这段历史的共同称呼——但它到底指 GD-003 胜利后的钟声、大学开学的钟声，还是某个尚未发生的时刻，档案不解释。"
+          ]
+        }
       ],
-      "body": [
-        "某日整点，城中所有钟表同时鸣响。九下之后，它们停在同一个时刻，再未走动。",
-        "鸣响开始时，老北站的末班车正驶出站台；梧桐里 4 单元门口的包裹，在那一分钟里无人认领。",
-        "市政厅当日发布第一号判例：停摆期间达成的约定，一律视为已履行；停摆的时段，不计入任何期限。",
-        "钟是谁拨停的，档案没有记载。"
-      ]
+      "precedents": [
+        { "no": "GD-001", "text": "卡斯蒂诺胜，瓦尔哈海盗标记「GD 败方」，一个剧情季内不得再申请。瓦尔哈海盗疑似攻击平民，待裁定。" },
+        { "no": "GD-002", "text": "卡斯蒂诺胜，大罗尼亚黑帮标记「GD 败方」。大罗尼亚疑似伪造钟表登记，待裁定。" },
+        { "no": "GD-003", "text": "卡斯蒂诺胜，叙事者会议裁定文泽为「钟楼守护者」。联军内讧撤出。" },
+        { "no": "SL-001", "text": "叙事者会议提名、公示七日、终审通过，升格为神圣故事线。附注：本故事线不宣称斯蒂芬失踪真相；钟楼两次停摆十三分钟列为未决事项。" }
+      ],
+      "relatedIds": ["D-004", "D-005", "D-006", "C-001", "C-002", "F-001", "M-001", "M-002", "M-003"]
     }
   ],
   "fragments": [
     {
-      "id": "FR-001",
-      "title": "停在九点的三只钟",
-      "kind": "观测",
-      "source": "档案馆·丙库·第 12 架",
-      "reliability": "B",
+      "id": "F-001",
+      "title": "钟楼两次停摆十三分钟",
       "status": "official",
+      "statusNote": "未决事项",
       "version": "1.0",
       "effectiveAt": "2026-12-20",
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-23",
       "visibility": "full",
-      "tags": ["SL-001", "钟表"],
-      "summary": "城南三处钟面同时停在九点，走时机构均无损坏。",
-      "relatedIds": ["SL-001"],
-      "body": [
-        "城南三处钟面——老北站站厅、第九中学钟楼、望川渡候船亭——均停在九点整。",
-        "拆检记录：齿轮完好，发条有余量，无外力痕迹。",
-        "三只钟的出厂编号相连，档案中查不到采购记录。"
-      ]
-    },
-    {
-      "id": "FR-002",
-      "title": "「总规」的抄本",
-      "kind": "假说",
-      "source": "民间口述，未核实",
-      "reliability": "C",
-      "status": "trial",
-      "version": "0.3",
-      "effectiveAt": "2026-12-05",
-      "updatedAt": "2026-12-02",
-      "visibility": "full",
-      "tags": ["SL-001", "总规"],
-      "summary": "有居民称，各片区的条例都抄自同一份从未示人的文件。",
-      "relatedIds": ["SL-001"],
-      "body": [
-        "多名居民独立提及「洛辰市城市总体规划」一名，但无人能出示原本或抄本。",
-        "一位片区长称，其条例末尾的编号格式，与「抄本第几页」的写法一致。",
-        "本条目仅为假说，不作解释。"
-      ]
-    },
-    {
-      "id": "FR-003",
-      "title": "第〇条残页",
-      "kind": "残页",
-      "source": "市政厅地下·残卷 0",
-      "reliability": "C",
-      "status": "sealed",
-      "version": "1.0",
-      "effectiveAt": "2026-10-01",
-      "updatedAt": "2026-12-10",
-      "visibility": "full",
-      "tags": ["总规", "残页"],
-      "summary": "残页仅存半行，落款日期被撕去，纸背盖着半枚印。",
-      "relatedIds": ["D-004"],
-      "body": [
-        "残页仅存半行：「……经研究，决定……」",
-        "落款日期被撕去；纸背盖着半枚印章，字迹不可辨。",
-        "残页的编号位置为空。"
-      ]
-    },
-    {
-      "id": "FR-004",
-      "title": "多出来的一栏时刻表",
-      "kind": "观测",
-      "source": "老北站站厅·告示板",
-      "reliability": "A",
-      "status": "official",
-      "version": "1.0",
-      "effectiveAt": "2026-12-10",
-      "updatedAt": "2026-12-19",
-      "visibility": "full",
-      "tags": ["老北站", "时刻表"],
-      "summary": "末班时刻表最下方多出一栏，站名一栏为空白。",
-      "relatedIds": ["D-001", "SL-001"],
-      "body": [
-        "张贴于老北站站厅的末班时刻表，最下方多出一栏。",
-        "该栏的站名位置为空白，发车时间写着 23:59。",
-        "值班员称，每天清晨这一栏都会被重新写上一次。"
-      ]
+      "tags": ["钟楼", "停摆", "未决"],
+      "source": "物证 / 档案记录",
+      "reliability": "高（有市政厅档案与钟表议会记录）",
+      "summary": "基线 130 年斯蒂芬失踪当夜、GD-003 战后，钟楼两次停摆十三分钟；两次文泽均不在场。",
+      "facts": [
+        "基线 130 年，斯蒂芬失踪当夜，钟楼停摆十三分钟。",
+        "GD-003 战后，钟楼再次停摆十三分钟，时长相同。",
+        "两次停摆期间，文泽均不在场；第二次停摆后他拒绝解释。",
+        "钟楼停摆期间，卡斯蒂诺法则松动，时间债标记暂时失效。"
+      ],
+      "hypothesis": "未定（不指向任何单一假说）",
+      "counter": "若发现钟楼机械故障记录，可推翻「法则异常」解释。",
+      "hooks": "调查钟楼、质疑文泽、钟表议会内部争议、南方势力借题发挥。",
+      "fanworkBoundary": "只可提交「碎片卡」或「假说卡」，不可提交「真相卡」。",
+      "relatedIds": ["SL-001", "C-001", "C-002", "D-004"]
     }
   ],
   "minutes": [
     {
-      "id": "MIN-2026-12",
-      "title": "第三次叙事者会议",
-      "session": 3,
-      "date": "2026-12-20",
-      "attendees": ["山雀", "松间", "迟野"],
+      "id": "M-001",
+      "title": "关于西弗·斯蒂芬缺席的处置决议",
       "status": "official",
       "version": "1.0",
-      "effectiveAt": "2026-12-20",
-      "updatedAt": "2026-12-20",
+      "effectiveAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
       "visibility": "full",
-      "tags": ["入志", "试行"],
-      "summary": "SL-001 入志；梧桐里 4 单元暂列无主区域，试行七日。",
+      "icDate": "基线 130 年",
+      "oocDate": "待填",
+      "attendees": ["第一叙事者", "常驻叙事者（待填）"],
+      "tags": ["缺席", "钟表议会"],
       "decisions": [
-        "通过 SL-001《钟表齐鸣之时》入《市志》，列为第一判例。",
-        "梧桐里 4 单元暂列「无主区域」，由梧桐里代管，试行七日。",
-        "FR-002 以「假说」级别公开，不作解释。"
+        "斯蒂芬叙事者席位保留，标记「缺席」。",
+        "其表决权暂由第一叙事者代管，直至回归或正式除名。",
+        "卡斯蒂诺钟表区由钟表议会设临时管理人，一个剧情季内完成正式推选。"
       ],
-      "relatedIds": ["SL-001", "D-003", "FR-002"],
       "body": [
-        "会议确认：SL-001 经全体当事人同意，叙事者会议 2/3 通过，准予入《市志》。",
-        "关于梧桐里 4 单元：试行期内不得改建、不得出租；期满由片区长提交续议。",
-        "关于起源碎片：只登记来源与可信度，不附任何解释性文字。"
-      ]
+        "斯蒂芬以 IC 身份创建卡斯蒂诺，其失踪属 IC 事件，不自动触发叙事者会议除名程序。涉及卡斯蒂诺的正典裁定，斯蒂芬须回避。"
+      ],
+      "relatedIds": ["C-002", "D-004", "SL-001"]
     },
     {
-      "id": "MIN-2026-11",
-      "title": "第二次叙事者会议",
-      "session": 2,
-      "date": "2026-11-08",
-      "attendees": ["山雀", "松间", "迟野"],
+      "id": "M-002",
+      "title": "片区决斗（GD）规则批准决议",
       "status": "official",
       "version": "1.0",
-      "effectiveAt": "2026-11-08",
-      "updatedAt": "2026-11-08",
+      "effectiveAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
       "visibility": "full",
-      "tags": ["试行", "封存"],
-      "summary": "梧桐里转正式；望川渡转入封存；第九中学试行十四日。",
+      "icDate": "都市建立初",
+      "oocDate": "待填",
+      "attendees": ["第一叙事者", "常驻叙事者（待填）"],
+      "tags": ["GD", "规则"],
       "decisions": [
-        "梧桐里条例由草案转为正式施行。",
-        "望川渡稳定度跌破 40，转入封存。",
-        "同意第九中学条例以 N1 级试行十四日。"
+        "批准 GD 为都市建立初期确立的有限战争方式。",
+        "两项铁律：不攻击平民；杀死对方高级人员者，己方须交出同等层级角色偿命，或接受等价片区级代价。",
+        "违规者标记「都市公敌」，全都市片区可拒绝其进入、交易与庇护。",
+        "GD 须经市政厅初审、叙事者会议终审；同一对片区一个剧情季内最多一次；不得用于吞并片区、不得裁定起源谜团。"
       ],
-      "relatedIds": ["D-002", "D-003", "D-004"],
       "body": [
-        "会议确认：梧桐里条例自即日起正式施行，版本号记为 1.2。",
-        "望川渡封存后，卷宗保留，不再修订，不作为现存依据。",
-        "第九中学试行期内，跨片区引用该条例须向叙事者会议备案。"
-      ]
+        "GD 是最后手段，须穷尽调解、听证、裁定后方可申请。"
+      ],
+      "relatedIds": ["SL-001", "D-005", "D-006"]
+    },
+    {
+      "id": "M-003",
+      "title": "关于《钟表齐鸣之时》升格为神圣故事线的裁定",
+      "status": "official",
+      "version": "1.0",
+      "effectiveAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "visibility": "full",
+      "icDate": "基线 130 年+",
+      "oocDate": "待填",
+      "attendees": ["第一叙事者", "常驻叙事者（待填）"],
+      "tags": ["SL-001", "升格"],
+      "decisions": [
+        "提名 SL-001 为神圣故事线候选，公示七日。",
+        "公示期无重大异议，终审通过，升格为 L4 神圣故事线。",
+        "附注：不宣称斯蒂芬失踪真相；钟楼两次停摆十三分钟列为未决事项；文泽被计入正史，但档案保留其记忆缺失与权力集中的争议记录。"
+      ],
+      "body": [
+        "神圣故事线为公共参考，非强制设定。任何成员可提交修正申请或平行解读。"
+      ],
+      "relatedIds": ["SL-001", "C-001", "C-002", "F-001"]
     }
-  ]
+  ],
+  "sections": []
 }
 </script>
 
-<script data-page-node-id="qK1Lst8ScvN34ADfR9JK7y" data-pnid-children="poUMB1Y0g0xRBhoKiyNVpn">
+<script data-page-node-id="hUiCUwrpa3Yyg5i6BpioMo" data-pnid-children="TMSkgzdWdBFoGQGtKgmx64">
 (function () {
   'use strict';
 
   /* ---------- 数据 ---------- */
   var DATA = JSON.parse(document.getElementById('archive-data').textContent);
-  DATA.site = DATA.site || {};
-  ['districts', 'characters', 'storylines', 'fragments', 'minutes'].forEach(function (k) {
-    DATA[k] = DATA[k] || [];
-  });
+  ['site', 'guide', 'charter', 'start'].forEach(function (k) { DATA[k] = DATA[k] || {}; });
+  ['districts', 'characters', 'storylines', 'fragments', 'minutes', 'sections'].forEach(function (k) { DATA[k] = DATA[k] || []; });
+  var GUIDE = DATA.guide;
+
+  var STATUS_ORDER = (GUIDE.statuses || []).map(function (s) { return s.key; });
+  var STATUS = {};
+  (GUIDE.statuses || []).forEach(function (s) { STATUS[s.key] = { label: s.label, meaning: s.meaning || '' }; });
+  if (!STATUS_ORDER.length) {
+    STATUS_ORDER = ['draft', 'trial', 'official', 'sealed'];
+    STATUS = { draft: { label: '草案' }, trial: { label: '试行' }, official: { label: '正式' }, sealed: { label: '封存' } };
+  }
+  var STAB_ORDER = (GUIDE.stability || []).map(function (s) { return s.key; });
+  var STAB = {};
+  (GUIDE.stability || []).forEach(function (s) { STAB[s.key] = s.label; });
+  var DANGER_LEVELS = GUIDE.dangerLevels || [];
+  var ROMAN = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
+  var VIS = { full: '全文', excerpt: '节录', sealed: '未解封' };
+  var CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 
   var app = document.getElementById('app');
 
-  var STATUS_ORDER = ['draft', 'trial', 'official', 'sealed'];
-  var STATUS = {
-    draft: { label: '草案' }, trial: { label: '试行' },
-    official: { label: '正式' }, sealed: { label: '封存' }
-  };
-  var VIS = { full: '全文', excerpt: '节录', sealed: '未解封' };
-  var DANGER = { 1: '平静', 2: '留意', 3: '危险', 4: '高危', 5: '禁入' };
-  var ROMAN = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
-  var RETIRE = { open: '可随时退场', plot: '需剧情退场', closed: '仅本人可注销' };
-  var RELIABILITY = { A: '可复现观测', B: '单一来源', C: '孤证或来源不明' };
-  var CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-
+  /* ---------- 栏目注册（内置 + 自定义） ---------- */
   var TYPES = {
-    districts: { label: '片区卷宗', short: '片区', en: 'DISTRICTS', route: 'districts', unit: '份', desc: '法则 · 代价 · 漏洞 · 边界' },
+    districts: { label: '片区卷宗', short: '片区', en: 'DISTRICTS', route: 'districts', unit: '份', desc: '法则 · 代价 · 边界 · 漏洞 · 反制' },
     characters: { label: '人物卷宗', short: '人物', en: 'CHARACTERS', route: 'characters', unit: '份', desc: '身份 · 特许 · 代价 · 弱点' },
     storylines: { label: '故事线', short: '故事线', en: 'STORYLINES', route: 'storylines', unit: '条', desc: '神圣故事线 · 入志 · 判例' },
     fragments: { label: '起源碎片', short: '碎片', en: 'FRAGMENTS', route: 'fragments', unit: '件', desc: '只记观测，不作解释' },
     minutes: { label: '会议纪要', short: '纪要', en: 'MINUTES', route: 'minutes', unit: '篇', desc: '叙事者会议的公开决议' }
   };
-  var TYPE_ORDER = ['districts', 'characters', 'storylines', 'fragments', 'minutes'];
+  var CORE_TYPES = ['districts', 'characters', 'storylines', 'fragments', 'minutes'];
+  var TYPE_ORDER = CORE_TYPES.slice();
+  var CUSTOM_TYPES = [];
+  var RESERVED = { home: 1, guide: 1, charter: 1, start: 1 };
+
+  DATA.sections.forEach(function (sec) {
+    if (!sec || !sec.key) return;
+    var key = String(sec.key);
+    if (TYPES[key] || RESERVED[key] || !/^[a-z0-9][a-z0-9-]*$/.test(key)) return;
+    sec.entries = (sec.entries || []).filter(function (e) { return e && e.id; });
+    DATA[key] = sec.entries;
+    TYPES[key] = {
+      label: sec.title || key, short: sec.short || sec.nav || sec.title || key, en: sec.eyebrow || '',
+      route: key, unit: sec.unit || '份', desc: sec.desc || '', custom: true, section: sec
+    };
+    TYPE_ORDER.push(key);
+    CUSTOM_TYPES.push(key);
+  });
 
   var ALL = [];
-  TYPE_ORDER.forEach(function (type) {
-    DATA[type].forEach(function (e) { ALL.push({ type: type, e: e }); });
-  });
   var BY_ID = {};
-  ALL.forEach(function (x) { BY_ID[String(x.e.id).toUpperCase()] = x; });
+  TYPE_ORDER.forEach(function (type) {
+    (DATA[type] || []).forEach(function (e) {
+      if (!e || !e.id) return;
+      if (TYPES[type].custom) {
+        if (!e.status) e.status = 'draft';
+        if (!e.version) e.version = '1.0';
+        if (!e.visibility) e.visibility = 'full';
+        if (!e.tags) e.tags = [];
+        if (!e.relatedIds) e.relatedIds = [];
+      }
+      var x = { type: type, e: e };
+      ALL.push(x);
+      BY_ID[String(e.id).toUpperCase()] = x;
+    });
+  });
+
   function byId(id) { return BY_ID[String(id || '').toUpperCase()] || null; }
   function href(type, id) { return '#/' + TYPES[type].route + '/' + String(id).toLowerCase(); }
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -957,58 +1226,89 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function numOf(id) { var m = String(id).match(/(\d+)\s*$/); return m ? Number(m[1]) : 0; }
 
-  /* ---------- 筛选配置 ---------- */
+  /* ---------- 筛选 ---------- */
+  var STATUS_FILTER = {
+    param: 'status', label: '状态',
+    get: function (x) { return x.status || ''; },
+    labelify: function (v) { return (STATUS[v] && STATUS[v].label) || v; }
+  };
   var FILTERS = {
     districts: [
-      { param: 'kind', label: '类型', get: function (x) { return x.kind; }, labelify: function (v) { return v; } },
-      { param: 'danger', label: '危险度', get: function (x) { return String(x.danger); }, labelify: function (v) { return (ROMAN[Number(v)] || v) + ' · ' + (DANGER[v] || ''); } },
-      { param: 'status', label: '状态', get: function (x) { return x.status; }, labelify: function (v) { return STATUS[v] ? STATUS[v].label : v; } }
+      { param: 'danger', label: '危险等级', get: function (x) { return x.danger == null ? '' : String(x.danger); }, labelify: function (v) { return (ROMAN[Number(v)] || v) + ' 刻'; } },
+      { param: 'stability', label: '稳定度', get: function (x) { return x.stability || ''; }, labelify: function (v) { return STAB[v] || v; } },
+      STATUS_FILTER
     ],
     characters: [
-      { param: 'district', label: '所属片区', get: function (x) { return x.districtId; }, labelify: function (v) { var d = byId(v); return d ? d.e.title : v; } },
-      { param: 'retirement', label: '退场', get: function (x) { return x.retirement; }, labelify: function (v) { return RETIRE[v] || v; } },
-      { param: 'status', label: '状态', get: function (x) { return x.status; }, labelify: function (v) { return STATUS[v] ? STATUS[v].label : v; } }
+      { param: 'district', label: '所属片区', get: function (x) { return x.districtId || ''; }, labelify: function (v) { var d = byId(v); return d ? d.e.title : v; } },
+      STATUS_FILTER
     ],
-    fragments: [
-      { param: 'kind', label: '类别', get: function (x) { return x.kind; }, labelify: function (v) { return v; } },
-      { param: 'reliability', label: '可信度', get: function (x) { return x.reliability; }, labelify: function (v) { return v + ' · ' + (RELIABILITY[v] || ''); } }
-    ]
+    storylines: [],
+    fragments: [],
+    minutes: []
   };
 
+  function filtersFor(type) {
+    if (TYPES[type] && TYPES[type].custom) {
+      return [
+        { param: 'tag', label: '标签', get: function (x) { return x.tags || []; }, labelify: function (v) { return v; } },
+        STATUS_FILTER
+      ];
+    }
+    return FILTERS[type] || [];
+  }
+
   function sortVals(param, vals) {
-    if (param === 'status') return vals.sort(function (a, b) { return STATUS_ORDER.indexOf(a) - STATUS_ORDER.indexOf(b); });
     if (param === 'danger') return vals.sort(function (a, b) { return Number(a) - Number(b); });
+    if (param === 'status') return vals.sort(function (a, b) { return STATUS_ORDER.indexOf(a) - STATUS_ORDER.indexOf(b); });
+    if (param === 'stability') return vals.sort(function (a, b) { return STAB_ORDER.indexOf(a) - STAB_ORDER.indexOf(b); });
     return vals.sort(function (a, b) { return String(a).localeCompare(String(b), 'zh-Hans-CN'); });
   }
 
-  function filterItems(type, params) {
-    params = params || new URLSearchParams();
-    var items = DATA[type].slice();
-    (FILTERS[type] || []).forEach(function (conf) {
-      var val = params.get(conf.param);
-      if (val !== null && val !== '') {
-        items = items.filter(function (x) { return String(conf.get(x)) === val; });
-      }
-    });
-    if (!params.get('status')) items = items.filter(function (x) { return x.status !== 'draft'; });
+  function sortItems(type, items) {
     if (type === 'storylines') {
       items.sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.id).localeCompare(String(b.id)); });
     } else if (type === 'minutes') {
-      items.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+      items.sort(function (a, b) { return numOf(b.id) - numOf(a.id) || String(b.id).localeCompare(String(a.id)); });
+    } else if (type === 'districts' || type === 'characters' || type === 'fragments') {
+      items.sort(function (a, b) { return numOf(a.id) - numOf(b.id) || String(a.id).localeCompare(String(b.id)); });
     } else {
-      items.sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+      items.sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999) || String(a.id).localeCompare(String(b.id)); });
     }
     return items;
   }
 
+  function filterItems(type, params) {
+    params = params || new URLSearchParams();
+    var items = (DATA[type] || []).slice();
+    filtersFor(type).forEach(function (conf) {
+      var val = params.get(conf.param);
+      if (val !== null && val !== '') {
+        items = items.filter(function (x) {
+          var g = conf.get(x);
+          return Array.isArray(g) ? g.indexOf(val) >= 0 : String(g) === val;
+        });
+      }
+    });
+    if (!params.get('status')) items = items.filter(function (x) { return x.status !== 'draft'; });
+    return sortItems(type, items);
+  }
+
   function filterBar(type, params) {
     var rows = [];
-    (FILTERS[type] || []).forEach(function (conf) {
+    filtersFor(type).forEach(function (conf) {
       var cur = params.get(conf.param) || '';
-      var vals = sortVals(conf.param, Array.from(new Set(DATA[type].map(conf.get).filter(function (v) {
-        return v !== undefined && v !== null && v !== '';
-      }))));
+      var vals = [];
+      (DATA[type] || []).forEach(function (x) {
+        var v = conf.get(x);
+        if (Array.isArray(v)) {
+          v.forEach(function (t) { if (t && vals.indexOf(t) < 0) vals.push(t); });
+        } else if (v !== undefined && v !== null && v !== '') {
+          if (vals.indexOf(v) < 0) vals.push(v);
+        }
+      });
+      vals = sortVals(conf.param, vals);
       if (vals.length < 2 && !cur) return;
       var chips = ['<button class="chip" type="button" data-fkey="' + conf.param + '" data-fval="" aria-pressed="' + (cur === '') + '">全部</button>'];
       vals.forEach(function (v) {
@@ -1022,24 +1322,38 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
 
   /* ---------- 通用组件 ---------- */
   function statusStamp(status, size) {
-    var s = STATUS[status] || { label: status || '' };
+    var s = STATUS[status] || { label: String(status || '') };
     return '<span class="stamp stamp--' + esc(status || 'draft') + (size ? ' stamp--' + size : '') + '">' + esc(s.label) + '</span>';
   }
   function ticks(n, size) {
     n = Number(n) || 0;
     var cls = 'ticks' + (size ? ' ticks--' + size : '') + (n >= 4 ? ' ticks--alert' : '');
-    var out = '<span class="' + cls + '" role="img" aria-label="危险度 ' + n + '，共 5 级">';
+    var out = '<span class="' + cls + '" role="img" aria-label="危险等级 ' + n + '，共 5 级">';
     for (var i = 1; i <= 5; i++) out += '<i' + (i <= n ? ' class="on"' : '') + '></i>';
     return out + '</span>';
   }
-  function bar(v, size) {
-    v = Math.max(0, Math.min(100, Number(v) || 0));
-    return '<span class="bar' + (size ? ' bar--' + size : '') + (v < 40 ? ' is-low' : '') + '" role="img" aria-label="稳定度 ' + v + '，满分 100"><i style="width:' + v + '%"></i></span>';
+  function dangerNote(n) {
+    var l = DANGER_LEVELS[Number(n) - 1];
+    return l && l.note ? l.note : '';
+  }
+  function scaleText(d) {
+    return (ROMAN[d.danger] || '—') + '刻 · ' + (STAB[d.stability] || '—');
+  }
+  function stabTrack(cur) {
+    return '<div class="stab-track" role="img" aria-label="稳定度 ' + esc((cur && STAB[cur]) || '四态') + '">' + STAB_ORDER.map(function (k) {
+      var on = k === cur;
+      var bad = k === 'unstable' || k === 'lost';
+      return '<span class="stab-cell' + (on ? ' is-on' : '') + (on && bad ? ' is-bad' : '') + '">' + esc(STAB[k] || k) + '</span>';
+    }).join('') + '</div>';
   }
   function metaHtml(pairs) {
-    var cls = pairs.length === 5 ? ' meta-grid--five' : '';
-    return '<dl class="meta-grid' + cls + '">' + pairs.map(function (p) {
+    return '<dl class="meta-grid">' + pairs.map(function (p) {
       return '<div class="meta-item"><dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  function kvList(pairs) {
+    return '<dl class="kv-list">' + pairs.map(function (p) {
+      return '<div class="kv-item"><dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd></div>';
     }).join('') + '</dl>';
   }
   function visibilityNote(e) {
@@ -1073,8 +1387,9 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
     var seen = {};
     function add(x) {
       if (!x || x.e.id === entry.id) return;
-      if (seen[x.e.id]) return;
-      seen[x.e.id] = true;
+      var k = String(x.e.id).toUpperCase();
+      if (seen[k]) return;
+      seen[k] = true;
       list.push(x);
     }
     (entry.relatedIds || []).forEach(function (id) { add(byId(id)); });
@@ -1101,8 +1416,21 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
   function listHead(eyebrow, title, desc) {
     return '<header class="page-head"><p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="page-title">' + esc(title) + '</h1><p class="page-desc">' + esc(desc) + '</p></header>';
   }
-  function emptyState(msg) {
-    return '<div class="empty">' + esc(msg) + ' <button class="chip" type="button" data-fkey="__reset" data-fval="">清除全部筛选</button></div>';
+  function emptyState(msg, params) {
+    var has = false;
+    if (params && typeof params.forEach === 'function') params.forEach(function () { has = true; });
+    return '<div class="empty">' + esc(msg) + (has ? ' <button class="chip" type="button" data-fkey="__reset" data-fval="">清除全部筛选</button>' : '') + '</div>';
+  }
+  function fanworkSection(text) {
+    return '<section class="entry-section"><h2 class="section-label">二创边界</h2><div class="note-bar">' + esc(text) + '</div></section>';
+  }
+  function countEntries(type) {
+    return (DATA[type] || []).filter(function (x) { return x.status !== 'draft'; }).length;
+  }
+  function linkById(id) {
+    var t = byId(id);
+    if (!t) return esc(id);
+    return '<a class="inline-link" href="' + href(t.type, t.e.id) + '">' + esc(t.e.title || t.e.name || id) + '</a>';
   }
 
   /* ---------- 首页 ---------- */
@@ -1130,45 +1458,54 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
 
   function viewHome() {
     var site = DATA.site;
-    var year = String(site.updatedAt || '').slice(0, 4) || '2026';
-    var storylineSorted = DATA.storylines.slice().sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
-    var featured = storylineSorted[0];
-    var counts = {
-      districts: DATA.districts.length, characters: DATA.characters.length,
-      storylines: DATA.storylines.length, fragments: DATA.fragments.length, minutes: DATA.minutes.length
-    };
-    var stats = TYPE_ORDER.map(function (k) {
-      return '<div class="stat"><dt class="stat__label">' + TYPES[k].label + '</dt><dd class="stat__num">' + pad2(counts[k]) + '</dd></div>';
+    var year = String(site.updatedAt || '').slice(0, 4) || '';
+    var leadHtml = Array.isArray(site.lead) ? site.lead.map(esc).join('<br>') : esc(site.lead || '');
+
+    var counts = {};
+    CORE_TYPES.forEach(function (k) { counts[k] = countEntries(k); });
+    var stats = CORE_TYPES.map(function (k) {
+      return '<div class="stat"><dt class="stat__label">' + esc(TYPES[k].short) + '</dt><dd class="stat__num">' + pad2(counts[k]) + '</dd></div>';
     }).join('');
+
     var indexRows = TYPE_ORDER.map(function (k, i) {
-      return '<a class="index-row" href="#/' + TYPES[k].route + '"><span class="index-row__no">' + pad2(i + 1) + '</span><span class="index-row__name">' + TYPES[k].label + '</span><span class="index-row__en">' + TYPES[k].en + '</span><span class="index-row__desc">' + TYPES[k].desc + '</span><span class="index-row__count">' + pad2(counts[k]) + ' ' + TYPES[k].unit + '</span><span class="index-row__arrow" aria-hidden="true">→</span></a>';
+      return '<a class="index-row" href="#/' + TYPES[k].route + '"><span class="index-row__no">' + pad2(i + 1) + '</span><span class="index-row__name">' + esc(TYPES[k].label) + '</span><span class="index-row__en">' + esc(TYPES[k].en) + '</span><span class="index-row__desc">' + esc(TYPES[k].desc) + '</span><span class="index-row__count">' + pad2(countEntries(k)) + ' ' + esc(TYPES[k].unit) + '</span><span class="index-row__arrow" aria-hidden="true">→</span></a>';
     }).join('');
+
+    var sorted = DATA.storylines.slice().sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
+    var featured = null;
+    sorted.forEach(function (s) { if (!featured && s.status === 'official') featured = s; });
+    if (!featured && sorted.length) featured = sorted[0];
+
     var feature = '';
     if (featured) {
       feature = '<a class="feature-card" href="' + href('storylines', featured.id) + '">' +
-        '<span class="feature-card__no" aria-hidden="true">' + pad2(Number(featured.order) || Number(String(featured.id).split('-').pop()) || 1) + '</span>' +
-        '<span class="feature-card__body"><span class="label">神圣故事线 · ' + esc(featured.era || '已入志') + '</span>' +
+        '<span class="feature-card__no" aria-hidden="true">' + pad2(Number(featured.order) || numOf(featured.id) || 1) + '</span>' +
+        '<span class="feature-card__body"><span class="label">' + esc(featured.gradeLabel || '神圣故事线') + '</span>' +
         '<span class="feature-card__title">' + esc(featured.title) + '</span>' +
         '<span class="feature-card__summary">' + esc(featured.summary) + '</span>' +
-        '<span class="feature-card__meta">生效 ' + esc(featured.effectiveAt) + ' · 关联 ' + (featured.relatedIds || []).length + ' 份卷宗</span></span>' +
-        statusStamp(featured.status, 'lg') + '</a>';
+        '<span class="feature-card__meta">生效 ' + esc(featured.effectiveAt || '—') + ' · 关联 ' + (featured.relatedIds || []).length + ' 份卷宗</span></span>' +
+        statusStamp(featured.status, 'lg') + '</a>' +
+        (site.storylineVacancy ? '<p class="section-note">' + esc(site.storylineVacancy) + '</p>' : '');
     }
+
     var recent = ALL.slice().sort(function (a, b) {
-      return String(b.e.updatedAt || '').localeCompare(String(a.e.updatedAt || '')) || String(a.e.id).localeCompare(String(b.e.id));
+      var da = String(a.e.updatedAt || ''), db = String(b.e.updatedAt || '');
+      if (da !== db) return db.localeCompare(da);
+      return String(a.e.id).localeCompare(String(b.e.id));
     }).slice(0, 5);
     var recentRows = recent.map(function (x) {
       var t = TYPES[x.type];
-      return '<li class="recent-row"><a href="' + href(x.type, x.e.id) + '"><span class="recent__id">' + esc(x.e.id) + '</span><span class="recent__title">' + esc(x.e.title || x.e.name) + '</span><span class="recent__type">' + esc(t.short) + '</span><span class="recent__date">' + esc(x.e.updatedAt || '') + '</span></a></li>';
+      return '<li class="recent-row"><a href="' + href(x.type, x.e.id) + '"><span class="recent__id">' + esc(x.e.id) + '</span><span class="recent__title">' + esc(x.e.title || x.e.name || x.e.id) + '</span><span class="recent__type">' + esc(t.short) + '</span><span class="recent__date">' + esc(x.e.updatedAt || '') + '</span></a></li>';
     }).join('');
 
     return '<div class="home">' +
       '<section class="hero"><div class="wrap hero__grid">' +
-      '<div class="hero__main"><p class="eyebrow">公开档案 · ' + esc(site.edition || '第 1 辑') + ' · ' + esc(year) + '</p>' +
+      '<div class="hero__main"><p class="eyebrow">公开档案 · ' + esc(site.edition || '') + ' · ' + esc(year) + '</p>' +
       '<h1 class="hero__title">' + esc(site.title || '洛辰都市档案局') + '</h1>' +
       '<p class="hero__en">' + esc(site.en || 'LUOCHEN ARCHIVE') + '</p>' +
-      '<p class="lead">一座被「收回」的城市，每个片区都有自己的条例。<br>条例有代价，也有漏洞。</p>' +
+      '<p class="lead">' + leadHtml + '</p>' +
       '<p class="hero__origin">' + esc(site.origin || '') + '</p>' +
-      '<p class="hero__status"><span class="dot" aria-hidden="true"></span>起源未决 · 档案持续解封中</p></div>' +
+      '<p class="hero__status"><span class="dot" aria-hidden="true"></span>' + esc(site.statusLine || '起源未决') + '</p></div>' +
       '<div class="hero__dial" aria-hidden="true">' + heroDial() + '</div>' +
       '</div><div class="wrap"><dl class="stats" aria-label="馆藏统计">' + stats + '</dl></div></section>' +
       (feature ? '<section class="section"><div class="wrap"><div class="section-head"><div class="section-head__left"><span class="section-no">01</span><h2>神圣故事线</h2></div><a class="section-link" href="#/storylines">全部故事线 →</a></div>' + feature + '</div></section>' : '') +
@@ -1178,77 +1515,73 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
       '</div>';
   }
 
-  /* ---------- 列表页 ---------- */
+  /* ---------- 列表卡片 ---------- */
   function districtCard(d) {
     return '<a class="case-card" href="' + href('districts', d.id) + '">' +
       '<div class="case-card__top"><span class="id-code">' + esc(d.id) + '</span>' + statusStamp(d.status) + '</div>' +
       '<h3 class="case-card__title">' + esc(d.title) + '</h3>' +
       '<p class="case-card__summary">' + esc(d.summary) + '</p>' +
-      '<div class="case-card__gauges"><span class="gauge-inline"><span class="gauge-label">危险</span>' + ticks(d.danger) + '<span class="gauge-val">' + esc(DANGER[d.danger] || '') + '</span></span>' +
-      '<span class="gauge-inline"><span class="gauge-label">稳定</span>' + bar(d.stability) + '<span class="gauge-val">' + esc(d.stability) + '</span></span></div>' +
-      '<div class="case-card__foot"><span class="tag">' + esc(d.kind) + '</span><span class="case-card__more">查看卷宗 →</span></div></a>';
+      '<div class="case-card__gauges"><span class="gauge-inline"><span class="gauge-label">刻度</span>' + ticks(d.danger) + '<span class="gauge-val">' + esc(scaleText(d)) + '</span></span></div>' +
+      '<div class="case-card__foot"><span class="tag">' + esc((d.tags || [])[0] || '片区') + '</span><span class="case-card__more">查看卷宗 →</span></div></a>';
   }
   function characterCard(c) {
     var d = byId(c.districtId);
-    var place = d ? d.e.title : c.districtId;
+    var place = d ? d.e.title : '—';
     return '<a class="case-card" href="' + href('characters', c.id) + '">' +
       '<div class="case-card__top"><span class="id-code">' + esc(c.id) + '</span>' + statusStamp(c.status) + '</div>' +
       '<h3 class="case-card__title">' + esc(c.name) + '<span class="case-card__sub">' + esc(place) + '</span></h3>' +
       '<p class="case-card__identity">' + esc(c.identity) + '</p>' +
-      '<p class="case-card__summary">' + esc(c.summary) + '</p>' +
-      '<div class="case-card__foot"><span class="tag">特许 · ' + esc(c.ability ? c.ability.name : '') + '</span><span class="retire">' + esc(RETIRE[c.retirement] || '') + '</span></div></a>';
+      '<p class="case-card__summary">' + esc(c.summary || '') + '</p>' +
+      '<div class="case-card__foot"><span class="tag">' + (c.ability ? '特许 · ' + esc(c.ability.name) : '空位 · 待任命') + '</span><span class="retire">' + esc(c.vacancy ? '待任命' : (c.retirement || '—')) + '</span></div></a>';
   }
   function fragmentCard(f) {
     return '<a class="case-card" href="' + href('fragments', f.id) + '">' +
       '<div class="case-card__top"><span class="id-code">' + esc(f.id) + '</span>' + statusStamp(f.status) + '</div>' +
       '<h3 class="case-card__title">' + esc(f.title) + '</h3>' +
       '<p class="case-card__summary">' + esc(f.summary) + '</p>' +
-      '<div class="case-card__foot"><span class="tag">' + esc(f.kind) + '</span><span class="gauge-val">可信度 ' + esc(f.reliability) + '</span></div></a>';
+      '<div class="case-card__foot"><span class="tag">' + esc(f.statusNote || f.kind || '碎片') + '</span><span class="gauge-val">来源 ' + esc(f.source || '—') + '</span></div></a>';
   }
   function storyCard(s, i) {
     return '<li><a class="story-card" href="' + href('storylines', s.id) + '">' +
-      '<span class="story-card__no" aria-hidden="true">' + esc(String(s.order || (i + 1)).padStart(2, '0')) + '</span>' +
-      '<span class="story-card__main"><span class="story-card__meta">' + esc(s.id) + ' · ' + esc(s.era || '') + ' · 生效 ' + esc(s.effectiveAt) + '</span>' +
+      '<span class="story-card__no" aria-hidden="true">' + esc(pad2(s.order || i + 1)) + '</span>' +
+      '<span class="story-card__main"><span class="story-card__meta">' + esc(s.id) + ' · ' + esc(s.gradeLabel || '神圣故事线') + ' · 生效 ' + esc(s.effectiveAt || '—') + '</span>' +
       '<span class="story-card__title">' + esc(s.title) + '</span>' +
       '<span class="story-card__summary">' + esc(s.summary) + '</span></span>' + statusStamp(s.status) + '</a></li>';
   }
   function minutesCard(m) {
-    var ym = String(m.date || '').slice(0, 7).replace('-', '.');
     return '<a class="minute-card" href="' + href('minutes', m.id) + '">' +
-      '<span class="minute-card__date"><strong>' + esc(ym) + '</strong><span>第 ' + esc(m.session || '—') + ' 次</span></span>' +
+      '<span class="minute-card__date"><strong>' + esc(m.icDate || '—') + '</strong><span>叙事者会议</span></span>' +
       '<span class="minute-card__body"><span class="minute-card__title">' + esc(m.title) + '</span>' +
       '<span class="decision-list">' + (m.decisions || []).map(function (d) { return '<span class="decision-item">' + esc(d) + '</span>'; }).join('') + '</span>' +
       '<span class="minute-card__foot">出席：' + esc((m.attendees || []).join('、')) + '</span></span>' + statusStamp(m.status) + '</a>';
   }
 
+  /* ---------- 列表页 ---------- */
   function viewDistrictList(params) {
     var items = filterItems('districts', params);
     return '<div class="wrap page">' +
-      listHead('ARCHIVE 01 · DISTRICTS', '片区卷宗', '每份卷宗记载一条法则、它的代价与漏洞，以及法则管到哪为止。') +
+      listHead('ARCHIVE 01 · DISTRICTS', '片区卷宗', '每份卷宗记载一条法则、它的代价、边界、漏洞与反制，并标注它的刻度。') +
       filterBar('districts', params) +
       '<p class="result-count" aria-live="polite">共 ' + items.length + ' 份卷宗</p>' +
-      (items.length ? '<div class="card-grid">' + items.map(districtCard).join('') + '</div>' : emptyState('没有符合条件的卷宗。')) +
+      (items.length ? '<div class="card-grid">' + items.map(districtCard).join('') + '</div>' : emptyState('没有符合条件的卷宗。', params)) +
       '</div>';
   }
   function viewCharacterList(params) {
     var items = filterItems('characters', params);
     return '<div class="wrap page">' +
-      listHead('ARCHIVE 02 · CHARACTERS', '人物卷宗', '每个人的「特许」都有代价与弱点。退场授权由作者本人决定。') +
+      listHead('ARCHIVE 02 · CHARACTERS', '人物卷宗', '每个人的「特许」都有代价与弱点；退场授权由作者本人决定。') +
       filterBar('characters', params) +
       '<p class="result-count" aria-live="polite">共 ' + items.length + ' 份人物卷宗</p>' +
-      (items.length ? '<div class="card-grid">' + items.map(characterCard).join('') + '</div>' : emptyState('没有符合条件的人物卷宗。')) +
+      (items.length ? '<div class="card-grid">' + items.map(characterCard).join('') + '</div>' : emptyState('没有符合条件的人物卷宗。', params)) +
       '</div>';
   }
   function viewStorylineList() {
     var items = filterItems('storylines', null);
-    var maxNo = 0;
-    DATA.storylines.forEach(function (s) { var m = String(s.id).match(/(\d+)/); if (m) maxNo = Math.max(maxNo, Number(m[1])); });
-    var nextId = 'SL-' + String(maxNo + 1).padStart(3, '0');
     return '<div class="wrap page">' +
-      listHead('ARCHIVE 03 · STORYLINES', '故事线', '经叙事者会议确认、全体当事人同意并写入《市志》的故事，称为神圣故事线。它们留下的规则叫判例。') +
-      '<p class="result-count" aria-live="polite">已入志 ' + items.length + ' 条 · 其余卷宗尚未解封</p>' +
+      listHead('ARCHIVE 03 · STORYLINES', '故事线', '经叙事者会议从成员创作中选定并写入正典的故事，称为神圣故事线；它们留下的规则叫判例。') +
+      '<p class="result-count" aria-live="polite">已入志 ' + items.length + ' 条</p>' +
       '<ol class="story-list">' + items.map(storyCard).join('') + '</ol>' +
-      '<div class="sealed-row" aria-label="尚未解封"><span class="id-code">' + esc(nextId) + '</span><span>下一卷 · 尚未解封</span><span class="sealed-row__meta">解封时间未定</span></div>' +
+      '<div class="sealed-row" aria-label="尚未选定"><span class="id-code">下一卷</span><span>' + esc(DATA.site.storylineVacancy || '更多故事线待叙事者会议选定。') + '</span><span class="sealed-row__meta">待选定</span></div>' +
       '</div>';
   }
   function viewFragmentList(params) {
@@ -1257,14 +1590,14 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
       listHead('ARCHIVE 04 · FRAGMENTS', '起源碎片', '只记录可观测的事实、来源与可信度，不写解释。碎片永远不会回答「为什么」。') +
       filterBar('fragments', params) +
       '<p class="result-count" aria-live="polite">共 ' + items.length + ' 件碎片</p>' +
-      (items.length ? '<div class="card-grid">' + items.map(fragmentCard).join('') + '</div>' : emptyState('没有符合条件的碎片。')) +
+      (items.length ? '<div class="card-grid">' + items.map(fragmentCard).join('') + '</div>' : emptyState('没有符合条件的碎片。', params)) +
       '</div>';
   }
-  function viewMinutesList(params) {
-    var items = filterItems('minutes', params);
+  function viewMinutesList() {
+    var items = filterItems('minutes', null);
     return '<div class="wrap page">' +
-      listHead('ARCHIVE 05 · MINUTES', '会议纪要', '叙事者会议的公开决议。只记结论与生效时间；未公开的讨论过程不在本站展示。') +
-      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 篇纪要 · 按时间倒序</p>' +
+      listHead('ARCHIVE 05 · MINUTES', '会议纪要', '叙事者会议的公开决议。按编号倒序排列；未公开的讨论过程不在本站展示。') +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' 篇纪要</p>' +
       '<div class="minute-list">' + items.map(minutesCard).join('') + '</div>' +
       '</div>';
   }
@@ -1272,27 +1605,33 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
   /* ---------- 详情页 ---------- */
   function viewDistrictDetail(d) {
     var locked = d.visibility === 'sealed';
+    var law = d.law || {};
+    var dn = dangerNote(d.danger);
     var content = locked ? lockedBlock() : (
       '<section class="entry-section"><h2 class="section-label">法则</h2><div class="law-grid">' +
-      '<div class="law-cell law-cell--core"><span class="law-label">核心</span><p>' + esc(d.law.core) + '</p></div>' +
-      '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(d.law.cost) + '</p></div>' +
-      '<div class="law-cell"><span class="law-label">漏洞</span><p>' + esc(d.law.loophole) + '</p></div>' +
-      '<div class="law-cell"><span class="law-label">边界</span><p>' + esc(d.law.boundary) + '</p></div>' +
+      '<div class="law-cell law-cell--core law-cell--wide"><span class="law-label">核心</span><p>' + esc(law.core) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(law.cost) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">边界</span><p>' + esc(law.boundary) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">漏洞</span><p>' + esc(law.loophole) + '</p></div>' +
+      '<div class="law-cell"><span class="law-label">反制</span><p>' + esc(law.counter) + '</p></div>' +
       '</div></section>' +
       '<section class="entry-section"><h2 class="section-label">刻度</h2><div class="gauge-grid">' +
-      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">危险度</span><strong>' + esc(ROMAN[Number(d.danger)] || '') + ' · ' + esc(DANGER[d.danger] || '') + '</strong></div>' + ticks(d.danger, 'lg') + '<div class="gauge-scale"><span>Ⅰ 平静</span><span>Ⅴ 禁入</span></div></div>' +
-      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">稳定度</span><strong>' + esc(d.stability) + ' / 100' + (Number(d.stability) < 40 ? ' <em class="warn">失稳预警</em>' : '') + '</strong></div>' + bar(d.stability, 'lg') + '<div class="gauge-scale"><span>0 失稳</span><span>100 稳定</span></div></div>' +
-      '</div></section>'
+      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">危险等级</span><strong>' + esc(ROMAN[d.danger] || '—') + ' 刻' + (dn ? ' · ' + esc(dn) : '') + '</strong></div>' + ticks(d.danger, 'lg') + '<div class="gauge-scale"><span>Ⅰ 最低</span><span>Ⅴ 最高</span></div></div>' +
+      '<div class="gauge-card"><div class="gauge-card__head"><span class="label">稳定度</span><strong>' + esc(STAB[d.stability] || '—') + '</strong></div>' + stabTrack(d.stability) + '</div>' +
+      '</div></section>' +
+      (d.fanworkBoundary ? fanworkSection(d.fanworkBoundary) : '')
     );
     return '<div class="wrap narrow page">' +
       crumbs([{ label: '总览', href: '#/' }, { label: '片区卷宗', href: '#/districts' }, { label: d.id }]) +
       '<article class="entry">' +
-      entryHead(d, '片区卷宗 · ' + d.kind) +
+      entryHead(d, '片区卷宗 · 刻度 ' + scaleText(d)) +
       metaHtml([
         ['档案编号', esc(d.id)],
         ['版本', 'v' + esc(d.version)],
-        ['生效时间', esc(d.effectiveAt)],
-        ['最后更新', esc(d.updatedAt)],
+        ['生效时间', esc(d.effectiveAt || '—')],
+        ['最后更新', esc(d.updatedAt || '—')],
+        ['管理者', esc(d.manager || '—')],
+        ['相邻关系', esc(d.adjacent || '—')],
         ['公开度', esc(VIS[d.visibility] || d.visibility || '')]
       ]) +
       visibilityNote(d) + content + relationsSection(d) +
@@ -1302,30 +1641,48 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
 
   function viewCharacterDetail(c) {
     var d = byId(c.districtId);
-    var ab = c.ability || {};
     var locked = c.visibility === 'sealed';
-    var content = locked ? lockedBlock() : (
-      '<section class="entry-section"><h2 class="section-label">特许 · ' + esc(ab.name || '') + '</h2><div class="law-grid law-grid--three">' +
-      '<div class="law-cell law-cell--core"><span class="law-label">效果</span><p>' + esc(ab.effect) + '</p></div>' +
-      '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(ab.cost) + '</p></div>' +
-      '<div class="law-cell"><span class="law-label">弱点</span><p>' + esc(ab.weakness) + '</p></div>' +
-      '</div></section>'
-    );
+    var ab = c.ability;
+    var content = '';
+    if (locked) {
+      content = lockedBlock();
+    } else if (c.vacancy && !ab) {
+      content = '<div class="note-bar">本卷为预留空位，尚未任命。角色卡模板见 <a class="inline-link" href="#/start">新人入口</a>。</div>';
+    } else {
+      if (ab) {
+        content += '<section class="entry-section"><h2 class="section-label">特许 · ' + esc(ab.name || '') + '</h2><div class="law-grid' + (ab.boundary ? ' law-grid--three' : '') + '">' +
+          '<div class="law-cell law-cell--core"><span class="law-label">效果</span><p>' + esc(ab.effect || '—') + '</p></div>' +
+          '<div class="law-cell"><span class="law-label">代价</span><p>' + esc(ab.cost || '—') + '</p></div>' +
+          (ab.boundary ? '<div class="law-cell"><span class="law-label">边界</span><p>' + esc(ab.boundary) + '</p></div>' : '') +
+          '</div></section>';
+      }
+      var restraints = [];
+      if (c.weakness) restraints.push(['弱点', c.weakness]);
+      if (c.checks) restraints.push(['权力制衡', c.checks]);
+      if (restraints.length) {
+        content += '<section class="entry-section"><h2 class="section-label">弱点与制衡</h2><div class="law-grid">' + restraints.map(function (p) {
+          return '<div class="law-cell' + (restraints.length === 1 ? ' law-cell--wide' : '') + '"><span class="law-label">' + p[0] + '</span><p>' + esc(p[1]) + '</p></div>';
+        }).join('') + '</div></section>';
+      }
+      if (c.fanworkBoundary) content += fanworkSection(c.fanworkBoundary);
+    }
     return '<div class="wrap narrow page">' +
       crumbs([{ label: '总览', href: '#/' }, { label: '人物卷宗', href: '#/characters' }, { label: c.id }]) +
       '<article class="entry">' +
-      entryHead(c, '人物卷宗' + (d ? ' · ' + d.e.title : ''), c.name) +
+      entryHead(c, '人物卷宗' + (d ? ' · ' + d.e.title : (c.vacancy ? ' · 空位' : '')), c.name) +
       metaHtml([
-        ['档案编号', esc(c.id)],
-        ['所属片区', d ? '<a class="inline-link" href="' + href('districts', d.e.id) + '">' + esc(d.e.id) + ' ' + esc(d.e.title) + '</a>' : '—'],
-        ['作者', esc(c.author || '未署名')],
-        ['退场授权', esc(RETIRE[c.retirement] || '—')],
+        ['档案编号', esc(c.id) + (c.vacancy ? '（预留）' : '')],
+        ['所属片区', c.districtId ? linkById(c.districtId) : '—'],
+        ['层级', esc(c.tier || '—')],
+        ['退场授权', esc(c.retirement || '—')],
         ['版本', 'v' + esc(c.version)],
-        ['生效时间', esc(c.effectiveAt)],
-        ['最后更新', esc(c.updatedAt)],
-        ['公开度', esc(VIS[c.visibility] || '')]
+        ['生效时间', esc(c.effectiveAt || '—')],
+        ['最后更新', esc(c.updatedAt || '—')],
+        ['公开度', esc(VIS[c.visibility] || c.visibility || '')]
       ]) +
-      visibilityNote(c) + content + relationsSection(c) +
+      visibilityNote(c) +
+      (c.statusNote ? '<div class="note-bar">当前状态：' + esc((STATUS[c.status] || {}).label || c.status) + '（' + esc(c.statusNote) + '）。</div>' : '') +
+      content + relationsSection(c) +
       citeBox('《洛辰都市档案 · 人物卷宗 ' + c.id + '》') +
       '</article><div class="back-row"><a class="link-back" href="#/characters">← 返回人物卷宗</a></div></div>';
   }
@@ -1333,23 +1690,35 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
   function viewStorylineDetail(s) {
     var locked = s.visibility === 'sealed';
     var prec = s.precedents || [];
-    var bodyHtml = (s.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var actsHtml = (s.acts || []).map(function (a) {
+      var paras = (a.paragraphs || (a.text ? [a.text] : [])).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+      return '<div class="act"><span class="act__label">' + esc(a.label || '') + '</span>' + paras + '</div>';
+    }).join('');
     var content = locked ? lockedBlock() : (
-      '<section class="entry-section"><h2 class="section-label">节录</h2><div class="prose">' + bodyHtml + '</div></section>' +
-      (prec.length ? '<section class="entry-section"><h2 class="section-label">判例</h2><ol class="precedents">' + prec.map(function (p, i) {
-        return '<li class="precedent"><span class="precedent__no">判例' + esc(CN_NUM[i] || (i + 1)) + '</span><p>' + esc(p) + '</p></li>';
+      '<section class="entry-section"><h2 class="section-label">节录</h2><div class="acts">' + actsHtml + '</div></section>' +
+      (prec.length ? '<section class="entry-section"><h2 class="section-label">判例</h2><ol class="precedents">' + prec.map(function (p) {
+        return '<li class="precedent"><span class="precedent__no">' + esc(p.no || '') + '</span><p>' + esc(p.text || '') + '</p></li>';
       }).join('') + '</ol></section>' : '')
     );
+    var core = (s.coreCharacters || []).length ? s.coreCharacters.map(linkById).join('、') : '—';
+    var districts = (s.districts || []).length ? s.districts.map(function (x) {
+      var t = byId(x);
+      return t ? '<a class="inline-link" href="' + href(t.type, t.e.id) + '">' + esc(t.e.title) + '</a>' : esc(x);
+    }).join('、') : '—';
     return '<div class="wrap narrow page">' +
       crumbs([{ label: '总览', href: '#/' }, { label: '故事线', href: '#/storylines' }, { label: s.id }]) +
       '<article class="entry">' +
-      entryHead(s, '神圣故事线' + (s.era ? ' · ' + s.era : '')) +
+      entryHead(s, s.gradeLabel || '神圣故事线') +
       metaHtml([
         ['档案编号', esc(s.id)],
-        ['序次', '第 ' + esc(s.order || 1) + ' 号'],
+        ['分级', esc(s.gradeLabel || s.grade || '—')],
+        ['时间跨度', esc(s.span || '—')],
+        ['类型', esc(s.type || '—')],
+        ['核心人物', core],
+        ['涉及片区', districts],
         ['版本', 'v' + esc(s.version)],
-        ['生效时间', esc(s.effectiveAt)],
-        ['公开度', esc(VIS[s.visibility] || '')]
+        ['生效时间', esc(s.effectiveAt || '—')],
+        ['公开度', esc(VIS[s.visibility] || s.visibility || '')]
       ]) +
       visibilityNote(s) + content + relationsSection(s) +
       citeBox('《洛辰市志 · ' + s.id + ' ' + s.title + '》') +
@@ -1358,24 +1727,30 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
 
   function viewFragmentDetail(f) {
     var locked = f.visibility === 'sealed';
-    var bodyHtml = (f.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var facts = (f.facts || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var statusLabel = (STATUS[f.status] || {}).label || f.status || '';
     var content = locked ? lockedBlock() : (
-      '<div class="note-bar">碎片只记录可观测事实与来源，不提供解释。</div>' +
-      '<section class="entry-section"><h2 class="section-label">记录</h2><div class="prose">' + bodyHtml + '</div></section>'
+      '<section class="entry-section"><h2 class="section-label">记录</h2><ol class="fact-list">' + facts + '</ol></section>' +
+      '<section class="entry-section"><h2 class="section-label">未决项</h2>' + kvList([
+        ['状态', esc(statusLabel) + (f.statusNote ? '（' + esc(f.statusNote) + '）' : '')],
+        ['指向假说', esc(f.hypothesis || '未定')],
+        ['反证可能', esc(f.counter || '—')],
+        ['剧情钩子', esc(f.hooks || '—')]
+      ]) + '</section>' +
+      (f.fanworkBoundary ? fanworkSection(f.fanworkBoundary) : '')
     );
     return '<div class="wrap narrow page">' +
       crumbs([{ label: '总览', href: '#/' }, { label: '起源碎片', href: '#/fragments' }, { label: f.id }]) +
       '<article class="entry">' +
-      entryHead(f, '起源碎片 · ' + f.kind) +
+      entryHead(f, '起源碎片' + (f.statusNote ? ' · ' + f.statusNote : ''), f.title) +
       metaHtml([
         ['档案编号', esc(f.id)],
-        ['类别', esc(f.kind)],
-        ['来源', esc(f.source)],
-        ['可信度', esc((f.reliability || '') + ' · ' + (RELIABILITY[f.reliability] || ''))],
+        ['来源', esc(f.source || '—')],
+        ['可信度', esc(f.reliability || '—')],
         ['版本', 'v' + esc(f.version)],
-        ['生效时间', esc(f.effectiveAt)],
-        ['最后更新', esc(f.updatedAt)],
-        ['公开度', esc(VIS[f.visibility] || '')]
+        ['生效时间', esc(f.effectiveAt || '—')],
+        ['最后更新', esc(f.updatedAt || '—')],
+        ['公开度', esc(VIS[f.visibility] || f.visibility || '')]
       ]) +
       visibilityNote(f) + content + relationsSection(f) +
       citeBox('《洛辰都市档案 · 起源碎片 ' + f.id + '》') +
@@ -1388,13 +1763,16 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
     return '<div class="wrap narrow page">' +
       crumbs([{ label: '总览', href: '#/' }, { label: '会议纪要', href: '#/minutes' }, { label: m.id }]) +
       '<article class="entry">' +
-      entryHead(m, '叙事者会议 · 第 ' + (m.session || '—') + ' 次') +
+      entryHead(m, '会议纪要 · 叙事者会议', m.title) +
       metaHtml([
         ['档案编号', esc(m.id)],
-        ['日期', esc(m.date)],
-        ['届次', '第 ' + esc(m.session || '—') + ' 次'],
+        ['会议', '叙事者会议'],
+        ['IC 时间', esc(m.icDate || '—')],
+        ['OOC 日期', esc(m.oocDate || '—')],
         ['版本', 'v' + esc(m.version)],
-        ['公开度', esc(VIS[m.visibility] || '')]
+        ['生效时间', esc(m.effectiveAt || '—')],
+        ['最后更新', esc(m.updatedAt || '—')],
+        ['公开度', esc(VIS[m.visibility] || m.visibility || '')]
       ]) +
       visibilityNote(m) +
       '<section class="entry-section"><h2 class="section-label">出席</h2><p class="attendees">' + esc((m.attendees || []).join(' · ')) + '</p></section>' +
@@ -1405,7 +1783,54 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
       '</article><div class="back-row"><a class="link-back" href="#/minutes">← 返回会议纪要</a></div></div>';
   }
 
-  /* ---------- 凡例 / 宪章 / 新人入口 / 404 ---------- */
+  /* ---------- 自定义栏目（数据驱动） ---------- */
+  function sectionCard(sec, type, e) {
+    var tags = e.tags || [];
+    return '<a class="case-card" href="' + href(type, e.id) + '">' +
+      '<div class="case-card__top"><span class="id-code">' + esc(e.id) + '</span>' + statusStamp(e.status) + '</div>' +
+      '<h3 class="case-card__title">' + esc(e.title || e.name || e.id) + '</h3>' +
+      (e.summary ? '<p class="case-card__summary">' + esc(e.summary) + '</p>' : '') +
+      '<div class="case-card__foot"><span class="tag">' + esc(tags[0] || sec.title) + '</span><span class="case-card__more">查看条目 →</span></div></a>';
+  }
+  function viewSectionList(sec, params) {
+    var type = sec.key;
+    var items = filterItems(type, params);
+    return '<div class="wrap page">' +
+      listHead(sec.eyebrow || ('ARCHIVE · ' + String(type).toUpperCase()), sec.title, sec.desc || '') +
+      filterBar(type, params) +
+      '<p class="result-count" aria-live="polite">共 ' + items.length + ' ' + esc(sec.unit || '份') + '</p>' +
+      (items.length ? '<div class="card-grid">' + items.map(function (e) { return sectionCard(sec, type, e); }).join('') + '</div>' : emptyState(sec.empty || '本栏尚无归档。', params)) +
+      '</div>';
+  }
+  function viewSectionDetail(sec, e) {
+    var type = sec.key;
+    var locked = e.visibility === 'sealed';
+    var fields = (e.fields || []).map(function (f) { return [esc(f.label || ''), esc(f.value == null ? '—' : f.value)]; });
+    var sections = (e.sections || []).map(function (s) {
+      var paras = (s.paragraphs || (s.text ? [s.text] : [])).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+      return '<section class="entry-section"><h2 class="section-label">' + esc(s.label || '正文') + '</h2><div class="prose">' + paras + '</div></section>';
+    }).join('');
+    var content = locked ? lockedBlock() : (
+      (fields.length ? '<section class="entry-section"><h2 class="section-label">著录</h2>' + kvList(fields) + '</section>' : '') +
+      sections + (e.fanworkBoundary ? fanworkSection(e.fanworkBoundary) : '')
+    );
+    return '<div class="wrap narrow page">' +
+      crumbs([{ label: '总览', href: '#/' }, { label: sec.title, href: '#/' + type }, { label: e.id }]) +
+      '<article class="entry">' +
+      entryHead(e, (sec.entryKicker || sec.title) + (e.kicker ? ' · ' + e.kicker : '')) +
+      metaHtml([
+        ['档案编号', esc(e.id)],
+        ['版本', 'v' + esc(e.version)],
+        ['生效时间', esc(e.effectiveAt || '—')],
+        ['最后更新', esc(e.updatedAt || '—')],
+        ['公开度', esc(VIS[e.visibility] || e.visibility || '')]
+      ]) +
+      visibilityNote(e) + content + relationsSection(e) +
+      citeBox('《洛辰都市档案 · ' + sec.title + ' ' + e.id + '》') +
+      '</article><div class="back-row"><a class="link-back" href="#/' + type + '">← 返回' + esc(sec.title) + '</a></div></div>';
+  }
+
+  /* ---------- 凡例 ---------- */
   function dataTable(headers, rows) {
     return '<div class="table-wrap"><table class="data-table"><thead><tr>' +
       headers.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') +
@@ -1415,90 +1840,89 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
   }
 
   function viewGuide() {
-    var tiers = [
-      ['N0', '个人剧情', '单个角色', '作者本人', '否'],
-      ['N1', '区内剧情', '单个片区', '片长认可 + 参与者同意', '否，可被追认'],
-      ['N2', '跨区剧情', '两个及以上片区', '叙事者会议备案', '否，可被追认'],
-      ['SL', '神圣故事线', '全城 / 跨区以上', '全体当事人同意 + 会议 2/3', '是，有判例效力']
-    ];
-    var tierRows = tiers.map(function (r) {
+    var g = GUIDE;
+    var tierRows = ((g.tiers && g.tiers.rows) || []).map(function (r) {
       return ['<code>' + esc(r[0]) + '</code>'].concat(r.slice(1).map(esc));
     });
-    var statuses = [
-      ['草案', '<code>draft</code>', '未生效。不进入总览与默认列表；仅在选择「草案」筛选时显示。'],
-      ['试行', '<code>trial</code>', '可在本片区引用；跨片区引用需在叙事者会议备案。'],
-      ['正式', '<code>official</code>', '可被任意档案引用，可作为判例依据，可入《市志》。'],
-      ['封存', '<code>sealed</code>', '档案保留，不再修订；不作为现存依据，仅作考据用。']
-    ];
-    var scales = [
-      ['危险度', '<code>Ⅰ–Ⅴ</code>', 'Ⅰ 平静 · Ⅱ 留意 · Ⅲ 危险 · Ⅳ 高危 · Ⅴ 禁入'],
-      ['稳定度', '<code>0–100</code>', '0–39 失稳预警 · 40–69 波动 · 70–100 稳定'],
-      ['可信度', '<code>A / B / C</code>', 'A 可复现观测 · B 单一来源 · C 孤证或来源不明'],
-      ['退场授权', '<code>三态</code>', '可随时退场 · 需剧情退场 · 仅本人可注销']
-    ];
+    var statusRows = (g.statuses || []).map(function (s) {
+      return [esc(s.label), '<code>' + esc(s.key) + '</code>', esc(s.meaning || '')];
+    });
+    var flow = (g.statusFlow || []).map(function (l, i) {
+      return (i ? '<span class="flow__arrow" aria-hidden="true">→</span>' : '') + '<span class="flow__node">' + esc(l) + '</span>';
+    }).join('');
+    var danger = (g.dangerLevels || []).map(function (d, i) {
+      return '<div class="clock-step"' + (d.note ? ' title="' + esc(d.note) + '"' : '') + '><b>' + esc(d.label) + '</b><span>' + esc((i + 1) + ' 刻') + '</span></div>';
+    }).join('');
+    var stab = (g.stability || []).map(function (s) {
+      return '<span class="stab-cell">' + esc(s.label) + '</span>';
+    }).join('');
+    var idRows = (g.idRows || []).map(function (r) {
+      return [esc(r[0]), '<code>' + esc(r[1]) + '</code>', '<code>' + esc(r[2]) + '</code>'];
+    });
+    var disclaimer = (g.disclaimer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     return '<div class="wrap narrow page">' +
-      listHead('READING GUIDE', '凡例', '本页说明档案的读法：叙事如何分级、状态如何生效、刻度如何解读、编号如何引用。') +
-      '<section class="guide-block"><h2 class="section-label">叙事四层</h2>' + dataTable(['层级', '名称', '影响范围', '生效条件', '入《市志》'], tierRows) +
-      '<p class="guide-note">层级决定「谁能改世界」，状态决定「这条档案现在算不算数」。一条笔记可以是正式的，也可以只属于个人层级。</p></section>' +
-      '<section class="guide-block"><h2 class="section-label">状态</h2>' + dataTable(['状态', '字段值', '含义'], statuses) + '</section>' +
-      '<section class="guide-block"><h2 class="section-label">刻度</h2>' + dataTable(['刻度', '取值', '含义'], scales) + '</section>' +
-      '<section class="guide-block"><h2 class="section-label">编号与引用</h2>' +
-      '<div class="code-list">' +
-      '<div class="code-row"><code>D-001</code><span>片区卷宗 · 编号不复用，文件名与链接同编号</span></div>' +
-      '<div class="code-row"><code>C-001</code><span>人物卷宗</span></div>' +
-      '<div class="code-row"><code>SL-001</code><span>神圣故事线 · 按序次排列</span></div>' +
-      '<div class="code-row"><code>FR-001</code><span>起源碎片</span></div>' +
-      '<div class="code-row"><code>MIN-2026-12</code><span>叙事者会议纪要 · 年月</span></div>' +
+      listHead(g.eyebrow || 'READING GUIDE', g.title || '凡例', g.desc || '') +
+      '<section class="guide-block"><h2 class="section-label">叙事四层</h2>' +
+      dataTable((g.tiers && g.tiers.headers) || ['层级', '名称', '谁创作', '谁审核', '效力'], tierRows) +
+      '</section>' +
+      '<section class="guide-block"><h2 class="section-label">状态</h2>' +
+      (flow ? '<div class="flow" aria-label="状态流转">' + flow + '</div>' : '') +
+      dataTable(['状态', '字段值', '含义'], statusRows) +
+      '</section>' +
+      '<section class="guide-block"><h2 class="section-label">刻度</h2>' +
+      '<p class="guide-lead">' + esc(g.scaleNote || '') + '</p>' +
+      '<div class="scale-grid">' +
+      '<div class="scale-card"><div class="scale-card__head"><span class="label">危险等级</span><span class="scale-card__hint">' + esc(g.dangerDesc || '') + '</span></div><div class="clock-scale">' + danger + '</div></div>' +
+      '<div class="scale-card"><div class="scale-card__head"><span class="label">稳定度</span><span class="scale-card__hint">四态</span></div><div class="stab-track">' + stab + '</div></div>' +
       '</div>' +
-      '<div class="cite-box"><span class="label">引用示例</span><code>《洛辰都市档案 · 片区卷宗 D-003》</code><code>《洛辰市志 · SL-001》</code></div></section>' +
-      '<section class="guide-block"><h2 class="section-label">公开与免责</h2><div class="prose">' +
-      '<p>站点只展示可公开的档案。标为「节录」的卷宗隐去了完整正文；标为「未解封」的卷宗只保留目录信息。</p>' +
-      '<p>洛辰都市为原创虚构企划。人物、机构与事件均属虚构，与任何现实机构、事件无关。</p></div></section>' +
+      '<p class="guide-note">示例：' + esc(g.examples || '') + '</p>' +
+      '</section>' +
+      '<section class="guide-block"><h2 class="section-label">编号与引用</h2>' +
+      dataTable(g.idHeaders || ['类型', '前缀', '示例'], idRows) +
+      '<div class="cite-box"><span class="label">引用格式</span><code>' + esc(g.citeFormat || '') + '</code></div>' +
+      '</section>' +
+      '<section class="guide-block"><h2 class="section-label">公开与免责</h2><ul class="guide-list">' + disclaimer + '</ul></section>' +
       '<div class="back-row"><a class="link-back" href="#/">← 返回总览</a></div></div>';
   }
 
   function viewCharter() {
-    var articles = [
-      '人比戏大。任何场景中有人喊「停电」，当前剧情立即中止，不追问、不解释；想继续时喊「来电」。OOC 永远高于 IC。',
-      '市长、官员、片长只是戏中的身份，对现实中的你没有权力。任何人不得以角色身份索要真实信息、照片、金钱或见面。',
-      '不打听、不传播成员的真实姓名、学校、住址与联系方式。管理员不单独私聊成员，处理问题在群内公开。',
-      '一切条例必须同时有代价、漏洞与边界。开新片区须三人联署、一位片长推荐，并经过十四日试行。',
-      '《市志》只收录全体当事人同意、且被至少两个片区引用的故事。不写死他人的角色，除非其本人同意。',
-      '只收原创。不搬运 SCP、后室等已有设定；引用本城内容请注明片区与作者。',
-      '争议交听证会，不在群里争吵。对处理有异议，可申请复核。',
-      '考试月可发布「全城静默」公告；静默期间，设定与档案不失效。'
-    ];
+    var c = DATA.charter;
     return '<div class="wrap narrow page">' +
-      listHead('CHARTER · TRIAL VERSION', '洛辰市宪章（试行）', '版本 1.1 · 共八条 · 自张贴之日起施行，有效期至下一次修订。新人请先读完这一页。') +
-      '<ol class="charter-list">' + articles.map(function (a, i) {
-        return '<li class="charter-item"><span class="charter-no">第' + esc(CN_NUM[i]) + '条</span><p>' + esc(a) + '</p></li>';
+      listHead(c.eyebrow || 'CHARTER', c.title || '宪章', c.meta || '') +
+      '<ol class="charter-list">' + (c.articles || []).map(function (a, i) {
+        return '<li class="charter-item"><span class="charter-no">第' + esc(CN_NUM[i] || (i + 1)) + '条</span><p>' + esc(a) + '</p></li>';
       }).join('') + '</ol>' +
       '<div class="page-nav"><a class="btn" href="#/start">下一步：选片区 →</a><a class="btn btn--ghost" href="#/districts">查看片区卷宗</a></div>' +
       '<div class="back-row"><a class="link-back" href="#/start">← 返回新人入口</a></div></div>';
   }
 
   function viewStart() {
-    var tpl = '姓名｜身份｜所属片区｜特长许｜代价｜退场授权（可随时退场 / 需剧情退场 / 仅本人可注销）｜作者（笔名）';
-    var demo = '陈默｜梧桐里 4 单元承租人｜D-003 梧桐里｜可以把一句话寄存在别人的影子里｜每寄存一次，忘掉这句话的第一个字｜可随时退场｜山雀';
+    var s = DATA.start;
+    var steps = (s.steps || []).map(function (st, i) {
+      return '<div class="step"><span class="step__no">' + pad2(i + 1) + '</span><div class="step__body"><h2>' + esc(st.title) + '</h2>' +
+        (st.text ? '<p>' + esc(st.text) + '</p>' : '') +
+        (st.link ? '<a class="inline-link" href="' + esc(st.link.href) + '">' + esc(st.link.label) + '</a>' : '') +
+        (st.links && st.links.length ? '<div class="inline-links">' + st.links.map(function (l) {
+          return '<a class="chip" href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
+        }).join('') + '</div>' : '') +
+        (st.template ? '<div class="template-box"><span class="label">角色卡模板</span><pre class="template-pre">' + esc(st.template) + '</pre>' +
+          '<div class="template-actions"><button class="btn btn--ghost copy-btn" type="button" data-copy="' + esc(st.template) + '">复制模板</button></div></div>' : '') +
+        (st.note ? '<div class="note-bar">' + esc(st.note) + '</div>' : '') +
+        '</div></div>';
+    }).join('');
     return '<div class="wrap narrow page">' +
-      listHead('NEW RESIDENT', '新人入口', '三步进入洛辰：先知道边界，再选落脚处，最后留下自己的那一行。') +
-      '<div class="steps">' +
-      '<div class="step"><span class="step__no">01</span><div class="step__body"><h2>读宪章</h2><p>约三分钟。知道哪些事不能做、遇到不适如何喊停、哪些身份只在戏里有效。</p><a class="inline-link" href="#/charter">打开《洛辰市宪章（试行）》→</a></div></div>' +
-      '<div class="step"><span class="step__no">02</span><div class="step__body"><h2>选片区</h2><p>在片区卷宗里挑一个落脚点。看清它的法则、代价、漏洞与边界；试行中的片区也开放。</p><a class="inline-link" href="#/districts">浏览片区卷宗 →</a></div></div>' +
-      '<div class="step"><span class="step__no">03</span><div class="step__body"><h2>填角色卡</h2><p>一行就够。把下面这行按你的角色改好，交给户籍窗口即可。</p>' +
-      '<div class="template-box"><span class="label">角色卡模板 · 一行户籍</span><pre class="template-pre">' + esc(tpl) + '</pre>' +
-      '<div class="template-actions"><button class="btn btn--ghost copy-btn" type="button" data-copy="' + esc(tpl) + '">复制模板</button></div></div>' +
-      '<div class="template-box template-box--demo"><span class="label">示例</span><pre class="template-pre">' + esc(demo) + '</pre></div></div></div>' +
-      '</div>' +
+      listHead(s.eyebrow || 'NEW RESIDENT', s.title || '新人入口', s.desc || '') +
+      '<div class="steps">' + steps + '</div>' +
       '<div class="note-bar">只使用笔名，不填写真实姓名、学校、住址或联系方式。标注「退场授权」的一栏，由作者本人决定自己的角色如何离开。</div>' +
       '<div class="back-row"><a class="link-back" href="#/">← 返回总览</a></div></div>';
   }
 
   function view404(id) {
-    return '<div class="wrap page"><div class="notfound">' +
+    return '<div class="wrap narrow page"><div class="notfound">' +
       '<p class="notfound__code" aria-hidden="true">404</p><h1>查无此卷</h1>' +
-      '<p>' + (id ? '编号 <code>' + esc(String(id).toUpperCase()) + '</code> 未归档，或卷宗已撤并。' : '该页面未归档，或卷宗已撤并。') + '</p>' +
-      '<div class="notfound__actions"><a class="btn" href="#/">回总览</a><a class="btn btn--ghost" href="#/districts">片区卷宗</a></div>' +
+      '<p>' + (id ? '编号 <code>' + esc(String(id).toUpperCase()) + '</code>：' : '') + '该档案不存在、已封存，或尚未入档。</p>' +
+      '<p>返回馆藏索引，或提交一份新的碎片卡。</p>' +
+      '<div class="notfound__actions"><a class="btn" href="#/">返回馆藏索引</a><a class="btn btn--ghost" href="#/fragments">提交碎片卡</a></div>' +
       '</div></div>';
   }
 
@@ -1527,6 +1951,43 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
     for (var i = 0; i < links.length; i++) {
       if (links[i].getAttribute('data-nav') === active) links[i].setAttribute('aria-current', 'page');
       else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function buildNav() {
+    var nav = document.getElementById('siteNav');
+    if (!nav) return;
+    var html = '<a href="#/" data-nav="home">总览</a>';
+    CORE_TYPES.forEach(function (k) {
+      html += '<a href="#/' + TYPES[k].route + '" data-nav="' + TYPES[k].route + '">' + esc(TYPES[k].short) + '</a>';
+    });
+    CUSTOM_TYPES.forEach(function (k) {
+      html += '<a href="#/' + k + '" data-nav="' + esc(k) + '">' + esc(TYPES[k].short) + '</a>';
+    });
+    html += '<a href="#/guide" data-nav="guide">凡例</a>';
+    html += '<a class="nav__cta" href="#/start" data-nav="start">新人入口</a>';
+    nav.innerHTML = html;
+  }
+
+  function buildChrome() {
+    buildNav();
+    var s = DATA.site;
+    var note = document.getElementById('footerNote');
+    if (note) note.textContent = s.footerNote || '';
+    var meta = document.getElementById('footerMeta');
+    if (meta) meta.innerHTML = (s.footerMeta || []).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+    var ft = document.getElementById('footerUpdated');
+    if (ft) ft.textContent = '最后更新：' + (s.updatedAt || '');
+    var fr = document.getElementById('footerRule');
+    if (fr) fr.textContent = s.footerBaseRight || '';
+    var fn = document.getElementById('footerNav');
+    if (fn) {
+      CUSTOM_TYPES.slice().reverse().forEach(function (k) {
+        var a = document.createElement('a');
+        a.href = '#/' + k;
+        a.textContent = TYPES[k].label;
+        fn.insertBefore(a, fn.firstChild);
+      });
     }
   }
 
@@ -1581,7 +2042,7 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
             x = byId(seg1);
             if (x && x.type === 'minutes') { html = viewMinuteDetail(x.e); title = x.e.title; }
             else { html = view404(seg1); title = '查无此卷'; }
-          } else { html = viewMinutesList(params); title = '会议纪要'; }
+          } else { html = viewMinutesList(); title = '会议纪要'; }
           break;
         case 'guide':
           html = viewGuide(); title = '凡例'; break;
@@ -1590,7 +2051,16 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
         case 'start':
           html = viewStart(); title = '新人入口'; break;
         default:
-          html = view404(); title = '查无此卷';
+          if (TYPES[seg0] && TYPES[seg0].custom) {
+            var sec = TYPES[seg0].section;
+            if (seg1) {
+              x = byId(seg1);
+              if (x && x.type === seg0) { html = viewSectionDetail(sec, x.e); title = x.e.title || x.e.name || seg1; }
+              else { html = view404(seg1); title = '查无此卷'; }
+            } else { html = viewSectionList(sec, params); title = sec.title; }
+          } else {
+            html = view404(); title = '查无此卷';
+          }
       }
     } catch (err) {
       if (window.console && console.error) console.error(err);
@@ -1599,7 +2069,7 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
     }
 
     app.innerHTML = html;
-    document.title = title === '总览' ? '洛辰都市档案局 · Luochen Archive' : title + ' · 洛辰都市档案局';
+    document.title = title === '总览' ? (DATA.site.title + ' · ' + DATA.site.en) : (title + ' · ' + DATA.site.title);
     updateNav(seg0);
 
     if (pathChanged) {
@@ -1694,6 +2164,7 @@ main:focus,.entry-title:focus,.page-title:focus,.hero__title:focus,.notfound h1:
     });
   }
 
+  buildChrome();
   window.addEventListener('hashchange', render);
   render();
 })();
