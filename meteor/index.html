@@ -67,18 +67,41 @@ a{color:var(--ice);text-decoration:none}
   padding:4px 9px;font-size:12px;line-height:1.3;transition:.2s;white-space:nowrap}
 .sound-btn:hover{color:var(--gold);border-color:rgba(255,220,168,.45)}
 
-/* 主体流 */
+/* 天空为主：主视野不铺卡片，只留夜空与一行呼吸感文字 */
 .stream{position:relative;z-index:10;max-width:760px;margin:0 auto;
-  padding:112px 18px 200px;min-height:100vh}
-.intro{text-align:center;margin:16px auto 34px;max-width:560px}
-.intro .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--ice);opacity:.85;margin-bottom:10px}
-.intro h1{font-size:clamp(28px,5vw,42px);margin:0 0 12px;font-weight:700;letter-spacing:.08em;
+  padding:96px 18px 200px;min-height:100vh;pointer-events:none}
+.sky-word{text-align:center;margin-top:7vh;color:var(--faint);font-size:12px;letter-spacing:.22em}
+.sky-word b{display:block;font-size:clamp(22px,4vw,32px);letter-spacing:.16em;font-weight:600;margin-bottom:12px;
   background:linear-gradient(120deg,#fff 10%,var(--ice) 55%,var(--gold) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.intro p{margin:0;color:var(--dim);font-size:14px;line-height:1.9}
-.intro .rule{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
-.intro .rule span{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
-  background:rgba(10,20,44,.45)}
+.sky-word span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 14px;
+  background:rgba(10,20,44,.35)}
+.latest-bar{position:fixed;left:50%;bottom:132px;transform:translateX(-50%);z-index:27;
+  max-width:min(680px,calc(100vw - 32px));display:flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:999px;font-size:12px;color:var(--dim);
+  background:rgba(10,20,44,.72);border:1px solid var(--line);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);cursor:pointer;transition:.25s;white-space:nowrap;overflow:hidden}
+.latest-bar.show{opacity:1;pointer-events:auto}
+.latest-bar{opacity:0;pointer-events:none}
+.latest-bar:hover{border-color:rgba(159,212,255,.45);color:var(--ink)}
+.latest-bar b{color:var(--gold);font-weight:600;flex-shrink:0}
+.latest-bar span{overflow:hidden;text-overflow:ellipsis}
+
+/* 星录抽屉：需要细读时拉开 */
+.archive{position:fixed;left:50%;bottom:132px;transform:translateX(-50%) translateY(18px);z-index:29;
+  width:min(760px,calc(100vw - 24px));max-height:min(56vh,520px);display:flex;flex-direction:column;
+  background:rgba(8,17,38,.88);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 24px 64px rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transition:.32s cubic-bezier(.2,.8,.2,1)}
+.archive.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.archive-head{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);
+  font-size:12px;color:var(--ice);letter-spacing:.06em;flex-shrink:0}
+.archive-head .num{color:var(--gold);font-weight:700}
+.archive-head .spacer{flex:1}
+.archive-head button{background:transparent;border:0;color:var(--dim);font-size:12px;padding:3px 8px;border-radius:999px}
+.archive-head button:hover{color:var(--ink);background:rgba(159,212,255,.12)}
+.archive-body{overflow-y:auto;padding:14px 16px 6px;scrollbar-width:thin;scrollbar-color:rgba(159,212,255,.3) transparent}
+.archive-body .meteor{margin-bottom:12px}
 .empty-sky{text-align:center;color:var(--faint);font-size:13px;padding:34px 12px;letter-spacing:.06em}
 .empty-sky .orb{font-size:30px;display:block;margin-bottom:10px;opacity:.75;animation:pulse 3.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35;transform:scale(.92)}}
@@ -154,33 +177,51 @@ a{color:var(--ice);text-decoration:none}
 .send:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .tip{margin-top:7px;font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-/* 右下角快照与回到主页 */
+/* 右下角星录把手 */
 .fab-group{position:fixed;right:18px;bottom:132px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.home-fab,.snap-fab{display:inline-flex;align-items:center;gap:6px;
-  padding:9px 14px;border-radius:999px;font-size:12px;color:var(--ink);
-  background:rgba(12,24,52,.72);border:1px solid var(--line);backdrop-filter:blur(10px);
-  box-shadow:0 8px 24px rgba(0,0,0,.35);transition:.2s}
-.home-fab:hover,.snap-fab:hover{background:rgba(24,44,86,.9);border-color:rgba(159,212,255,.45);transform:translateY(-2px)}
-.snap-fab{color:var(--gold);border-color:rgba(255,220,168,.3)}
-.foot{position:relative;z-index:10;text-align:center;color:var(--faint);font-size:11px;padding:0 18px 160px}
-.foot a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.archive-fab{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:12px;
+  color:var(--ink);background:rgba(12,24,52,.78);border:1px solid var(--line);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:.2s}
+.archive-fab:hover{border-color:rgba(159,212,255,.5);transform:translateY(-2px)}
+.archive-fab b{color:var(--gold)}
 
-/* 星名选择遮罩 */
-.gate{position:fixed;inset:0;z-index:80;overflow-y:auto;
-  background:radial-gradient(ellipse at 50% 0%,rgba(22,42,88,.86),rgba(4,8,20,.96) 70%);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:28px 16px 40px}
+/* 观星匣：收纳次要功能 */
+.chest{position:fixed;right:18px;top:70px;z-index:38;width:min(296px,calc(100vw - 32px));
+  background:rgba(8,17,38,.95);border:1px solid var(--line);border-radius:16px;padding:14px;
+  box-shadow:0 20px 54px rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+.chest.open{opacity:1;visibility:visible;transform:none}
+.chest h3{margin:0 0 10px;font-size:12px;letter-spacing:.14em;color:var(--ice);display:flex;align-items:center;gap:6px}
+.chest-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:rgba(18,34,70,.5);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px;font-size:12px;color:var(--ink);transition:.2s}
+.chest-item:hover{border-color:rgba(159,212,255,.45);background:rgba(28,50,98,.7)}
+.chest-item .ic{width:18px;text-align:center}
+.chest-note{font-size:11px;color:var(--faint);line-height:1.8;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.chest-note a{color:var(--dim)}
+
+/* 星图选星遮罩 */
+.gate{position:fixed;inset:0;z-index:80;overflow:hidden;background:#040814}
 .gate[hidden]{display:none}
-.gate-in{max-width:720px;margin:0 auto}
-.gate-head{text-align:center;margin:8px 0 24px}
-.gate-head .kicker{font-size:11px;letter-spacing:.3em;color:var(--ice)}
-.gate-head h2{font-size:clamp(30px,6vw,48px);margin:10px 0 8px;letter-spacing:.14em;font-weight:700;
+#starMap{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#starMap:active{cursor:grabbing}
+.gate-head{position:absolute;top:24px;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
+.gate-head .kicker{font-size:10px;letter-spacing:.32em;color:var(--ice)}
+.gate-head h2{font-size:clamp(26px,5vw,40px);margin:6px 0 6px;letter-spacing:.16em;font-weight:700;
   background:linear-gradient(120deg,#fff,var(--ice) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.gate-head p{margin:0 auto;max-width:520px;color:var(--dim);font-size:14px;line-height:1.9}
-.panel{background:rgba(10,20,44,.68);border:1px solid var(--line);border-radius:18px;padding:18px;
-  box-shadow:var(--shadow)}
-.panel-title{font-size:12px;color:var(--ice);letter-spacing:.14em;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.panel-title small{color:var(--faint);letter-spacing:0;font-weight:400}
-.gate-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.gate-head p{margin:0;color:var(--dim);font-size:12px;letter-spacing:.04em}
+.gate-legend{position:absolute;top:132px;left:0;right:0;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.gate-legend span{font-size:11px;color:var(--dim);display:inline-flex;align-items:center;gap:5px}
+.gate-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 8px currentColor}
+.star-tip{position:absolute;z-index:3;pointer-events:none;font-size:12px;color:var(--gold);
+  background:rgba(8,17,38,.92);border:1px solid rgba(255,220,168,.4);border-radius:8px;padding:4px 10px;
+  transform:translate(-50%,-150%);white-space:nowrap;opacity:0;transition:opacity .15s}
+.star-tip.show{opacity:1}
+.gate-panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:4;
+  width:min(760px,100%);padding:15px 18px calc(15px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(4,8,20,.98),rgba(8,16,36,.92));
+  border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:20px 20px 0 0;box-shadow:0 -16px 48px rgba(0,0,0,.45)}
+.gate-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:9px}
 .gate-search{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;background:rgba(4,10,26,.72);
   border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .gate-search span{color:var(--faint)}
@@ -188,41 +229,42 @@ a{color:var(--ice);text-decoration:none}
 .gate-random{background:rgba(255,220,168,.1);border:1px solid rgba(255,220,168,.35);color:var(--gold);
   border-radius:10px;padding:9px 13px;font-size:12px;white-space:nowrap}
 .gate-random:hover{background:rgba(255,220,168,.2)}
-.cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.cat{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:999px;
-  padding:5px 12px;font-size:12px;transition:.2s}
-.cat:hover{color:var(--ink)}
-.cat.active{background:rgba(159,212,255,.16);border-color:rgba(159,212,255,.5);color:var(--ice)}
-.star-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;
-  max-height:290px;overflow-y:auto;padding:2px 4px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(159,212,255,.3) transparent}
-.star-opt{background:rgba(18,34,70,.48);border:1px solid var(--line);border-radius:9px;
-  padding:9px 8px;font-size:12px;text-align:center;color:#cfe0ff;transition:.18s;line-height:1.35;word-break:break-all}
+.star-hits{display:flex;gap:6px;flex-wrap:wrap;max-height:74px;overflow-y:auto;margin-bottom:9px;scrollbar-width:thin}
+.star-hits:empty{display:none}
+.star-opt{background:rgba(18,34,70,.6);border:1px solid var(--line);border-radius:8px;
+  padding:5px 10px;font-size:11px;color:#cfe0ff;transition:.18s}
 .star-opt::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;
-  vertical-align:middle;background:var(--c,var(--ice));box-shadow:0 0 7px var(--c,var(--ice))}
-.star-opt:hover{border-color:rgba(159,212,255,.45);background:rgba(28,50,98,.68)}
-.star-opt.sel{background:rgba(255,220,168,.15);border-color:var(--gold);color:var(--gold);
-  box-shadow:0 0 16px rgba(255,220,168,.16)}
-.gate-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+  vertical-align:middle;background:var(--c,var(--ice));box-shadow:0 0 6px var(--c,var(--ice))}
+.star-opt:hover{border-color:rgba(159,212,255,.5)}
+.star-opt.sel{background:rgba(255,220,168,.16);border-color:var(--gold);color:var(--gold)}
+.gate-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .picked{font-size:13px;color:var(--dim)}
 .picked b{color:var(--gold);font-size:15px}
 .enter-btn{background:linear-gradient(120deg,var(--ice),#d8eeff 55%,var(--gold));border:0;border-radius:11px;
-  padding:11px 22px;font-size:14px;font-weight:700;color:#081328;box-shadow:0 8px 26px rgba(159,212,255,.28)}
+  padding:10px 20px;font-size:13px;font-weight:700;color:#081328;box-shadow:0 8px 26px rgba(159,212,255,.28)}
 .enter-btn:disabled{opacity:.4;cursor:not-allowed}
-.gate-note{margin-top:16px;text-align:center;font-size:11px;color:var(--faint);line-height:1.9}
+.gate-note{margin-top:9px;text-align:center;font-size:11px;color:var(--faint);line-height:1.8}
 .gate-note a{color:var(--dim)}
+.gate-note .mini-btn{background:transparent;border:0;color:var(--gold);font-size:12px;padding:3px 8px;border-radius:999px}
+.gate-note .mini-btn:hover{background:rgba(255,220,168,.12)}
 
 @media(max-width:600px){
   .hud-in{padding:9px 12px;gap:8px}
   .brand small{display:none}
   .counter .num{font-size:18px}
   .counter .unit{font-size:11px}
-  .stream{padding:138px 12px 190px}
+  .stream{padding:96px 12px 190px}
   .shower-note{top:96px;font-size:11px}
+  .latest-bar,.archive{bottom:126px}
+  .archive{max-height:52vh}
+  .archive-head,.archive-body{padding-left:12px;padding-right:12px}
   .meteor{padding:14px 14px}
   .fab-group{right:12px;bottom:126px;gap:6px}
-  .home-fab,.snap-fab{padding:8px 11px;font-size:11px}
-  .star-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-  .panel{padding:14px}
+  .archive-fab{padding:8px 11px;font-size:11px}
+  .chest{right:12px;top:96px}
+  .gate-head{top:14px}
+  .gate-legend{top:114px;gap:8px;font-size:10px}
+  .gate-panel{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
   .send{padding:0 13px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -238,27 +280,27 @@ a{color:var(--ice);text-decoration:none}
   <div class="hud-in">
     <div class="brand"><span class="em">☄</span><span>流星之声<small>METEOR VOICE · 夏虫语冰</small></span></div>
     <div class="hud-spacer"></div>
-    <div class="who">你是 <b id="myStar">—</b><button class="mini-btn" id="changeStar" type="button">换星</button></div>
+    <div class="who">你是 <b id="myStar">—</b><button class="mini-btn" id="changeStar" type="button" title="换一颗星">换星</button></div>
     <div class="counter watchers" id="watchers" title="此刻在线的观星者（含你自己）"><span class="num" id="watchCount">1</span><span class="unit">位观星者</span></div>
     <div class="counter" title="当前空中尚未消散的流星总数"><span class="num" id="skyCount">0</span><span class="unit">颗流星在空中</span></div>
     <div class="status" id="status"><i></i><span id="statusText">连接中…</span></div>
-    <button class="sound-btn" id="soundBtn" type="button" title="开关夜空音效" aria-label="开关夜空音效">🔊</button>
+    <button class="sound-btn" id="chestBtn" type="button" title="打开观星匣" aria-label="打开观星匣">✧ 观星匣</button>
   </div>
 </header>
 <div class="shower-note" id="showerNote" role="status">✦ 整点流星雨 · 抬头看一眼</div>
 
 <main class="stream" id="stream">
-  <div class="intro">
-    <div class="eyebrow">✦ 一段文字，就是一颗流星 ✦</div>
-    <h1>流星之声</h1>
-    <p>以星为名，把想说的话放上夜空。<br>所有人都能看见它划过；十分钟后，它安静消散。<br>若遇见想回应的光，点「成雨」，让它落得更久一点。</p>
-    <div class="rule">
-      <span>☄ 一段文字 = 一颗流星</span><span>⏳ 10 分钟内后来者可见</span><span>🌧 成雨 · ✧ 共鸣</span><span>📷 底片与夜空快照</span><span>✦ 夜空藏着几个彩蛋</span><span>🗂 不写入仓库</span>
-    </div>
-  </div>
-  <div id="list" aria-live="polite"></div>
-  <div class="empty-sky" id="emptySky"><span class="orb">✧</span>夜空还很安静，等第一颗流星</div>
+  <div class="sky-word"><b>此刻，抬头看天</b><span>一段文字划过夜空，十分钟后安静消散</span></div>
 </main>
+
+<div class="latest-bar" id="latestBar" role="button" tabindex="0" title="展开星录细读"><b id="latestStar"></b><span id="latestText"></span></div>
+
+<div class="archive" id="archive" aria-label="星录">
+  <div class="archive-head"><span>✦ 星录 · <span class="num" id="archiveCount">0</span> 颗未散</span><span class="spacer"></span>
+    <button id="archiveClose" type="button">收起 ↓</button></div>
+  <div class="archive-body" id="list" aria-live="polite"></div>
+  <div class="empty-sky" id="emptySky"><span class="orb">✧</span>夜空还很安静，等第一颗流星</div>
+</div>
 
 <div class="composer">
   <div class="composer-in">
@@ -273,33 +315,39 @@ a{color:var(--ice);text-decoration:none}
 </div>
 
 <div class="fab-group">
-  <button class="snap-fab" id="snapSky" type="button" title="把此刻所有流星收进一张夜空快照">📷 此刻的夜空</button>
-  <a class="home-fab" href="../" title="回到主页">← 回到主页</a>
+  <button class="archive-fab" id="archiveToggle" type="button" aria-expanded="false" title="展开星录细读">☄ 星录 · <b id="archiveNum">0</b></button>
 </div>
-<div class="foot">夏虫语冰 · 流星之声 · 相对独立的小天空 · <a href="../">回到主页</a></div>
+
+<div class="chest" id="chest" aria-label="观星匣">
+  <h3>✧ 观星匣</h3>
+  <button class="chest-item" id="snapSky" type="button"><span class="ic">📷</span><span>此刻的夜空 · 收一张合影</span></button>
+  <button class="chest-item" id="soundBtn" type="button"><span class="ic" id="soundIcon">🔊</span><span>夜空音效 · <span id="soundState">开</span></span></button>
+  <button class="chest-item" id="changeStar2" type="button"><span class="ic">✦</span><span>换一颗星的名字</span></button>
+  <a class="chest-item" href="../"><span class="ic">←</span><span>回到主页</span></a>
+  <p class="chest-note">公共天空，文字不存进仓库，十分钟后消散；十分钟内晚到的人也能看见。写下「雪」「银河」「月亮」「许愿」「夏虫语冰」等词，夜空会有回应。<br>快捷键：<b>L</b> 星录 · <b>C</b> 观星匣</p>
+</div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-in">
-    <div class="gate-head">
-      <div class="kicker">✦ CHOOSE YOUR STAR ✦</div>
-      <h2 id="gateTitle">流星之声</h2>
-      <p>进入之前，请先为自己选一颗星星的名字。<br>它可以是星座、恒星、星云，也可以是一场流星雨。<br>此后你放出的每颗流星，都会带着这个名字划过所有人的夜空。</p>
+  <canvas id="starMap" aria-label="星图，点击一颗星认领它的名字"></canvas>
+  <div class="gate-head">
+    <div class="kicker">✦ CHOOSE YOUR STAR ✦</div>
+    <h2 id="gateTitle">流星之声</h2>
+    <p>在星图上点选一颗星，认领它的名字 · <span id="starTotal"></span></p>
+  </div>
+  <div class="gate-legend" id="starLegend"></div>
+  <div class="star-tip" id="starTip"></div>
+  <div class="gate-panel">
+    <div class="gate-tools">
+      <label class="gate-search"><span>⌕</span><input id="starSearch" type="search" placeholder="搜索星名，如 猎户座 / 室女座阿尔法 / M42" autocomplete="off" aria-label="搜索星名"></label>
+      <button class="gate-random" id="starRandom" type="button">✧ 随机赐名</button>
     </div>
-    <div class="panel">
-      <div class="panel-title">星名册 <small id="starTotal"></small></div>
-      <div class="gate-tools">
-        <label class="gate-search"><span>⌕</span><input id="starSearch" type="search" placeholder="搜索星名，如 猎户座 / 室女座阿尔法 / M42" autocomplete="off" aria-label="搜索星名"></label>
-        <button class="gate-random" id="starRandom" type="button">✧ 随机赐名</button>
-      </div>
-      <div class="cats" id="starCats"></div>
-      <div class="star-grid" id="starGrid"></div>
-      <div class="gate-foot">
-        <div class="picked">你选的星：<b id="pickedName">尚未选择</b></div>
-        <button class="enter-btn" id="enterSky" type="button" disabled>以此星之名，进入星空 →</button>
-      </div>
+    <div class="star-hits" id="starHits"></div>
+    <div class="gate-foot">
+      <div class="picked">你选的星：<b id="pickedName">尚未选择</b></div>
+      <button class="enter-btn" id="enterSky" type="button" disabled>以此星之名，进入星空 →</button>
     </div>
-    <div class="gate-note" id="gateReturn" hidden>上次你是 <b id="lastStar"></b> · <button class="mini-btn" id="quickEnter" type="button">直接回到星空 →</button><br></div>
-    <div class="gate-note">实时频道为公共天空，文字不保存在本仓库，只在各端内存停留十分钟；十分钟内晚到的人也能看见未消散的流星。<br><a href="../">← 回到主页</a></div>
+    <div class="gate-note" id="gateReturn" hidden>上次你是 <b id="lastStar"></b> · <button class="mini-btn" id="quickEnter" type="button">直接回到星空 →</button></div>
+    <div class="gate-note">拖动星图漫游，滚轮缩放 · 公共天空，文字不保存在本仓库 · <a href="../">← 回到主页</a></div>
   </div>
 </div>
 
@@ -560,8 +608,8 @@ const SFX = (function(){
 /* ============ 星空 Canvas ============ */
 const Sky = (function(){
   const cv=document.getElementById("sky"), ctx=cv.getContext("2d");
-  let W=0,H=0,dpr=1,stars=[],shooting=[],ambient=[],rain=[],snow=[],ripples=[],milky=null,last=0,nextAmbient=0;
-  let moon=null, dawn=0, galaxy=0;
+  let W=0,H=0,dpr=1,stars=[],shooting=[],ambient=[],rain=[],snow=[],ripples=[],fly=[],milky=null,last=0,nextAmbient=0;
+  let moon=null, dawn=0, galaxy=0, duskT=0, dimT=0;
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);
@@ -579,10 +627,14 @@ const Sky = (function(){
   function buildMilky(){
     milky=document.createElement("canvas"); milky.width=W; milky.height=H;
     const m=milky.getContext("2d");
-    const g=m.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,"rgba(24,44,96,.22)"); g.addColorStop(.5,"rgba(56,74,150,.16)"); g.addColorStop(1,"rgba(12,24,64,.22)");
-    m.fillStyle=g;
-    m.beginPath(); m.ellipse(W*.55,H*.32,W*.62,H*.16,-.42,0,Math.PI*2); m.fill();
+    const rx=W*.72, ry=H*.24;
+    m.save(); m.translate(W*.55,H*.32); m.rotate(-.42); m.scale(1,ry/rx);
+    const g=m.createRadialGradient(0,0,0,0,0,rx);
+    g.addColorStop(0,"rgba(74,98,178,.20)");
+    g.addColorStop(.55,"rgba(46,70,146,.11)");
+    g.addColorStop(1,"rgba(24,44,96,0)");
+    m.fillStyle=g; m.beginPath(); m.arc(0,0,rx,0,6.283); m.fill();
+    m.restore();
     for(let i=0;i<90;i++){
       const x=Math.random()*W,y=H*.32+(Math.random()-.5)*H*.24-Math.sin(x/W*3)*H*.06;
       const rg=m.createRadialGradient(x,y,0,x,y,Math.random()*2.4+.5);
@@ -619,6 +671,21 @@ const Sky = (function(){
     ripples.push({x:W*(.28+Math.random()*.44),y:H*(.18+Math.random()*.34),r:8,life:0,max:1.15,color:color||"#9fd4ff"});
     if(ripples.length>12)ripples.shift();
   }
+  /* 文字沿流星轨迹划过夜空 */
+  function flyText(text,color,st){
+    if(!text||reduce)return;
+    if(fly.length>9)fly.shift();
+    const fromLeft=Math.random()<.35;
+    const ang=(fromLeft?0.55:2.45)+(st?st.ang:0)+(Math.random()-.5)*.14;
+    const sp=(st?st.sp:1)*(78+Math.random()*34);
+    const x=fromLeft?W*(.04+Math.random()*.2):W*(.78+Math.random()*.2);
+    const y=H*(.14+Math.random()*.42);
+    fly.push({text:text.slice(0,56),x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+      life:0,max:6.4+Math.random()*1.4,color:color||"#bfe4ff",tilt:Math.atan2(Math.sin(ang),Math.cos(ang))*.085});
+  }
+  /* 十分钟散场：夜色轻轻暗一次；尾声渐暗 */
+  function dusk(){ duskT=2.6; }
+  function dim(){ dimT=4.2; }
   function fx(kind){
     if(kind==="snow"){
       for(let i=0;i<72;i++)snow.push({x:Math.random()*W,y:-Math.random()*H*.6,
@@ -648,6 +715,7 @@ const Sky = (function(){
   function draw(t){
     const dt=Math.min(.05,(t-last)/1000||.016); last=t;
     galaxy=Math.max(0,galaxy-dt); dawn=Math.max(0,dawn-dt);
+    duskT=Math.max(0,duskT-dt); dimT=Math.max(0,dimT-dt);
     ctx.clearRect(0,0,W,H);
     const bg=ctx.createLinearGradient(0,0,0,H);
     bg.addColorStop(0,"#040814"); bg.addColorStop(.5,"#081229"); bg.addColorStop(1,"#050a1a");
@@ -680,6 +748,20 @@ const Sky = (function(){
       const glow=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.big?14:8);
       glow.addColorStop(0,hexA("#ffffff",alpha)); glow.addColorStop(.35,hexA(m.color,alpha*.5)); glow.addColorStop(1,hexA(m.color,0));
       ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(m.x,m.y,m.big?14:8,0,6.283); ctx.fill();
+    }
+    for(let i=fly.length-1;i>=0;i--){
+      const f=fly[i]; f.life+=dt;
+      f.x+=f.vx*dt; f.y+=f.vy*dt;
+      const p=f.life/f.max;
+      if(p>=1||f.x<-420||f.x>W+420||f.y>H+80){fly.splice(i,1);continue;}
+      const a=Math.min(1,p*5,(1-p)*2.6)*.62;
+      ctx.save();
+      ctx.translate(f.x,f.y); ctx.rotate(f.tilt);
+      ctx.font="500 15px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.shadowColor=hexA(f.color,.55); ctx.shadowBlur=12;
+      ctx.fillStyle=hexA("#eef5ff",a);
+      ctx.fillText(f.text,0,0);
+      ctx.restore();
     }
     for(let i=rain.length-1;i>=0;i--){
       const r=rain[i]; r.life+=dt; r.y+=r.vy*dt;
@@ -730,6 +812,12 @@ const Sky = (function(){
       ctx.strokeStyle=hexA(p.color,a); ctx.lineWidth=1.6;
       ctx.beginPath(); ctx.arc(p.x,p.y,8+q*78,0,6.283); ctx.stroke();
     }
+    if(duskT>0||dimT>0){
+      const aDusk=duskT>0?Math.sin(Math.min(1,(2.6-duskT)/2.6)*Math.PI)*.34:0;
+      const aDim=dimT>0?Math.min(1,dimT/4.2)*.14:0;
+      ctx.fillStyle="rgba(2,4,12,"+Math.max(aDusk,aDim).toFixed(3)+")";
+      ctx.fillRect(0,0,W,H);
+    }
     requestAnimationFrame(draw);
   }
   function hexA(hex,a){
@@ -739,7 +827,7 @@ const Sky = (function(){
   }
   window.addEventListener("resize",resize);
   resize(); requestAnimationFrame(draw);
-  return {meteor,rainBurst,shower,pulse,fx};
+  return {meteor,rainBurst,shower,pulse,fx,flyText,dusk,dim};
 })();
 
 /* ============ 应用逻辑 ============ */
@@ -797,20 +885,30 @@ function showNote(txt){
   showerTip=setTimeout(()=>el.classList.remove("show"),3600);
 }
 
-/* 每十分钟整点落一阵流星雨 */
-let nextShower=0;
-function scheduleShower(){
-  const t=new Date();
-  t.setMinutes(Math.floor(t.getMinutes()/10)*10+10,0,0);
-  nextShower=t.getTime();
-}
+/* 十分钟一轮的夜空节奏：开场流星雨 → 第 9 分钟渐暗提示 → 到点散场轻暗一次
+   每颗流星仍是各自独立的 10 分钟 TTL，不强制清空 */
+let cycleId=-1, cycleWarned=false;
 function checkShower(){
   const now=Date.now();
-  if(now<nextShower)return;
-  scheduleShower();
-  if(document.hidden)return;
-  Sky.shower(); SFX.shower();
-  showNote("✦ 整点流星雨 · 抬头看一眼");
+  const cycle=Math.floor(now/600000), elapsed=now%600000;
+  if(cycle!==cycleId){
+    const first=cycleId<0;
+    cycleId=cycle; cycleWarned=false;
+    if(document.hidden)return;
+    if(!first){ Sky.dusk(); showNote("✧ 一轮散场 · 夜色轻轻暗了一瞬"); }
+    setTimeout(()=>{
+      if(document.hidden)return;
+      Sky.shower(); SFX.shower();
+      showNote("✦ 整点流星雨 · 抬头看一眼");
+    },first?0:900);
+    return;
+  }
+  if(!cycleWarned&&elapsed>540000){
+    cycleWarned=true;
+    if(document.hidden)return;
+    Sky.dim();
+    showNote("✧ 本轮将散 · 再抬头看一眼");
+  }
 }
 
 /* 共鸣：不用措辞的一次点头，不显示是谁、不排名 */
@@ -1009,19 +1107,177 @@ function downloadSnapshot(){
   SFX.chime();
 }
 
-/* 星名选择 */
-let cat="全部", query="";
-function renderCats(){
-  $("starCats").innerHTML=["全部",...CATS].map(c=>
-    '<button class="cat'+(c===cat?" active":"")+'" type="button" data-cat="'+esc(c)+'">'+esc(c)+'</button>'
-  ).join("");
-}
+/* 星图选星：可拖动、可缩放、点击认领的 Canvas 星图 */
+const StarMap = (function(){
+  const cv=$("starMap"), ctx=cv.getContext("2d"), tip=$("starTip");
+  const WORLD_W=1800, WORLD_H=1200;
+  let W=0,H=0,dpr=1,zoom=1,panX=0,panY=0,hover=null,picked="",hits=null;
+  let dragging=false,moved=0,sx=0,sy=0,ox=0,oy=0,bgStars=[],nodes=[],links=[],active=false,raf=0;
+  function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+  function hexSoft(hex,a){
+    const n=parseInt(hex.replace("#",""),16);
+    return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+  }
+  function build(){
+    const regions=[
+      {x:WORLD_W*.24,y:WORLD_H*.30,rx:WORLD_W*.23,ry:WORLD_H*.23},
+      {x:WORLD_W*.73,y:WORLD_H*.28,rx:WORLD_W*.23,ry:WORLD_H*.23},
+      {x:WORLD_W*.27,y:WORLD_H*.74,rx:WORLD_W*.23,ry:WORLD_H*.21},
+      {x:WORLD_W*.74,y:WORLD_H*.72,rx:WORLD_W*.22,ry:WORLD_H*.22}
+    ];
+    const r=rnd(20260101);
+    nodes=STARS.map((s,i)=>{
+      const reg=regions[CATS.indexOf(s.cat)], a=r()*Math.PI*2, rad=Math.sqrt(r());
+      return {name:s.name,cat:s.cat,c:STAR_STYLE[s.cat].c,
+        x:reg.x+Math.cos(a)*rad*reg.rx+(r()-.5)*68,
+        y:reg.y+Math.sin(a)*rad*reg.ry+(r()-.5)*68,
+        size:1.9+r()*1.9,ph:r()*6.28,idx:i};
+    });
+    links=[];
+    CATS.forEach(cat=>{
+      const arr=nodes.filter(n=>n.cat===cat);
+      for(let i=0;i<arr.length-1;i+=3){
+        const a=arr[i],b=arr[i+1];
+        if(Math.hypot(a.x-b.x,a.y-b.y)<230)links.push([a,b,cat]);
+      }
+    });
+    const rb=rnd(98765);
+    bgStars=Array.from({length:360},()=>({x:rb()*WORLD_W,y:rb()*WORLD_H,r:rb()*1.1+.25,a:rb()*.5+.2,ph:rb()*6.28}));
+  }
+  function fit(){
+    zoom=Math.max(W/WORLD_W,H/WORLD_H,.62);
+    panX=W/2-WORLD_W/2*zoom;
+    panY=H/2-WORLD_H/2*zoom;
+  }
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    fit();
+  }
+  function toScreen(n){return {x:panX+n.x*zoom,y:panY+n.y*zoom};}
+  function hit(px,py){
+    let best=null,bd=26*26;
+    for(const n of nodes){
+      const p=toScreen(n), d=(p.x-px)*(p.x-px)+(p.y-py)*(p.y-py);
+      if(d<bd){bd=d;best=n;}
+    }
+    return best;
+  }
+  function centerOn(name){
+    const n=nodes.find(x=>x.name===name); if(!n)return;
+    zoom=Math.max(zoom,Math.min(1.35,W/WORLD_W+.18));
+    panX=W/2-n.x*zoom; panY=H*.44-n.y*zoom;
+  }
+  function setPicked(name){picked=name;if(name)centerOn(name);}
+  function setHits(names){hits=names?new Set(names):null;}
+  function draw(t){
+    if(!active){raf=0;return;}
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#030711");bg.addColorStop(.5,"#071229");bg.addColorStop(1,"#040917");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    ctx.save();
+    ctx.translate(panX,panY); ctx.scale(zoom,zoom);
+    ctx.save();
+    const mr=WORLD_W*.68, mry=WORLD_H*.2;
+    ctx.translate(WORLD_W*.52,WORLD_H*.5); ctx.rotate(-.32); ctx.scale(1,mry/mr);
+    const milky=ctx.createRadialGradient(0,0,0,0,0,mr);
+    milky.addColorStop(0,"rgba(70,88,170,.16)");
+    milky.addColorStop(.55,"rgba(38,66,140,.09)");
+    milky.addColorStop(1,"rgba(28,48,110,0)");
+    ctx.fillStyle=milky; ctx.beginPath(); ctx.arc(0,0,mr,0,6.283); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle="rgba(140,190,255,.06)";ctx.lineWidth=1/zoom;
+    for(let x=0;x<=WORLD_W;x+=150){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,WORLD_H);ctx.stroke();}
+    for(let y=0;y<=WORLD_H;y+=150){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(WORLD_W,y);ctx.stroke();}
+    for(const s of bgStars){
+      ctx.globalAlpha=s.a*(.75+.25*Math.sin(t/1400+s.ph));
+      ctx.fillStyle="#dce9ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.lineWidth=1/zoom;
+    for(const [a,b,cat] of links){
+      ctx.strokeStyle=hexSoft(STAR_STYLE[cat].c,.1);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+    for(const n of nodes){
+      const isSel=n.name===picked, isHover=hover&&hover.name===n.name;
+      const isHit=hits&&hits.has(n.name);
+      const dim=(hits&&!isHit&&!isSel) ? 0.22 : 1;
+      const tw=(.82+.18*Math.sin(t/900+n.ph))*dim;
+      const rad=(n.size+(isSel?2.4:isHover?1.4:isHit?1:0))/Math.sqrt(zoom);
+      const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,rad*4.2);
+      g.addColorStop(0,hexSoft(n.c,(isSel?.85:.5)*tw));
+      g.addColorStop(1,hexSoft(n.c,0));
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,rad*4.2,0,6.283);ctx.fill();
+      ctx.fillStyle=isSel?"#fff8e8":n.c;ctx.globalAlpha=tw;
+      ctx.beginPath();ctx.arc(n.x,n.y,rad,0,6.283);ctx.fill();
+      ctx.globalAlpha=1;
+      if(isSel||isHover){
+        ctx.strokeStyle=isSel?"#ffdca8":hexSoft(n.c,.75);
+        ctx.lineWidth=1.4/zoom;
+        ctx.beginPath();ctx.arc(n.x,n.y,rad*2.5,0,6.283);ctx.stroke();
+      }
+    }
+    ctx.restore();
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){if(active)return;active=true;if(!raf)raf=requestAnimationFrame(draw);}
+  function pause(){active=false;if(raf){cancelAnimationFrame(raf);raf=0;}}
+  function bind(){
+    const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+    cv.addEventListener("pointerdown",e=>{
+      const p=pos(e);dragging=true;moved=0;sx=p.x;sy=p.y;ox=panX;oy=panY;
+      try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    cv.addEventListener("pointermove",e=>{
+      const p=pos(e);
+      if(dragging){
+        panX=ox+(p.x-sx); panY=oy+(p.y-sy);
+        moved=Math.max(moved,Math.hypot(p.x-sx,p.y-sy));
+        hover=null; tip.classList.remove("show");
+      }else{
+        const n=hit(p.x,p.y); hover=n;
+        if(n){
+          const s=toScreen(n);
+          tip.textContent=n.name+" · "+n.cat;
+          tip.style.left=s.x+"px"; tip.style.top=s.y+"px";
+          tip.classList.add("show");
+        }else tip.classList.remove("show");
+      }
+    });
+    cv.addEventListener("pointerup",e=>{
+      if(!dragging)return;
+      dragging=false;
+      if(moved<7){
+        const p=pos(e), n=hit(p.x,p.y);
+        if(n)chooseStar(n.name);
+      }
+    });
+    cv.addEventListener("pointercancel",()=>{dragging=false;});
+    cv.addEventListener("pointerleave",()=>{hover=null;tip.classList.remove("show");});
+    cv.addEventListener("wheel",e=>{
+      e.preventDefault();
+      const p=pos(e), old=zoom;
+      const nz=Math.max(.45,Math.min(2.6,zoom*(e.deltaY<0?1.12:1/1.12)));
+      panX=p.x-(p.x-panX)*nz/old; panY=p.y-(p.y-panY)*nz/old; zoom=nz;
+    },{passive:false});
+    window.addEventListener("resize",resize);
+  }
+  return {build,resize,bind,start,pause,setPicked,setHits,centerOn};
+})();
+
+let query="";
 function renderStars(){
   const q=query.trim().toLowerCase();
-  const list=STARS.filter(s=>(cat==="全部"||s.cat===cat)&&(!q||s.name.toLowerCase().includes(q)));
-  $("starGrid").innerHTML=list.slice(0,240).map(s=>
+  const list=STARS.filter(s=>!q||s.name.toLowerCase().includes(q));
+  const shown=list.slice(0,36);
+  $("starHits").innerHTML=shown.map(s=>
     '<button class="star-opt'+(s.name===selected?" sel":"")+'" type="button" data-name="'+esc(s.name)+'" style="--c:'+STAR_STYLE[s.cat].c+'">'+esc(s.name)+'</button>'
-  ).join("") + (list.length>240?'<div class="rain-count" style="grid-column:1/-1;text-align:center;padding:8px">已显示前 240 颗，继续输入关键词缩小范围</div>':'');
+  ).join("")+(list.length>36?'<span class="rain-count" style="padding:5px 8px">共 '+list.length+' 个匹配，输入更多字缩小范围</span>':'');
+  StarMap.setHits(q?shown.map(s=>s.name):null);
 }
 function chooseStar(name){
   if(!STAR_SET.has(name))return;
@@ -1029,6 +1285,11 @@ function chooseStar(name){
   $("pickedName").textContent=name;
   $("enterSky").disabled=false;
   document.querySelectorAll(".star-opt").forEach(b=>b.classList.toggle("sel",b.dataset.name===name));
+  StarMap.setPicked(name);
+}
+function openGate(){
+  $("gate").hidden=false; document.body.style.overflow="hidden";
+  StarMap.start();
 }
 function enterSky(name){
   if(!STAR_SET.has(name))return;
@@ -1037,37 +1298,50 @@ function enterSky(name){
   $("myStar").textContent=name;
   $("gate").hidden=true;
   document.body.style.overflow="";
+  StarMap.pause();
   startPresence();
   Channel.pub(JSON.stringify({sync:1,from:CLIENT_ID}),false,"sync",false);
   $("msg").focus();
 }
 function initGate(){
   $("starTotal").textContent="共 "+STARS.length+" 个名字";
-  renderCats(); renderStars();
-  $("starCats").addEventListener("click",e=>{
-    const b=e.target.closest(".cat"); if(!b)return;
-    cat=b.dataset.cat; renderCats(); renderStars();
-  });
+  $("starLegend").innerHTML=CATS.map(c=>
+    '<span><i style="background:'+STAR_STYLE[c].c+';color:'+STAR_STYLE[c].c+'"></i>'+esc(STAR_STYLE[c].tag)+' · '+esc(c)+'</span>'
+  ).join("");
+  StarMap.build(); StarMap.resize(); StarMap.bind(); renderStars();
   $("starSearch").addEventListener("input",e=>{query=e.target.value;renderStars();});
-  $("starGrid").addEventListener("click",e=>{
+  $("starHits").addEventListener("click",e=>{
     const b=e.target.closest(".star-opt"); if(!b)return; chooseStar(b.dataset.name);
   });
   $("starRandom").addEventListener("click",()=>{
-    const pool=STARS.filter(s=>cat==="全部"||s.cat===cat);
+    const pool=STARS.filter(s=>!query.trim()||s.name.toLowerCase().includes(query.trim().toLowerCase()));
     chooseStar(pool[Math.floor(Math.random()*pool.length)].name);
   });
   $("enterSky").addEventListener("click",()=>enterSky(selected));
-  $("changeStar").addEventListener("click",()=>{
-    $("gate").hidden=false; document.body.style.overflow="hidden";
-    chooseStar(myStar); $("starSearch").focus();
-  });
+  const openChange=()=>{openGate();chooseStar(myStar);$("starSearch").focus();};
+  $("changeStar").addEventListener("click",openChange);
+  $("changeStar2").addEventListener("click",()=>{closeChest();openChange();});
   const last=localStorage.getItem(KEY);
   if(last && STAR_SET.has(last)){
     $("gateReturn").hidden=false;
     $("lastStar").textContent=last;
     $("quickEnter").addEventListener("click",()=>enterSky(last));
   }
-  $("gate").hidden=false; document.body.style.overflow="hidden";
+  openGate();
+}
+
+/* 星录抽屉 / 观星匣 / 最新一行 */
+let archiveOpen=false, chestOpen=false;
+function setArchive(open){
+  archiveOpen=!!open;
+  $("archive").classList.toggle("open",archiveOpen);
+  $("archiveToggle").setAttribute("aria-expanded",String(archiveOpen));
+  $("latestBar").classList.toggle("show",!archiveOpen&&!!$("latestStar").textContent);
+}
+function setChest(open){
+  chestOpen=!!open;
+  $("chest").classList.toggle("open",chestOpen);
+  $("chestBtn").setAttribute("aria-expanded",String(chestOpen));
 }
 
 /* 渲染列表：结构变化时重建，每秒只刷新倒计时，避免卡片动画反复重播 */
@@ -1111,6 +1385,18 @@ function render(){
     }).join(""):"";
   }
   $("skyCount").textContent=alive.length;
+  $("archiveCount").textContent=alive.length;
+  $("archiveNum").textContent=alive.length;
+  const latest=alive.length?alive.reduce((a,b)=>b.ts>a.ts?b:a):null;
+  if(latest){
+    $("latestStar").textContent="✦ "+latest.s;
+    $("latestText").textContent=short(latest.t,90);
+    $("latestBar").classList.toggle("show",!archiveOpen);
+  }else{
+    $("latestStar").textContent="";
+    $("latestText").textContent="";
+    $("latestBar").classList.remove("show");
+  }
   updateLive(alive,now);
 }
 function updateLive(alive,now){
@@ -1197,8 +1483,11 @@ function receive(raw,topic){
   messages.set(id,m);
   const st=styleOf(m.s,r);
   Sky.meteor(true,st.c,st);
-  SFX.shoot();
-  checkEaster(text);
+  if(now-ts<4000){
+    Sky.flyText(text,st.c,st);
+    SFX.shoot();
+    checkEaster(text);
+  }
   const rainCount=[...messages.values()].filter(x=>x.r===id).length;
   if(rainCount===3){Sky.rainBurst();SFX.rain();}
   render();
@@ -1242,7 +1531,7 @@ function clearReply(){
 
 /* 启动 */
 initGate();
-scheduleShower();
+checkShower();
 Channel.start(receive,(s,online)=>{
   $("statusText").textContent=s;
   $("status").className="status "+(online?"on":(s.indexOf("离线")>=0?"off":""));
@@ -1263,11 +1552,30 @@ window.addEventListener("pagehide",()=>{
 });
 $("quoteCancel").addEventListener("click",clearReply);
 $("send").addEventListener("click",send);
-$("soundBtn").textContent=SFX.on?"🔊":"🔇";
-$("soundBtn").addEventListener("click",()=>{
-  $("soundBtn").textContent=SFX.toggle()?"🔊":"🔇";
+function syncSound(){
+  $("soundIcon").textContent=SFX.on?"🔊":"🔇";
+  $("soundState").textContent=SFX.on?"开":"关";
+}
+syncSound();
+$("soundBtn").addEventListener("click",()=>{ SFX.toggle(); syncSound(); });
+$("snapSky").addEventListener("click",()=>{ downloadSnapshot(); setChest(false); });
+$("chestBtn").addEventListener("click",e=>{ e.stopPropagation(); setChest(!chestOpen); });
+$("chest").addEventListener("click",e=>e.stopPropagation());
+document.addEventListener("click",()=>{ if(chestOpen)setChest(false); });
+$("archiveToggle").addEventListener("click",()=>setArchive(!archiveOpen));
+$("archiveClose").addEventListener("click",()=>setArchive(false));
+$("latestBar").addEventListener("click",()=>setArchive(true));
+$("latestBar").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();setArchive(true);}
 });
-$("snapSky").addEventListener("click",downloadSnapshot);
+document.addEventListener("keydown",e=>{
+  const tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(!$("gate").hidden)return;
+  if(e.key==="l"||e.key==="L")setArchive(!archiveOpen);
+  else if(e.key==="c"||e.key==="C")setChest(!chestOpen);
+  else if(e.key==="Escape"){setArchive(false);setChest(false);}
+});
 $("msg").addEventListener("input",e=>{
   $("charCount").textContent=e.target.value.length+" / 280";
   e.target.style.height="auto";
