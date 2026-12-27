@@ -1,0 +1,14 @@
+{
+  "name": "夏虫语冰 · Makihaibara",
+  "short_name": "夏虫语冰",
+  "description": "Makihaibara 的个人主页：日常作品、研究栏目、流星之声与 LCDS 专题。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef4fb",
+  "theme_color": "#1f5fa3",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
