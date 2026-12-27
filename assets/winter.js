@@ -3,29 +3,45 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+  const safeSet = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dark = () => document.documentElement.dataset.theme === "dark" ||
     (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
 
-  /* 主题：跨页同步 */
-  const savedTheme = localStorage.getItem("theme");
-  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  /* 主题：跨页同步，按钮图标随当前明暗切换（暗色显示太阳，浅色显示月亮） */
+  const savedTheme = safeGet("theme");
+  if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+  const MOON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  const SUN  = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const themeBtn = $("themeBtn");
+  function syncThemeBtn(){
+    if (!themeBtn) return;
+    const isDark = dark();
+    themeBtn.innerHTML = isDark ? SUN : MOON;
+    themeBtn.title = isDark ? "切换到浅色主题（按 T）" : "切换到深色主题（按 T）";
+    themeBtn.setAttribute("aria-label", themeBtn.title);
+    themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
   function toggleTheme(){
     const next = dark() ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
+    safeSet("theme", next);
+    syncThemeBtn();
   }
-  const themeBtn = $("themeBtn");
   if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeBtn);
+  syncThemeBtn();
 
-  /* 落雪：三层景深 · 冰蓝雪花 · 三档强度 */
+  /* 落雪：三层景深 · 冰蓝雪花 · 三档强度 · 后台暂停省电 */
   const canvas = $("snow"), snowBtn = $("snowBtn");
   const levels = ["off", "light", "heavy"];
   const labels = { off:"雪关", light:"小雪", heavy:"大雪" };
-  let level = localStorage.getItem("snowLevel") || (reduce ? "off" : "heavy");
+  let level = safeGet("snowLevel") || (reduce ? "off" : "heavy");
   if (!levels.includes(level)) level = "heavy";
-  let flakes = [], raf = 0, w = 0, h = 0, last = 0;
+  let flakes = [], raf = 0, w = 0, h = 0, last = 0, paused = false;
   let ctx = canvas ? canvas.getContext("2d") : null;
+  const dpr = () => Math.min(2, devicePixelRatio || 1);
 
   function makeFlake(layer, randY){
     const cfg = [
@@ -47,17 +63,24 @@
     };
   }
   function resize(){
-    w = canvas.width = Math.floor(innerWidth * devicePixelRatio);
-    h = canvas.height = Math.floor(innerHeight * devicePixelRatio);
-    canvas.style.width = innerWidth + "px";
-    canvas.style.height = innerHeight + "px";
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    if (!canvas || !ctx) return;
+    const d = dpr();
     w = innerWidth; h = innerHeight;
+    canvas.width = Math.floor(w * d);
+    canvas.height = Math.floor(h * d);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(d, 0, 0, d, 0, 0);
     const base = level === "heavy" ? 155 : 62;
     const count = Math.min(level === "heavy" ? 190 : 80, Math.max(level === "heavy" ? 95 : 36, Math.floor(base * w / 1400)));
-    flakes = Array.from({length:count}, (_,i) => makeFlake(i % 6 === 0 ? 2 : (i % 2 ? 1 : 0), true));
+    if (flakes.length !== count){
+      flakes = Array.from({length:count}, (_,i) => makeFlake(i % 6 === 0 ? 2 : (i % 2 ? 1 : 0), true));
+    } else {
+      for (const f of flakes){ if (f.x > w) f.x = Math.random()*w; if (f.y > h) f.y = Math.random()*h; }
+    }
   }
   function draw(now){
+    if (paused || level === "off" || !ctx){ raf = 0; return; }
     const dt = Math.min(.05, (now - last) / 1000 || .016);
     last = now;
     ctx.clearRect(0, 0, w, h);
@@ -106,14 +129,16 @@
     raf = requestAnimationFrame(draw);
   }
   function applySnow(){
-    if (!canvas || !snowBtn) return;
+    if (!canvas || !snowBtn || !ctx) return;
     snowBtn.classList.toggle("off", level === "off");
     snowBtn.title = "落雪：" + labels[level] + "（点击切换，或按 S）";
+    snowBtn.setAttribute("aria-label", snowBtn.title);
+    snowBtn.setAttribute("aria-pressed", level === "off" ? "false" : "true");
     const lab = snowBtn.querySelector(".snow-label");
     if (lab) lab.textContent = labels[level];
-    cancelAnimationFrame(raf);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    if (level !== "off"){
+    cancelAnimationFrame(raf); raf = 0;
+    ctx.clearRect(0, 0, w || innerWidth, h || innerHeight);
+    if (level !== "off" && !paused){
       resize();
       last = performance.now();
       raf = requestAnimationFrame(draw);
@@ -121,11 +146,21 @@
   }
   function cycleSnow(){
     level = levels[(levels.indexOf(level) + 1) % levels.length];
-    localStorage.setItem("snowLevel", level);
+    safeSet("snowLevel", level);
     applySnow();
   }
   if (snowBtn) snowBtn.addEventListener("click", cycleSnow);
-  addEventListener("resize", () => { if (level !== "off") resize(); });
+  let resizeTimer = null;
+  addEventListener("resize", () => {
+    if (level === "off") return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+  document.addEventListener("visibilitychange", () => {
+    paused = document.hidden;
+    if (paused){ cancelAnimationFrame(raf); raf = 0; }
+    else if (level !== "off" && !raf){ last = performance.now(); raf = requestAnimationFrame(draw); }
+  });
   applySnow();
 
   /* 阅读进度与返回顶部 */
@@ -138,8 +173,14 @@
   addEventListener("scroll", onScroll, {passive:true});
   onScroll();
   if (toTop) toTop.addEventListener("click", () => scrollTo({top:0,behavior:"smooth"}));
+  /* 键盘跳转主内容后，确保焦点落在 main 上 */
+  const skip = document.querySelector(".skip-link");
+  if (skip) skip.addEventListener("click", () => {
+    const main = $("top");
+    if (main){ main.setAttribute("tabindex","-1"); main.focus({preventScroll:true}); }
+  });
 
-  /* 邮箱一键复制 */
+  /* 邮箱一键复制（带 execCommand 兜底） */
   function bindCopy(){
     const cp = $("copyMail");
     if (!cp) return;
@@ -147,8 +188,15 @@
       try {
         await navigator.clipboard.writeText(cp.dataset.mail);
         cp.textContent = "已复制"; cp.classList.add("done");
-        setTimeout(() => { cp.textContent = "复制"; cp.classList.remove("done"); }, 1800);
-      } catch (e) { cp.textContent = "请手动复制"; }
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = cp.dataset.mail; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); cp.textContent = "已复制"; cp.classList.add("done"); }
+        catch(_) { cp.textContent = "请手动复制"; }
+        ta.remove();
+      }
+      setTimeout(() => { cp.textContent = "复制"; cp.classList.remove("done"); }, 1800);
     });
   }
   bindCopy();
