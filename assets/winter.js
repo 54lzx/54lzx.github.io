@@ -222,3 +222,87 @@
   /* 供各页调用的工具 */
   window.Winter = { esc, $, dark, bindCopy, labels };
 })();
+
+/* 全局命令面板：Ctrl / ⌘ + K 快速跳转到全站任意页面 */
+(function(){
+  if (window.__xcCmd) return;
+  window.__xcCmd = true;
+  let data = [], idx = 0, open = false, panel = null;
+  const QUICK = [
+    { t:"首页 · 夏虫语冰", u:"/", c:"快捷", d:"回到门厅" },
+    { t:"日常作品", u:"/works.html", c:"快捷", d:"工具、随笔与资料站" },
+    { t:"研究栏目", u:"/research/", c:"快捷", d:"学术探索与可视化实验" },
+    { t:"流星之声", u:"/meteor/", c:"快捷", d:"选一颗星，放一段话" },
+    { t:"LCDS 专题", u:"/lcds/", c:"快捷", d:"洛辰都市档案局" },
+    { t:"全站搜索", u:"/search.html", c:"快捷", d:"独立搜索页" },
+    { t:"星历 · 更新日志", u:"/journal.html", c:"快捷", d:"站点成长记录" }
+  ];
+  function build(){
+    panel = document.createElement("div");
+    panel.id = "xcCmd";
+    panel.setAttribute("role","dialog");
+    panel.setAttribute("aria-modal","true");
+    panel.setAttribute("aria-label","全站快速跳转");
+    panel.innerHTML = `<div class="xc-bg"></div><div class="xc-box">
+      <div class="xc-in"><span>⌕</span><input type="search" placeholder="跳转页面或搜索全站内容…" aria-label="快速跳转"><kbd>Esc</kbd></div>
+      <div class="xc-list" role="listbox"></div>
+      <div class="xc-foot">↑ ↓ 选择 · Enter 打开 · Ctrl / ⌘ + K 随时唤起</div>
+    </div>`;
+    document.body.appendChild(panel);
+    const st = document.createElement("style");
+    st.textContent = `
+      #xcCmd{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif}
+      #xcCmd.on{display:flex}
+      #xcCmd .xc-bg{position:absolute;inset:0;background:rgba(5,14,28,.62);backdrop-filter:blur(5px)}
+      #xcCmd .xc-box{position:relative;z-index:1;width:min(640px,100%);max-height:70vh;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--surface,#fff);border:1px solid var(--border,#d2e2f0);box-shadow:0 24px 70px rgba(0,0,0,.32);color:var(--text,#13283d)}
+      #xcCmd .xc-in{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border,#d2e2f0)}
+      #xcCmd .xc-in input{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;outline:none}
+      #xcCmd kbd{font:11px/1 ui-monospace,monospace;padding:4px 6px;border-radius:5px;border:1px solid var(--border,#d2e2f0);color:var(--muted,#5b738b)}
+      #xcCmd .xc-list{overflow:auto;padding:8px}
+      #xcCmd .xc-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer}
+      #xcCmd .xc-item.sel,#xcCmd .xc-item:hover{background:var(--surface-2,#e7f0f9)}
+      #xcCmd .xc-cat{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--surface-2,#e7f0f9);color:var(--accent,#1f5fa3);white-space:nowrap}
+      #xcCmd .xc-t{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #xcCmd .xc-d{font-size:11.5px;color:var(--muted,#5b738b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto}
+      #xcCmd .xc-foot{font-size:11px;color:var(--muted,#5b738b);text-align:center;padding:8px;border-top:1px solid var(--border,#d2e2f0)}
+      @media(max-width:640px){#xcCmd{padding:6vh 10px 10px}#xcCmd .xc-d{display:none}}
+    `;
+    document.head.appendChild(st);
+    const inp = panel.querySelector("input");
+    inp.addEventListener("input", () => { idx = 0; render(inp.value.trim()); });
+    inp.addEventListener("keydown", e => {
+      const items = panel.querySelectorAll(".xc-item");
+      if (e.key === "ArrowDown"){ e.preventDefault(); idx = (idx + 1) % Math.max(1, items.length); render(inp.value.trim()); }
+      else if (e.key === "ArrowUp"){ e.preventDefault(); idx = (idx - 1 + Math.max(1, items.length)) % Math.max(1, items.length); render(inp.value.trim()); }
+      else if (e.key === "Enter" && items[idx]){ e.preventDefault(); location.href = items[idx].dataset.u; }
+      else if (e.key === "Escape"){ e.preventDefault(); hide(); }
+    });
+    panel.addEventListener("click", e => {
+      if (e.target.classList.contains("xc-bg")) return hide();
+      const it = e.target.closest(".xc-item");
+      if (it) location.href = it.dataset.u;
+    });
+  }
+  function render(q){
+    const src = q ? data : QUICK.concat(data.slice(0, 8));
+    const kw = q.toLowerCase();
+    const list = (q ? src.filter(x => (x.t + " " + x.c + " " + x.d + " " + (x.x || "")).toLowerCase().includes(kw)) : src).slice(0, 14);
+    idx = Math.min(idx, Math.max(0, list.length - 1));
+    panel.querySelector(".xc-list").innerHTML = list.length ? list.map((x, i) =>
+      `<div class="xc-item${i === idx ? " sel" : ""}" role="option" data-u="${x.u}"><span class="xc-cat">${x.c}</span><span class="xc-t">${x.t}</span><span class="xc-d">${x.d}</span></div>`
+    ).join("") : `<div class="xc-foot">没有匹配结果，试试别的关键词</div>`;
+  }
+  function show(){
+    if (!panel) build();
+    panel.classList.add("on"); open = true;
+    const inp = panel.querySelector("input");
+    inp.value = ""; idx = 0; render("");
+    setTimeout(() => inp.focus(), 20);
+  }
+  function hide(){ if (panel) panel.classList.remove("on"); open = false; }
+  addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); open ? hide() : show(); }
+    else if (open && e.key === "Escape"){ e.preventDefault(); hide(); }
+  });
+  fetch(new URL("search.json", location.origin + "/")).then(r => r.json()).then(d => { data = d; }).catch(() => {});
+})();
