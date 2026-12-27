@@ -219,7 +219,7 @@ a{color:var(--ice);text-decoration:none}
     <h1>流星之声</h1>
     <p>以星为名，把想说的话放上夜空。<br>所有人都能看见它划过；十分钟后，它安静消散。<br>若遇见想回应的光，点「成雨」，让它落得更久一点。</p>
     <div class="rule">
-      <span>☄ 每人一段文字 = 一颗流星</span><span>⏳ 默认停留 10 分钟</span><span>🌧 回应 = 成雨</span><span>🗂 不写入仓库</span>
+      <span>☄ 每人一段文字 = 一颗流星</span><span>⏳ 10 分钟内后来者可见</span><span>🌧 回应 = 成雨</span><span>🗂 不写入仓库</span>
     </div>
   </div>
   <div id="list" aria-live="polite"></div>
@@ -261,7 +261,7 @@ a{color:var(--ice);text-decoration:none}
       </div>
     </div>
     <div class="gate-note" id="gateReturn" hidden>上次你是 <b id="lastStar"></b> · <button class="mini-btn" id="quickEnter" type="button">直接回到星空 →</button><br></div>
-    <div class="gate-note">实时频道为公共天空，文字不保存在本仓库，只在各端内存停留十分钟。<br><a href="../">← 回到主页</a></div>
+    <div class="gate-note">实时频道为公共天空，文字不保存在本仓库，只在各端内存停留十分钟；十分钟内晚到的人也能看见未消散的流星。<br><a href="../">← 回到主页</a></div>
   </div>
 </div>
 
@@ -325,7 +325,8 @@ const BROKERS = [
   "wss://broker.hivemq.com:8884/mqtt",
   "wss://test.mosquitto.org:8081/mqtt"
 ];
-const TOPIC = "xiachong/meteor-voice/v1/sky";
+const TOPIC = "xiachong/meteor-voice/v2/sky";
+const SUB_TOPIC = TOPIC + "/#";
 const enc = new TextEncoder(), dec = new TextDecoder();
 function encLen(n){const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b);}while(n>0);return o;}
 function u8(s){return Array.from(enc.encode(s));}
@@ -339,9 +340,9 @@ function subscribePkt(topic,pid){
   const t=u8(topic);
   return makePkt(0x82,[pid>>8,pid&255,t.length>>8,t.length&255,...t,0]);
 }
-function publishPkt(topic,text){
+function publishPkt(topic,text,retain){
   const t=u8(topic), p=u8(text);
-  return makePkt(0x30,[t.length>>8,t.length&255,...t,...p]);
+  return makePkt(retain?0x31:0x30,[t.length>>8,t.length&255,...t,...p]);
 }
 function parsePkt(buf){
   let i=1,mult=1,len=0;
@@ -352,9 +353,9 @@ function parsePkt(buf){
   return {type:buf[0],body:buf.slice(i,i+len)};
 }
 const Channel = {
-  conns:[], queue:[], closed:false, onMsg:null, onStatus:null,
-  start(onMsg,onStatus){
-    this.onMsg=onMsg; this.onStatus=onStatus; this.closed=false;
+  conns:[], queue:[], closed:false, wasOnline:false, onMsg:null, onStatus:null, onOnline:null,
+  start(onMsg,onStatus,onOnline){
+    this.onMsg=onMsg; this.onStatus=onStatus; this.onOnline=onOnline; this.closed=false;
     BROKERS.forEach((url,i)=>{
       const c={url,idx:i,ws:null,pid:1,guard:null,timer:null,ping:null,retry:0,ready:false};
       this.conns.push(c);
@@ -362,8 +363,10 @@ const Channel = {
     });
   },
   report(){
-    const n=this.conns.filter(c=>c.ready).length;
-    if(this.onStatus)this.onStatus(n>0?"实时频道已连接 "+n+"/"+BROKERS.length:"离线模式 · 正在重连",n>0);
+    const n=this.conns.filter(c=>c.ready).length, online=n>0;
+    if(online&&!this.wasOnline&&this.onOnline)this.onOnline();
+    this.wasOnline=online;
+    if(this.onStatus)this.onStatus(online?"实时频道已连接 "+n+"/"+BROKERS.length:"离线模式 · 正在重连",online);
   },
   open(c){
     if(this.closed)return;
@@ -393,7 +396,7 @@ const Channel = {
       clearTimeout(c.guard);
       if(p.body[1]!==0){ this.fail(c); return; }
       c.retry=0; c.ready=true;
-      try{ c.ws.send(subscribePkt(TOPIC,c.pid++)); }catch(e){ this.fail(c); return; }
+      try{ c.ws.send(subscribePkt(SUB_TOPIC,c.pid++)); }catch(e){ this.fail(c); return; }
       this.report(); this.flush();
       clearInterval(c.ping);
       c.ping=setInterval(()=>{
@@ -401,9 +404,13 @@ const Channel = {
           try{c.ws.send(new Uint8Array([0xC0,0x00]));}catch(e){}
         }
       },24000);
-    }else if(t===0x30){ // PUBLISH QoS0
+    }else if(t===0x30){ // PUBLISH QoS0（含 retained 回放）
       const b=p.body, tl=(b[0]<<8)|b[1];
-      if(this.onMsg)this.onMsg(dec.decode(b.slice(2+tl)));
+      if(b.length<2+tl)return;
+      const topic=dec.decode(b.slice(2,2+tl));
+      const text=dec.decode(b.slice(2+tl));
+      if(!text)return; // 空 payload 是保留消息的清除指令
+      if(this.onMsg)this.onMsg(text,topic);
     }
   },
   fail(c){
@@ -415,16 +422,25 @@ const Channel = {
     clearTimeout(c.timer);
     c.timer=setTimeout(()=>this.open(c),Math.min(15000,1200*Math.pow(1.5,Math.min(c.retry,6))));
   },
-  pub(text){
-    const msg=publishPkt(TOPIC,text);
+  pub(text,retain,suffix){
+    const msg=publishPkt(TOPIC+"/"+(suffix||"all"),text,!!retain);
     let sent=0;
     for(const c of this.conns){
       if(c.ws&&c.ws.readyState===WebSocket.OPEN){
         try{c.ws.send(msg);sent++;}catch(e){}
       }
     }
-    if(!sent&&this.queue.length<20)this.queue.push(msg);
+    if(!sent&&this.queue.length<30)this.queue.push(msg);
     return sent>0;
+  },
+  clear(ids){
+    if(!ids.length)return;
+    const msgs=ids.map(id=>publishPkt(TOPIC+"/"+id,"",true));
+    for(const c of this.conns){
+      if(c.ws&&c.ws.readyState===WebSocket.OPEN){
+        for(const m of msgs)try{c.ws.send(m);}catch(e){}
+      }
+    }
   },
   flush(){
     if(!this.queue.length)return;
@@ -472,6 +488,7 @@ const Sky = (function(){
     }
   }
   function meteor(big,color){
+    if(shooting.length>14)return;
     const fromLeft=Math.random()<.35;
     const x=fromLeft?Math.random()*W*.45:W*(.45+Math.random()*.6);
     const y=Math.random()*H*.46;
@@ -543,6 +560,7 @@ const KEY = "meteor_voice_star";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const randId = () => "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const CLIENT_ID = randId();
 const messages = new Map();   // id -> {id,s,t,ts,r,own}
 let myStar = "", replyTo = null, lastSend = 0, selected = "";
 
@@ -619,12 +637,14 @@ function initGate(){
 let lastSig="";
 function render(){
   const now=Date.now();
-  for(const [id,m] of messages) if(now-m.ts>=TTL) messages.delete(id);
+  const expired=[];
+  for(const [id,m] of messages) if(now-m.ts>=TTL){ messages.delete(id); expired.push(id); }
+  if(expired.length) Channel.clear(expired);
   const alive=[...messages.values()].filter(m=>now-m.ts<TTL);
   const sig=alive.map(m=>m.id+"@"+m.ts).sort().join(",")+"|"+replyTo;
   if(sig!==lastSig){
     lastSig=sig;
-    const roots=alive.filter(m=>!m.r||!messages.has(m.r));
+    const roots=alive.filter(m=>!m.r||!messages.has(m.r)).sort((a,b)=>a.ts-b.ts);
     $("emptySky").hidden=roots.length>0;
     $("list").innerHTML=roots.length?roots.map(m=>{
       const rain=alive.filter(x=>x.r===m.id).sort((a,b)=>a.ts-b.ts);
@@ -667,17 +687,31 @@ function updateLive(alive,now){
   });
 }
 function tick(){ render(); }
-function receive(raw){
+function receive(raw,topic){
   let d;
   try{ d=JSON.parse(raw); }catch(e){ return; }
-  if(!d||typeof d!=="object"||typeof d.t!=="string"||typeof d.s!=="string")return;
+  if(!d||typeof d!=="object")return;
+  if(d.sync===1){
+    // 有新访客进入：把本机内存中未过期的流星补发给他（不含已消散的）
+    if(d.from===CLIENT_ID)return;
+    setTimeout(()=>{
+      const now=Date.now();
+      for(const m of messages.values()){
+        if(now-m.ts<TTL) Channel.pub(JSON.stringify({id:m.id,s:m.s,t:m.t,ts:m.ts,r:m.r,own:m.own}),true,m.id);
+      }
+    },Math.random()*350);
+    return;
+  }
+  if(topic&&topic.endsWith("/sync"))return;
+  if(typeof d.t!=="string"||typeof d.s!=="string")return;
   if(!STAR_SET.has(d.s))return;
   const text=d.t.trim().slice(0,280);
   if(!text)return;
   const ts=Number(d.ts);
   const now=Date.now();
-  if(!Number.isFinite(ts)||ts>now+60000||now-ts>TTL)return;
   const id=typeof d.id==="string"&&d.id.length<40?d.id:randId();
+  if(!Number.isFinite(ts)||ts>now+60000)return;
+  if(now-ts>TTL){ Channel.clear([id]); return; } // 顺手清除过期残留的保留消息
   const r=typeof d.r==="string"&&d.r.length<40?d.r:null;
   if(messages.has(id))return;
   const own=d.own===true;
@@ -696,7 +730,7 @@ function send(){
   if(now-lastSend<2500){ el.placeholder="稍等两秒，让上一颗流星先飞远…"; return; }
   lastSend=now;
   const payload={id:randId(),s:myStar,t:text.slice(0,280),ts:now,r:replyTo,own:true};
-  Channel.pub(JSON.stringify(payload));
+  Channel.pub(JSON.stringify(payload),true,payload.id);
   receive(JSON.stringify(payload));
   el.value=""; el.style.height="auto"; $("charCount").textContent="0 / 280";
   if(replyTo){
@@ -728,6 +762,9 @@ initGate();
 Channel.start(receive,(s,online)=>{
   $("statusText").textContent=s;
   $("status").className="status "+(online?"on":(s.indexOf("离线")>=0?"off":""));
+},()=>{
+  // 首次上线时向在线的星空请求补发未过期流星
+  Channel.pub(JSON.stringify({sync:1,from:CLIENT_ID}),false,"sync");
 });
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("[data-rain]"); if(!b)return;
